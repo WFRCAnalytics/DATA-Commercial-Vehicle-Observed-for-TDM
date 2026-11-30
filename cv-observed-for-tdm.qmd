@@ -22,7 +22,7 @@ A fourth, external check against FHWA's statewide VM-4 data is discussed in [Reg
 
 CSV exports of the data behind the tables and charts below:
 
-- [2023 HPMS VMT by Super District and Functional Class](data_processed/HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv) — from [County-Level HPMS VMT with Proposed Adjustment](#county-level-hpms-vmt-with-proposed-adjustment)
+- [2023 HPMS VMT by Super District and Functional Class](data_processed/HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv) — from [HPMS VMT by County and Facility Type (Source Data)](#hpms-vmt-by-county-and-facility-type-source-data)
 - [VMT Targets by Super District and Facility Type](data_processed/VMT_Targets_by_SuperDistrict_FacilityType.csv) — from [VMT Targets (Adjusted)](#vmt-targets-adjusted)
 - [CCS-Derived 2025/2003 Reclassification Ratio](data_processed/CCS_Reclass_Ratio_2025_2003.csv) — from [CCS-Derived 2025/2003 Reclassification Ratio](#ccs-derived-20252003-reclassification-ratio)
 - [2025 Recommended LT/MD/HV Split Factors](data_processed/LT_MD_HV_Split_Factors_2025.csv) — from [Recomputed LT/MD/HV Split Factors](#recomputed-ltmdhv-split-factors)
@@ -914,6 +914,43 @@ fig
 ```{python}
 # | label: reclass-ratio-export
 reclass_ratio.to_csv("data_processed/CCS_Reclass_Ratio_2025_2003.csv", index=False)
+```
+
+### HPMS VMT by County and Facility Type (Source Data)
+
+This is the unadjusted starting point for the county-level VMT targets. It comes from FHWA's full HPMS extract for Utah, 2023 (`data/HPMS_FULL_UT_2023.gpkg`), downloaded from geo.dot.gov by `scripts/fetch_hpms_full_ut_2023.py` and summarized by `scripts/build_hpms_vmt_by_county_facility.py`. For each HPMS segment with a reported AADT:
+
+- **Total VMT** = `aadt` × segment length (`endpoint − beginpoint`, miles)
+- **MD VMT** = `aadt_single_unit` × segment length
+- **HV VMT** = `aadt_combination` × segment length (a missing truck AADT counts as 0)
+
+Segments are assigned to a super district by their centroid, and to a facility type by rolling HPMS `f_system` into the six classes used on this page (Collector combines `f_system` 5 and 6). Unlike the adjusted tables below, **Local** is included here, and the **All Classes** row is each super district's sum across every facility type. Box Elder and Weber cover only their model-area slice of the county (see the map below). No reclassification ratio has been applied to these values.
+
+```{python}
+# | label: hpms-source-vmt
+
+hpms_src = pd.read_csv("data_processed/HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv")
+hpms_src["Super District"] = hpms_src["DSUP_NAME"].str.replace(" County", "", regex=False)
+hpms_src["Functional Class"] = pd.Categorical(
+    hpms_src["Functional Class"], categories=FT_ORDER + ["All Classes"], ordered=True
+)
+hpms_src = hpms_src.sort_values(["Super District", "Functional Class"]).reset_index(drop=True)
+hpms_src["MD %"] = hpms_src["MD"] / hpms_src["Total"] * 100
+hpms_src["HV %"] = hpms_src["HV"] / hpms_src["Total"] * 100
+hpms_src = hpms_src[["Super District", "Functional Class", "Total", "MD", "HV", "MD %", "HV %"]]
+hpms_src = hpms_src.rename(columns={
+    "Total": "Total VMT", "MD": "MD VMT", "HV": "HV VMT",
+    "MD %": "MD % of Total", "HV %": "HV % of Total",
+})
+
+(
+    hpms_src.set_index(["Super District", "Functional Class"])
+    .style.format({
+        "Total VMT": "{:,.0f}", "MD VMT": "{:,.0f}", "HV VMT": "{:,.0f}",
+        "MD % of Total": "{:.1f}%", "HV % of Total": "{:.1f}%",
+    }, na_rep="—")
+    .set_table_attributes('class="table table-sm table-striped small"')
+)
 ```
 
 ### County-Level HPMS VMT with Proposed Adjustment
