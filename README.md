@@ -28,7 +28,7 @@ _extensions/WFRCAnalytics/wfrc-brand/   # the wfrc-brand extension (installed wi
 index.qmd                   # the main Truck Validation report (site home page; was
                             # cv-observed-for-tdm.qmd -- the old .html address redirects here)
 vehicle-mix-2025.qmd        # separate page: 2025 FHWA 13-class vehicle mix, Freeway vs. Non-Freeway,
-                            # with an interactive station map (linked from the navbar and the main report)
+                            # with an interactive station map (linked from the navbar)
 data/
   Summary_SEGID.csv                          # model segment volumes (run C48)
   seg_shp/WFv1000_Segments.*                 # model network shapefile (HPMS fields, route/milepost)

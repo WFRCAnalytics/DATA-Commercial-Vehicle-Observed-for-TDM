@@ -9,10 +9,6 @@ warning: false
 message: false
 ---
 
-::: {.callout-note appearance="simple"}
-**Separate page:** [2025 Vehicle Mix by FHWA Class (Freeway vs. Non-Freeway) →](vehicle-mix-2025.qmd). It covers FHWA 13-class shares from the 2025 UDOT CCS counts, with an interactive station map.
-:::
-
 This page compares Medium (Single Unit, "MD") and Heavy (Combination Unit, "HV") truck percentages and VMT by functional class from three independent sources, so the model's truck mix can be checked against observed data:
 
 1. **CCS Station Data** — truck percentages measured directly at UDOT Continuous/Classification Count Station (CCS) locations, matched to their nearest model segment.
