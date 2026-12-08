@@ -1,0 +1,134 @@
+SITE,SITE_DESCRIPTION,ROUTE,RT_TYP,MilePost,RAMP_ID,RAMP_BMP,COUNTY,FUNCTIONAL_CLASS,LATITUDE,LONGITUDE
+-0301,I-80 1 mile E of I 215 Int; Parleys Canyon,0080,I-80,129.000,,,Salt Lake,Rural Principal Arterial - Interstate,40.7244,-111.772934
+-0302,I-15 12900 South; Draper,0015,I-15,290.896,,,Salt Lake,Urban Principal Arterial - Interstate,40.515106,-111.891747
+-0306,I-15 2 miles N of Center Street; Provo,0015,I-15,267.841,,,Utah,Urban Principal Arterial - Interstate,40.255623,-111.699318
+-0307,I-84 0.5 mile E of Mountain Green Int,0084,I-84,092.593,,,Morgan,Rural Principal Arterial - Interstate,41.139111,-111.824158
+-0310,I-15 Riverside,0015,I-15,385.899,,,Box Elder,Rural Principal Arterial - Interstate,41.789116,-112.172104
+-0312,US-6 4.5 miles SE of US-89; Moark Jct,0006,US-6,182.390,,,Utah,Rural Principal Arterial - Other,40.03828,-111.534615
+-0315,I-15 0.5 Miles S of West Davis Corridor,0015,I-15,321.7803,,,Davis,Urban Principal Arterial - Interstate,40.949837,-111.891609
+-0316,US-89 0.6 miles S of Antelope Dr; Layton,0089,US-89,402.606,,,Davis,Urban Principal Arterial - Other,41.08345,-111.910622
+-0317,SR-210 Mouth of Little Cottonwood Canyon; SLC,0210,SR-210,004.1290,,,Salt Lake,Rural Minor Arterial,40.571663,-111.771439
+-0319,US-189 1 mile W of SR 92; Provo Cyn; Vivian Park,0189,US-189,013.342,,,Utah,Rural Principal Arterial - Other,40.356281,-111.573372
+-0320,SR-39 0.5 mile W of SR-158; Ogden Cyn,0039,SR-39,013.243,,,Weber,Rural Minor Arterial,41.253944,-111.852043
+-0321,US-6 0.1 miles W of SR-68; Elberta,0006,US-6,149.853,,,Utah,Rural Minor Arterial,39.951839,-111.957825
+-0322,SR-190 Mouth of Big Cottonwood Cyn,0190,SR-190,002.460,,,Salt Lake,Rural Minor Arterial,40.619152,-111.786041
+-0325,US-89 1086 S State Street; SLC,0089,US-89,377.7840,,,Salt Lake,Urban Principal Arterial - Other,40.745655,-111.888458
+-0327,US-6 0.2 mile W of Center Street; Spanish Fork,0006,US-6,174.652,,,Utah,Urban Principal Arterial - Other,40.113338,-111.634239
+-0329,US-89 3450 S Washington Blvd; Ogden,0089,US-89,412.398,,,Weber,Urban Principal Arterial - Other,41.20134,-111.971115
+-0332,SR-186 950 S Foothill Blvd; SLC,0186,SR-186,006.186,,,Salt Lake,Urban Principal Arterial - Other,40.746861,-111.830383
+-0333,SR-71 1040 S 700 E; SLC,0071,SR-71,021.503,,,Salt Lake,Urban Principal Arterial - Other,40.746456,-111.871361
+-0335,SR-173 960 W 5400 S; Murray,0173,SR-173,008.367,,,Salt Lake,Urban Principal Arterial - Other,40.652843,-111.917946
+-0340,I-80 1325 W; SLC,0080,I-80,118.420,,,Salt Lake,Urban Principal Arterial - Interstate,40.764606,-111.928871
+-0341,I-80 1 mile E of 300 E Overpass; SLC,0080,I-80,123.540,,,Salt Lake,Urban Principal Arterial - Interstate,40.718029,-111.880188
+-0348,I-15 0.5 mile S of 31st Street; Ogden,0015,I-15,341.250,,,Weber,Urban Principal Arterial - Interstate,41.196041,-112.000259
+-0349,I-15 1.6 miles N of Santaquin Int,0015,I-15,246.735,,,Utah,Urban Principal Arterial - Interstate,40.004883,-111.762199
+-0350,US-189 3200 N University Ave; Provo,0189,US-189,004.831,,,Utah,Urban Principal Arterial - Other,40.275906,-111.657356
+-0351,I-215 1050 W; SLC,0215,I-215,012.381,,,Salt Lake,Urban Principal Arterial - Interstate,40.637943,-111.921036
+-0353,I-215 2500 S; SLC,0215,I-215,018.732,,,Salt Lake,Urban Principal Arterial - Interstate,40.713875,-111.954094
+-0354,SR-171 1200 W 3300 S; SLC,0171,SR-171,008.800,,,Salt Lake,Urban Principal Arterial - Other,40.699223,-111.922279
+-0355,SR-171 7356 W 3500 South; Magna,0171,SR-171,001.331,,,Salt Lake,Urban Principal Arterial - Other,40.696594,-112.066582
+-0406,SR-71 4550 S 700 East; SLC,0071,SR-71,016.337,,,Salt Lake,Urban Principal Arterial - Other,40.67181,-111.871689
+-0407,SR-68 Camp Williams Substation,0068,SR-68,038.4453,,,Salt Lake,Urban Principal Arterial - Other,40.466549,-111.944862
+-0408,SR-68 1200 S Redwood Road; SLC,0068,SR-68,57.6096,,,Salt Lake,Urban Principal Arterial - Other,40.742844,-111.938866
+-0409,FAR-2330 1200 W North Temple; SLC,2330,FAR-2330,001.720,,,Salt Lake,Urban Minor Arterial,40.771385,-111.926514
+-0416,US-89 Birdseye; 9.8 miles S of US-6,0089,US-89,303.711,,,Utah,Rural Principal Arterial - Other,39.890503,-111.54866
+-0501,I-215 0.68 mile N of 2100 N Int; SLC,0215,I-215,026.400,,,Salt Lake,Urban Principal Arterial - Interstate,40.823502,-111.949249
+-0601,SR-92 American Fork Canyon W Toll Booth,0092,SR-92,008.349,,,Utah,Rural Major Collector,40.433521,-111.738426
+-0602,SR-92 American Fork Canyon E Toll Booth,0092,SR-92,22.4969,,,Utah,Rural Major Collector,40.405315,-111.604713
+-0611,I-15 1.34 miles S of SR-77 Int; Springville,0015,I-15,258.933,,,Utah,Urban Principal Arterial - Interstate,40.141369,-111.646484
+-0612,I-15 N of SR-126 Int; Layton,0015,I-15,331.326,,,Davis,Urban Principal Arterial - Interstate,41.067265,-111.970085
+-0613,I-15 0.65 miles N of Perry PoE,0015,I-15,359.8045,,,Box Elder,Urban Principal Arterial - Interstate,41.449184,-112.055611
+-0614,I-84 3.2 miles W of Bothwell Int,0084,I-84,036.640,,,Box Elder,Rural Principal Arterial - Interstate,41.752914,-112.259811
+-0615,I-80 1 mile E of SR-36 Mills Jct; Lake Point; Tooele,0080,I-80,100.2126,,,Tooele,Rural Principal Arterial - Interstate,40.709232,-112.249413
+-0616,I-15 0.7 miles N of I-215 On-Ramp; North Salt Lake,0015,I-15,314.653,,,Davis,Urban Principal Arterial - Interstate,40.850601,-111.912239
+-0617,I-215 5800 S Knudsens Corner; SLC,0215,I-215,005.530,,,Salt Lake,Urban Principal Arterial - Interstate,40.648186,-111.808083
+-0619,SR-201 6174 W; SLC,0201,SR-201,010.600,,,Salt Lake,Urban Principal Arterial - Other Freeways,40.725376,-112.038986
+-0624,SR-67 1 mile N of I-215; Legacy Pkwy,0067,SR-67,000.944,,,Davis,Urban Principal Arterial - Other Freeways,40.840893,-111.942146
+-0625,SR-67 1275 N Legacy Pkwy; Centerville,0067,SR-67,008.294,,,Davis,Urban Principal Arterial - Other Freeways,40.932964,-111.892853
+-0626,SR-73 W of 800 W; Saratoga Springs,0073,SR-73,035.153,,,Utah,Urban Principal Arterial - Other,40.386364,-111.940475
+-0627,SR-154 7700 S Bangerter Highway,0154,SR-154,013.004,,,Salt Lake,Urban Principal Arterial - Other Freeways,40.615269,-111.976265
+-0628,I-215 1100 West; East of Redwood Rd,0215,I-215,028.550,,,Davis,Urban Principal Arterial - Interstate,40.834404,-111.923042
+-0629,I-15 2900 South; South Salt Lake,0015,I-15,304.342,,,Salt Lake,Urban Principal Arterial - Interstate,40.707882,-111.904228
+-0630,I-15 8550 South; Midvale,0015,I-15,296.400,,,Salt Lake,Urban Principal Arterial - Interstate,40.59811,-111.903847
+-0631,SR-266 4700 S 1075 West; SLC,0266,SR-266,001.923,,,Salt Lake,Urban Minor Arterial,40.672916,-111.918701
+-0632,SR-145 Pioneer Crossing VMS Sign; Lehi,0145,SR-145,005.8621,,,Utah,Urban Principal Arterial - Other,40.375893,-111.835823
+-0633,SR-131 2300 W Porter Rockwell Blvd,0131,SR-131,000.2365,,,Salt Lake,Urban Principal Arterial - Other,40.46405,-111.950066
+-0634,SR-85 7600 S Mountain View Corr; West Jordan,0085,SR-85,018.0927,,,Salt Lake,Urban Principal Arterial - Other,40.613708,-112.037735
+-0635,I-15; 15400 South; Draper,0015,I-15,287.230,,,Salt Lake,Urban Principal Arterial - Interstate,40.470459,-111.90863
+-0636,SR-154 Bangerter Hwy; 700 West; Draper,0154,SR-154,001.6373,,,Salt Lake,Urban Principal Arterial - Other Freeways,40.496841,-111.913635
+-0637,I-215 3900 S; West Valley,0215,I-215,016.880,,,Salt Lake,Urban Principal Arterial - Interstate,40.687138,-111.952042
+-0638,I-15 Santaquin,0015,I-15,243.780,,,Utah,Urban Principal Arterial - Interstate,39.965126,-111.786652
+-0639,I-15 N of SR-178; Payson,0015,I-15,250.320,,,Utah,Urban Principal Arterial - Interstate,40.04842,-111.7397
+-0640,I-15 N of Center St; Orem,0015,I-15,271.376,,,Utah,Urban Principal Arterial - Interstate,40.302551,-111.72541
+-0641,I-15 N of SR-52 (800 North); Orem,0015,I-15,272.150,,,Utah,Urban Principal Arterial - Interstate,40.318481,-111.726593
+-0642,SR-52 700 W 800 North; Orem,0052,SR-52,001.215,,,Utah,Urban Principal Arterial - Other,40.311928,-111.711769
+-0643,FAR-2932 1860 N 1200 East; Lehi,2932,FAR-2932,001.600,,,Utah,Urban Collector,40.41032,-111.8302
+-0644,FAR-2881 630 W Pony Express Pkwy; Saratoga Springs,2881,FAR-2881,012.000,,,Utah,Urban Minor Arterial,40.362328,-111.93161
+-0645,SR-129 200 N North County Blvd; Pleasant Grove,0129,SR-129,002.640,,,Utah,Urban Principal Arterial - Other,40.365417,-111.768944
+-0646,SR-77 1445 W 400 South; Springville,0077,SR-77,007.790,,,Utah,Urban Principal Arterial - Other,40.161129,-111.634987
+-0647,US-89 710 N State St; Pleasant Grove,0089,US-89,344.170,,,Utah,Urban Principal Arterial - Other,40.353901,-111.733833
+-0648,SR-194 3131 W 2100 North; Lehi,0194,SR-194,001.2330,,,Utah,Urban Principal Arterial - Other,40.413082,-111.899597
+-0649,SR-114 730 W Center St; Provo,0114,SR-114,000.207,,,Utah,Urban Principal Arterial - Other,40.23391,-111.671631
+-0650,US-6 151 East Main St; Santaquin,0006,US-6,159.993,,,Utah,Urban Minor Arterial,39.975712,-111.782326
+-0651,SR-114 1102 S Geneva Road; Orem,0114,SR-114,005.200,,,Utah,Urban Principal Arterial - Other,40.277893,-111.729912
+-0653,SR-156 890 North Main St; Spanish Fork,0156,SR-156,001.043,,,Utah,Urban Principal Arterial - Other,40.121067,-111.654503
+-0654,SR-178 808 W 800 South; Payson,0178,SR-178,000.636,,,Utah,Urban Minor Arterial,40.031464,-111.746712
+-0655,I-15 100 South Spanish Fork,0015,I-15,255.582,,,Utah,Urban Principal Arterial - Interstate,40.107784,-111.677742
+-0656,SR-129 1371 N North County Blvd; American Fork,0129,SR-129,005.369,,,Utah,Urban Principal Arterial - Other,40.404213,-111.773506
+-0657,FAR-2889 9227 N Ranches Pkwy; Eagle Mountain,2889,FAR-2889,000.777,,,Utah,Urban Minor Arterial,40.369778,-111.975899
+-0658,US-89 765 W State St; American Fork,0089,US-89,349.598,,,Utah,Urban Principal Arterial - Other,40.385704,-111.81942
+-0659,US-189 871 N University Ave; Provo,0189,US-189,002.720,,,Utah,Urban Principal Arterial - Other,40.245445,-111.658844
+-0660,US-89 2779 S State St; Provo,0089,US-89,330.9977,,,Utah,Urban Principal Arterial - Other,40.192024,-111.612335
+-0661,SR-52 921 E 800 North; Orem,0052,SR-52,003.196,,,Utah,Urban Principal Arterial - Other,40.312134,-111.674179
+-0662,FAR-2878 960 N 2300 West; Lehi,2878,FAR-2878,003.091,,,Utah,Urban Minor Arterial,40.399342,-111.886322
+-0663,SR-68 2193 S Redwood Rd; Saratoga Springs,0068,SR-68,028.082,,,Utah,Urban Minor Arterial,40.323269,-111.903473
+-0664,US-89 1400 N State St; Mapleton,0089,US-89,326.609,,,Utah,Urban Principal Arterial - Other,40.142159,-111.601097
+-0665,I-15 750 N; Springville,0015,I-15,261.075,,,Utah,Urban Principal Arterial - Interstate,40.177464,-111.646988
+-0667,I-15 2400 S; Provo,0015,I-15,262.562,,,Utah,Urban Principal Arterial - Interstate,40.198395,-111.650734
+-0668,I-15 900 S; Provo,0015,I-15,264.530,,,Utah,Urban Principal Arterial - Interstate,40.221889,-111.671844
+-0669,I-15 680 South; Orem,0015,I-15,270.152,,,Utah,Urban Principal Arterial - Interstate,40.284733,-111.725899
+-0670,I-15 200 North; Lindon,0015,I-15,274.926,,,Utah,Urban Principal Arterial - Interstate,40.343262,-111.757889
+-0671,I-15 0.75 Miles N of SR-180 (500 East); American Fork,0015,I-15,277.555,,,Utah,Urban Principal Arterial - Interstate,40.367744,-111.796059
+-0672,I-15 300 N; American Fork,0015,I-15,279.272,,,Utah,Urban Principal Arterial - Interstate,40.383217,-111.830223
+-0673,I-15 1200 N; Lehi,0015,I-15,281.502,,,Utah,Urban Principal Arterial - Interstate,40.403172,-111.852097
+-0674,I-15 N of SR 92; Lehi,0015,I-15,284.974,,,Utah,Urban Principal Arterial - Interstate,40.438999,-111.897842
+-0675,SR-92 Timpanogos Hwy Collector Lanes,0092,SR-92,002.559,0092PC00101,001.969,Utah,Urban Principal Arterial - Other Freeways,40.432411,-111.847298
+-0676,SR-92 East of Center St; Lehi,0092,SR-92,002.558,,,Utah,Urban Principal Arterial - Other,40.432625,-111.847282
+-0677,I-80 Lambs Canyon,0080,I-80,138.564,,,Salt Lake,Rural Principal Arterial - Interstate,40.749001,-111.634018
+-0679,US-91 6.5 miles N of Mantua,0091,US-91,012.260,,,Box Elder,Rural Principal Arterial - Other,41.578342,-111.973381
+-0680,I-15 NB I-215 Collector Ramp,0015,I-15,296.9060,0015PC29401,001.4700,Salt Lake,Urban Principal Arterial - Interstate,40.601349,-111.903564
+-0682,US-91 Mantua,0091,US-91,005.625,,,Box Elder,Rural Principal Arterial - Other,41.497028,-111.956284
+-0684,I-15 N of SR-240; Honeyville,0015,I-15,372.800,,,Box Elder,Rural Principal Arterial - Interstate,41.638123,-112.102707
+-0686,SR-13 30 N Main St; Brigham City,0013,SR-13,001.750,,,Box Elder,Urban Principal Arterial - Other,41.511337,-112.015541
+-0687,FAR-3310 6000 S; Roy,3310,FAR-3310,001.907,,,Weber,Urban Minor Collector,41.154503,-112.027931
+-0688,FAR-1384 Main St; North Salt Lake,1384,FAR-1384,000.009,,,Davis,Urban Local System,40.840103,-111.911308
+-0689,SR-134 (4700 West) N of 1500 North,0134,SR-134,006.838,,,Weber,Urban Minor Arterial,41.289837,-112.09304
+-0690,FAR-3360 2259 Grant Ave; Ogden,3360,FAR-3360,001.917,,,Weber,Urban Collector,41.225605,-111.973328
+-0711,SR-154 2500 S Bangerter Hwy; West Valley,0154,SR-154,020.050,,,Salt Lake,Urban Principal Arterial - Other,40.714886,-111.98391
+-0757,US-6 Soldier Summit,0006,US-6,210.4580,,,Utah,Rural Principal Arterial - Other,39.928925,-111.084007
+-0810,I-15 1400 S; N of West Davis Corridor; Farmington,0015,I-15,322.290,,,Davis,Urban Principal Arterial - Interstate,40.957294,-111.891502
+-0813,US-89 1.25 miles N of I-84; South Ogden,0089,US-89,407.695,,,Weber,Urban Principal Arterial - Other,41.148441,-111.931046
+-0816,I-15 5500 South; Murray,0015,I-15,300.350,,,Salt Lake,Urban Principal Arterial - Interstate,40.650486,-111.901573
+-0817,I-215 750 E; Murray,0215,I-215,009.620,,,Salt Lake,Urban Principal Arterial - Interstate,40.63036,-111.869904
+-0818,I-215 1700 E; Murray,0215,I-215,008.256,,,Salt Lake,Urban Principal Arterial - Interstate,40.631092,-111.843872
+-0819,SR-154 N of SR-175 (11400 S) South Jordan,0154,SR-154,008.900,,,Salt Lake,Urban Principal Arterial - Other,40.552486,-111.978813
+-0820,SR-154 North of 12600 S; South Jordan,0154,SR-154,007.500,,,Salt Lake,Urban Principal Arterial - Other,40.532745,-111.983902
+-0822,SR-190 Brighton Loop; Big Cottonwood Cyn,0190,SR-190,015.950,,,Salt Lake,Rural Minor Arterial,40.603977,-111.582466
+-0826,US-89 S of Center St; North Salt Lake,0089,US-89,385.300,,,Davis,Urban Principal Arterial - Other,40.840099,-111.911278
+-0827,SR-67 Legacy Pkwy S of Lagoon,0067,SR-67,011.358,,,Davis,Urban Principal Arterial - Other Freeways,40.976845,-111.897018
+-0828,SR-177 N of 950 N; Farmington,0177,SR-177,006.810,,,Davis,Urban Principal Arterial - Other,41.017368,-111.969589
+-0829,SR-177 N of 200 N; Kaysville,0177,SR-177,008.680,,,Davis,Urban Principal Arterial - Other,41.043884,-112.003265
+-0830,SR-177 N of 2700 W (Bluff Ridge Rd); Layton,0177,SR-177,011.150,,,Davis,Urban Principal Arterial - Other,41.06189,-112.044357
+-0831,SR-177 2450 S West Davis Corr; Syracuse,0177,SR-177,013.1505,,,Davis,Urban Principal Arterial - Other Freeways,41.07745,-112.070984
+-0832,SR-177 N of 700 S; Syracuse,0177,SR-177,015.393,,,Davis,Urban Principal Arterial - Other,41.104797,-112.093391
+-0833,SR-177 N of I-15/ Legacy Pkwy; Farmington,0177,SR-177,001.010,,,Davis,Urban Principal Arterial - Other,40.968475,-111.921509
+-0834,US-89 0.36 miles N of Park Lane; Farmington,0089,US-89,396.466,,,Davis,Urban Principal Arterial - Interstate,40.996075,-111.904709
+-0835,I-15 1500 South; SLC,0015,I-15,306.4970,,,Salt Lake,Urban Principal Arterial - Interstate,40.738213,-111.90432
+-0836,I-15P NB Collector Ramp 305; Ramp 55 0015PC30554,0015,I-15,306.3400,0015PC30554,000.9000,Salt Lake,Urban Principal Arterial - Interstate,40.735348,-111.904182
+-0837,I-15 SB Collector Ramp 305 0015NC30555,0015,I-15,306.3401,0015NC30555,000.7390,Salt Lake,Urban Principal Arterial - Interstate,40.736584,-111.905067
+-0838,FAR-3462 North Ogden Canyon; Liberty,3462,FAR-3462,007.408,,,Weber,Rural Major Collector,41.334354,-111.881027
+-0847,SR-85 4825 S Mountain View Corr; West Valley,0085,SR-85,021.8400,,,Salt Lake,Urban Principal Arterial - Other,40.664391,-112.034538
+-0848,SR-85 3835 S Mountain View Corr; West Valley,0085,SR-85,023.5744,,,Salt Lake,Urban Principal Arterial - Other,40.689014,-112.030312
+-0849,SR-85 3100 S Mountain View Corr; West Valley,0085,SR-85,024.5993,,,Salt Lake,Urban Principal Arterial - Other,40.703735,-112.028656
+-0850,SR-85 2400 S Mountain View Corr; West Valley,0085,SR-85,025.5554,,,Salt Lake,Urban Principal Arterial - Other,40.717369,-112.029648
+-0851,SR-85 2100 S Mountain View Corr; SLC,0085,SR-85,026.5482,,,Salt Lake,Urban Principal Arterial - Other,40.731754,-112.028748

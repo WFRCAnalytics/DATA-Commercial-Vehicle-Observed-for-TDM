@@ -27,6 +27,8 @@ data/
   RegionalBoundary.gpkg                      # WFRC/MAG regional boundary (for clipping CCS stations)
   UDOT_VehicleClassificationCounts/
     JKLP_Length_WFRC_2023_Sept_Nov.csv       # raw UDOT CCS vehicle-length classification counts
+    WFRC_261207/                             # 2025 (Sept-Nov) download: JKLP_Length_WFRC_2025_Sept_Nov.csv +
+                                              # SiteMetadata.csv -- used only by the 2025 Vehicle Mix section
     SiteData.csv                             # CCS station locations/metadata
     Length_to_Class.xlsx                     # UDOT length-bin reference (not read by the qmd; kept for context)
   FHWA_VM4_2023_UrbanTruckPct.csv            # FHWA VM-4 statewide truck-share comparison data
@@ -36,6 +38,7 @@ data/
                                               # gitignored -- fetched by scripts/fetch_hpms_full_ut_2023.py)
 data_processed/
   CCS_Reclass_Ratio_2025_2003.csv                        # written by the qmd itself (reclass-ratio-export cell)
+  Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv         # written by the qmd itself (vehicle-mix-2025-export cell)
   HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv     # written by scripts/build_hpms_vmt_by_county_facility.py
   HPMS_2023_VMT_by_County_FacilityType.png               # written by scripts/plot_hpms_vmt_by_county_facility.py
 scripts/

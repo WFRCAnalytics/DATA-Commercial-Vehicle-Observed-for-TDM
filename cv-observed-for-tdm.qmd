@@ -26,6 +26,7 @@ CSV exports of the data behind the tables and charts below:
 - [VMT Targets by Super District and Facility Type](data_processed/VMT_Targets_by_SuperDistrict_FacilityType.csv) — from [VMT Targets (Adjusted)](#vmt-targets-adjusted)
 - [CCS-Derived 2025/2003 Reclassification Ratio](data_processed/CCS_Reclass_Ratio_2025_2003.csv) — from [CCS-Derived 2025/2003 Reclassification Ratio](#ccs-derived-20252003-reclassification-ratio)
 - [2025 Recommended LT/MD/HV Split Factors](data_processed/LT_MD_HV_Split_Factors_2025.csv) — from [Recomputed LT/MD/HV Split Factors](#recomputed-ltmdhv-split-factors)
+- [2025 Vehicle Mix by FHWA Class, Freeway vs. Non-Freeway](data_processed/Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv) — from [2025 Vehicle Mix by FHWA Class](#vehicle-mix-by-fhwa-class-freeway-vs.-non-freeway)
 
 ```{python}
 # ==============================================================================
@@ -1145,3 +1146,172 @@ targets_long.to_csv("data_processed/VMT_Targets_by_SuperDistrict_FacilityType.cs
 ```
 
 [Download VMT Targets by Super District and Facility Type (CSV)](data_processed/VMT_Targets_by_SuperDistrict_FacilityType.csv)
+
+## 2025 Vehicle Mix by FHWA Class (Freeway vs. Non-Freeway)
+
+This section estimates the share of traffic in each of the 13 FHWA vehicle classes, separately for Freeway and Non-Freeway CCS stations. It uses the newer **2025 (Sept–Nov) UDOT CCS length counts**, `data/UDOT_VehicleClassificationCounts/WFRC_261207/`. Everything above this section still uses the 2023 counts. CCS stations record vehicle *length*, not axle class, so each station's length-bin volumes are converted to FHWA classes using UDOT Statistics' 2025 class-by-length-bin distribution, the same source as the 2025 LT/MD/HV factors in [Recomputed LT/MD/HV Split Factors](#recomputed-ltmdhv-split-factors).
+
+Method:
+
+1. **Stations:** each station in the 2025 site metadata is clipped to the region and matched to a model segment the same way as [CCS Station Truck Percentages](#ccs-station-truck-percentages), and the same manually excluded sites are dropped. Stations whose matched segment has a model `FTCLASS` of Freeway are **Freeway**, and all others (Expressway, arterials, collectors) are **Non-Freeway**. Stations that match no model segment, outside the model area, are dropped. Site `-0831` (SR-177 West Davis Corridor) is set to Freeway by hand. That road isn't in the v1000 network, so the station would otherwise snap to a nearby Collector.
+2. **Volumes:** for Tue/Wed/Thu days with all 24 hours reported, each station's daily count in each length bin is averaged across days.
+3. **Mix:** for each group, station volumes are summed by length bin, so the result is volume-weighted like the rest of this page. Each bin's volume is split into the 13 classes using the 2025 class shares, then the class volumes are divided by the group total.
+
+```{python}
+# | label: vehicle-mix-2025
+
+VMIX_COUNTS = "data/UDOT_VehicleClassificationCounts/WFRC_261207/JKLP_Length_WFRC_2025_Sept_Nov.csv"
+VMIX_SITES = "data/UDOT_VehicleClassificationCounts/WFRC_261207/SiteMetadata.csv"
+
+FHWA_CLASSES = pd.DataFrame(
+    {
+        "FHWA Class": range(1, 14),
+        "Description": [
+            "Motorcycles",
+            "Passenger Cars",
+            "Other 2-Axle, 4-Tire Single Unit (pickups, vans)",
+            "Buses",
+            "2-Axle, 6-Tire Single Unit Trucks",
+            "3-Axle Single Unit Trucks",
+            "4+ Axle Single Unit Trucks",
+            "4 or Fewer Axle Single Trailer Trucks",
+            "5-Axle Single Trailer Trucks",
+            "6+ Axle Single Trailer Trucks",
+            "5 or Fewer Axle Multi-Trailer Trucks",
+            "6-Axle Multi-Trailer Trucks",
+            "7+ Axle Multi-Trailer Trucks",
+        ],
+        "Group": ["LT"] * 4 + ["MD"] * 3 + ["HV"] * 6,
+    }
+)
+
+# UDOT Statistics 2025 FHWA class shares within each length bin
+# (Length_to_Class.xlsx, 2025 table). Rows sum to 1.0 within source rounding;
+# renormalized below.
+class_by_bin_2025 = pd.DataFrame.from_dict(
+    {
+        "L0-8": [1.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000],
+        "L8-20": [0.000806, 0.756660, 0.230688, 0.000002, 0.011337, 0.000216, 0.000280, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000],
+        "L20-30": [0.002766, 0.053489, 0.734672, 0.000167, 0.156246, 0.043677, 0.008153, 0.000219, 0.000476, 0.000000, 0.000000, 0.000000, 0.000124],
+        "L30-50": [0.002331, 0.062702, 0.553746, 0.049649, 0.176994, 0.053620, 0.017970, 0.067867, 0.007695, 0.003553, 0.000000, 0.000000, 0.003852],
+        "L50-79": [0.000112, 0.001008, 0.014874, 0.001146, 0.022126, 0.000656, 0.000085, 0.050796, 0.831164, 0.052280, 0.009830, 0.007144, 0.008779],
+        "L79-120": [0.000144, 0.007321, 0.001519, 0.000441, 0.000965, 0.000978, 0.000000, 0.002350, 0.246900, 0.069350, 0.018180, 0.064149, 0.587701],
+    },
+    orient="index",
+    columns=list(range(1, 14)),
+)
+class_by_bin_2025 = class_by_bin_2025.div(class_by_bin_2025.sum(axis=1), axis=0)
+
+# --- Stations: clip to region and match to model segments (same logic as ccs-spatial-join)
+df_sites_2025 = pd.read_csv(VMIX_SITES, dtype={"SITE": str, "ROUTE": str})
+gdf_sites_2025 = (
+    gpd.GeoDataFrame(
+        df_sites_2025,
+        geometry=gpd.points_from_xy(df_sites_2025.LONGITUDE, df_sites_2025.LATITUDE),
+        crs="EPSG:4326",
+    )
+    .to_crs(CRS_UTM)
+    .clip(gdf_region)
+)
+gdf_sites_2025["ROUTE"] = pd.to_numeric(gdf_sites_2025["ROUTE"], errors="coerce").fillna(0).astype(int)
+gdf_sites_2025["MILEPOST"] = pd.to_numeric(gdf_sites_2025["MilePost"], errors="coerce")
+
+vmix_matches = []
+for _, row in gdf_sites_2025.iterrows():
+    route_segs = gdf_net_join[gdf_net_join["MODEL_ROUTE"] == row["ROUTE"]] if row["ROUTE"] > 0 else gdf_net_join.iloc[0:0]
+    mp_match = route_segs[
+        (route_segs["BMP"] <= row["MILEPOST"] + 0.001) & (route_segs["EMP"] >= row["MILEPOST"] - 0.001)
+    ]
+    candidates = mp_match if not mp_match.empty else gdf_net_join
+    vmix_matches.append(
+        {"SITE": row["SITE"], "MATCHED_SEGID": candidates.loc[candidates.distance(row["geometry"]).idxmin(), "SEGID"]}
+    )
+
+vmix_bridge = (
+    pd.DataFrame(vmix_matches)
+    .merge(ft_lookup, left_on="MATCHED_SEGID", right_on="SEGID", how="left")
+    .drop(columns=["SEGID"])
+)
+vmix_bridge.loc[vmix_bridge["SITE"] == "-0831", "FTCLASS"] = "Freeway"  # West Davis Corridor, not in v1000 network
+vmix_bridge = vmix_bridge[
+    ~vmix_bridge["SITE"].isin(["-0680", "-0816", "-0302", "-0664"]) & vmix_bridge["FTCLASS"].notna()
+]
+vmix_bridge["Facility"] = np.where(vmix_bridge["FTCLASS"] == "Freeway", "Freeway", "Non-Freeway")
+
+# --- Average Tue/Wed/Thu daily volume by length bin, complete days only
+vmix_counts = pd.read_csv(VMIX_COUNTS, dtype={"SITE": str})
+vmix_counts["DATE_ONLY"] = pd.to_datetime(vmix_counts["DATE_ONLY"])
+vmix_counts = vmix_counts[vmix_counts["DATE_ONLY"].dt.dayofweek.isin([1, 2, 3])]
+hours_per_day = vmix_counts.groupby(["SITE", "DATE_ONLY"])["hour"].transform("nunique")
+vmix_partial_days = vmix_counts.loc[hours_per_day < 24, ["SITE", "DATE_ONLY"]].drop_duplicates().shape[0]
+vmix_counts = vmix_counts[hours_per_day == 24]
+
+vmix_site_bins = (
+    vmix_counts.groupby(["SITE", "DATE_ONLY", "length_def"])["count"].sum()
+    .groupby(["SITE", "length_def"]).mean()
+    .unstack()
+    .reindex(columns=BIN_ORDER)
+    .reset_index()
+    .merge(vmix_bridge[["SITE", "Facility"]], on="SITE", how="inner")
+)
+
+# --- Volume-weighted bin totals by facility group, then convert to FHWA classes
+vmix_bins = vmix_site_bins.groupby("Facility")[BIN_ORDER].sum()
+vmix_bins.loc["All Stations"] = vmix_bins.sum()
+vmix_class_vol = vmix_bins.dot(class_by_bin_2025)
+vmix_pct = vmix_class_vol.div(vmix_class_vol.sum(axis=1), axis=0) * 100
+
+vmix_stations = vmix_site_bins.groupby("Facility")["SITE"].nunique()
+vmix_stations["All Stations"] = vmix_stations.sum()
+
+vehicle_mix_2025 = FHWA_CLASSES.merge(
+    vmix_pct.T.rename_axis("FHWA Class").reset_index(), on="FHWA Class"
+)[["FHWA Class", "Description", "Group", "Freeway", "Non-Freeway", "All Stations"]]
+
+vmix_bin_pct = vmix_bins.div(vmix_bins.sum(axis=1), axis=0) * 100
+```
+
+`{python} f"{vmix_stations['Freeway']:.0f}"` Freeway and `{python} f"{vmix_stations['Non-Freeway']:.0f}"` Non-Freeway stations are used. `{python} f"{vmix_partial_days:,}"` station-days with fewer than 24 reported hours were excluded.
+
+```{python}
+# | label: vehicle-mix-2025-table
+
+vmix_group_rows = (
+    vehicle_mix_2025.groupby("Group", sort=False)[["Freeway", "Non-Freeway", "All Stations"]].sum()
+    .reset_index()
+    .assign(**{"FHWA Class": lambda d: d["Group"] + " subtotal", "Description": ""})
+)
+vmix_display = vehicle_mix_2025.astype({"FHWA Class": str})
+vmix_display = pd.concat([vmix_display, vmix_group_rows], ignore_index=True)[
+    ["FHWA Class", "Description", "Group", "Freeway", "Non-Freeway", "All Stations"]
+]
+
+styler = vmix_display.style.format(
+    {"Freeway": "{:.2f}%", "Non-Freeway": "{:.2f}%", "All Stations": "{:.2f}%"}
+).hide(axis="index")
+right_align(styler)
+```
+
+The **Group** column rolls the classes up the same way as the rest of this page: Classes 1–4 are LT, 5–7 are MD, and 8–13 are HV.
+
+The main difference between the two groups is in the combination-truck classes. Class 9 (5-axle semis) is `{python} f"{vmix_pct.loc['Freeway', 9]:.1f}"`% of Freeway volume and `{python} f"{vmix_pct.loc['Non-Freeway', 9]:.1f}"`% of Non-Freeway volume. The single-unit truck classes (5–7) are nearly identical between the two groups. That is because almost all of their volume comes from the `L20-30` and `L30-50` bins, which make up a similar share of traffic in both groups.
+
+**Caveat on Class 1:** UDOT's table assigns the shortest bin (`L0-8`) entirely to motorcycles. That bin is `{python} f"{vmix_bin_pct.loc['Freeway', 'L0-8']:.1f}"`% of Freeway volume versus `{python} f"{vmix_bin_pct.loc['Non-Freeway', 'L0-8']:.1f}"`% of Non-Freeway volume. Some of the Freeway figure is likely detector noise, such as short or split vehicle detections at high speed, rather than real motorcycles. Treat the Freeway Class 1 share as an upper bound.
+
+**Length-bin share of volume behind the table above:**
+
+```{python}
+# | label: vehicle-mix-2025-bins
+
+vmix_bin_display = vmix_bin_pct.reindex(["Freeway", "Non-Freeway", "All Stations"]).rename_axis("Facility").reset_index()
+styler = vmix_bin_display.style.format({b: "{:.2f}%" for b in BIN_ORDER}).hide(axis="index")
+right_align(styler)
+```
+
+```{python}
+# | label: vehicle-mix-2025-export
+
+vehicle_mix_2025.to_csv("data_processed/Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv", index=False, float_format="%.4f")
+```
+
+[Download 2025 Vehicle Mix by FHWA Class, Freeway vs. Non-Freeway (CSV)](data_processed/Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv)
