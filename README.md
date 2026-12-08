@@ -20,7 +20,9 @@ DY_Vol_HV`).
 ## Contents
 
 ```
-cv-observed-for-tdm.qmd     # the report
+cv-observed-for-tdm.qmd     # the main Truck Validation report
+vehicle-mix-2025.qmd        # separate page: 2025 FHWA 13-class vehicle mix, Freeway vs. Non-Freeway,
+                            # with an interactive station map (linked from the top of the main report)
 data/
   Summary_SEGID.csv                          # model segment volumes (run C48)
   seg_shp/WFv1000_Segments.*                 # model network shapefile (HPMS fields, route/milepost)
@@ -28,7 +30,7 @@ data/
   UDOT_VehicleClassificationCounts/
     JKLP_Length_WFRC_2023_Sept_Nov.csv       # raw UDOT CCS vehicle-length classification counts
     WFRC_261207/                             # 2025 (Sept-Nov) download: JKLP_Length_WFRC_2025_Sept_Nov.csv +
-                                              # SiteMetadata.csv -- used only by the 2025 Vehicle Mix section
+                                              # SiteMetadata.csv -- used only by vehicle-mix-2025.qmd
     SiteData.csv                             # CCS station locations/metadata
     Length_to_Class.xlsx                     # UDOT length-bin reference (not read by the qmd; kept for context)
   FHWA_VM4_2023_UrbanTruckPct.csv            # FHWA VM-4 statewide truck-share comparison data
@@ -38,7 +40,8 @@ data/
                                               # gitignored -- fetched by scripts/fetch_hpms_full_ut_2023.py)
 data_processed/
   CCS_Reclass_Ratio_2025_2003.csv                        # written by the qmd itself (reclass-ratio-export cell)
-  Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv         # written by the qmd itself (vehicle-mix-2025-export cell)
+  Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv         # written by vehicle-mix-2025.qmd (vehicle-mix-2025-export cell)
+  Vehicle_Mix_FHWA13_by_Station_2025.csv                 # written by vehicle-mix-2025.qmd (vehicle-mix-2025-export cell)
   HPMS_2023_VMT_by_SuperDistrict_FunctionalClass.csv     # written by scripts/build_hpms_vmt_by_county_facility.py
   HPMS_2023_VMT_by_County_FacilityType.png               # written by scripts/plot_hpms_vmt_by_county_facility.py
 scripts/
@@ -75,15 +78,17 @@ Then render:
 
 ```
 quarto render cv-observed-for-tdm.qmd
+quarto render vehicle-mix-2025.qmd
 ```
 
-All paths in the qmd are relative to this folder, so it can be moved/copied anywhere
+All paths in the qmds are relative to this folder, so it can be moved/copied anywhere
 without further changes.
 
 ## Publishing to GitHub Pages
 
-`.github/workflows/publish.yml` renders the qmd and pushes it to the `gh-pages` branch
-on every push to `main` (or on manual trigger via the Actions tab). It needs two
+`.github/workflows/publish.yml` renders both qmds, assembles them into `_site/` (the main
+report is also copied to `index.html` so the site root shows it), and pushes that to the
+`gh-pages` branch on every push to `main` (or on manual trigger via the Actions tab). It needs two
 one-time repo settings, both under **Settings**:
 
 - **Actions → General → Workflow permissions**: set to "Read and write permissions" (the
@@ -95,8 +100,6 @@ The live site is at https://WFRCAnalytics.github.io/DATA-Commercial-Vehicle-Obse
 The `gh-pages` branch is deploy output only -- don't edit it directly, it's overwritten
 on every publish.
 
-To publish manually instead (e.g. to test a change before pushing to `main`):
-
-```
-quarto publish gh-pages cv-observed-for-tdm.qmd
-```
+To publish manually, run the workflow from the Actions tab ("Run workflow"). Don't use
+`quarto publish gh-pages <file>.qmd`: it publishes only that one page and would remove
+the other from the site.

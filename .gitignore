@@ -1,3 +1,8 @@
 # Large FHWA HPMS extract -- exceeds GitHub's 100MB file limit.
 # Regenerate locally with: python scripts/fetch_hpms_full_ut_2023.py
 data/HPMS_FULL_UT_2023.gpkg
+
+# Quarto render intermediates and the CI-assembled site
+*.quarto_ipynb
+_site/
+gh-pages-wt/

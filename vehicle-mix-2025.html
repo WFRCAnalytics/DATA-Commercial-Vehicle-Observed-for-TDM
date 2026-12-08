@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2025 Vehicle Mix by FHWA Class</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="vehicle-mix-2025_files/libs/clipboard/clipboard.min.js"></script>
+<script src="vehicle-mix-2025_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="vehicle-mix-2025_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="vehicle-mix-2025_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="vehicle-mix-2025_files/libs/quarto-html/popper.min.js"></script>
+<script src="vehicle-mix-2025_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="vehicle-mix-2025_files/libs/quarto-html/anchor.min.js"></script>
+<link href="vehicle-mix-2025_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="vehicle-mix-2025_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="vehicle-mix-2025_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="vehicle-mix-2025_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="vehicle-mix-2025_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script type="module" src="vehicle-mix-2025_files/libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="vehicle-mix-2025_files/libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">2025 Vehicle Mix by FHWA Class</h1>
+<p class="subtitle lead">Freeway vs.&nbsp;Non-Freeway CCS Stations</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This page estimates the share of traffic in each of the 13 FHWA vehicle classes, separately for Freeway and Non-Freeway CCS stations. It uses the <strong>2025 (Sept–Nov) UDOT CCS length counts</strong>, <code>data/UDOT_VehicleClassificationCounts/WFRC_261207/</code>; the main <a href="cv-observed-for-tdm.html">Truck Validation report</a> still uses the 2023 counts. CCS stations record vehicle <em>length</em>, not axle class, so each station’s length-bin volumes are converted to FHWA classes using UDOT Statistics’ 2025 class-by-length-bin distribution. That is the same source as the 2025 LT/MD/HV factors in <a href="cv-observed-for-tdm.html#recomputed-ltmdhv-split-factors">Recomputed LT/MD/HV Split Factors</a>.</p>
+<section id="downloads" class="level2">
+<h2 class="anchored" data-anchor-id="downloads">Downloads</h2>
+<ul>
+<li><a href="data_processed/Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv">2025 Vehicle Mix by FHWA Class, Freeway vs.&nbsp;Non-Freeway (CSV)</a> — from <a href="#freeway-vs.-non-freeway-mix">Freeway vs.&nbsp;Non-Freeway Mix</a></li>
+<li><a href="data_processed/Vehicle_Mix_FHWA13_by_Station_2025.csv">2025 Vehicle Mix by FHWA Class, by Station (CSV)</a> — from <a href="#explore-by-station">Explore by Station</a></li>
+</ul>
+</section>
+<section id="method" class="level2">
+<h2 class="anchored" data-anchor-id="method">Method</h2>
+<ol type="1">
+<li><strong>Stations:</strong> each station in the 2025 site metadata is clipped to the region and matched to a model segment the same way as <a href="cv-observed-for-tdm.html#ccs-station-truck-percentages">CCS Station Truck Percentages</a> on the main report, and the same manually excluded sites are dropped. Stations whose matched segment has a model <code>FTCLASS</code> of Freeway are <strong>Freeway</strong>, and all others (Expressway, arterials, collectors) are <strong>Non-Freeway</strong>. Stations that match no model segment, outside the model area, are dropped. Site <code>-0831</code> (SR-177 West Davis Corridor) is set to Freeway by hand. That road isn’t in the v1000 network, so the station would otherwise snap to a nearby Collector.</li>
+<li><strong>Volumes:</strong> for Tue/Wed/Thu days with all 24 hours reported, each station’s daily count in each length bin is averaged across days.</li>
+<li><strong>Mix:</strong> for each group, station volumes are summed by length bin, so the result is volume-weighted like the main report. Each bin’s volume is split into the 13 classes using the 2025 class shares, then the class volumes are divided by the group total.</li>
+</ol>
+</section>
+<section id="freeway-vs.-non-freeway-mix" class="level2">
+<h2 class="anchored" data-anchor-id="freeway-vs.-non-freeway-mix">Freeway vs.&nbsp;Non-Freeway Mix</h2>
+<p>51 Freeway and 69 Non-Freeway stations are used. 26 station-days with fewer than 24 reported hours were excluded.</p>
+<div id="cell-vehicle-mix-2025-table" class="cell" data-execution_count="3">
+<div id="vehicle-mix-2025-table" class="cell-output cell-output-display" data-execution_count="9">
+<style type="text/css">
+#T_7841f th.col_heading.col3 {
+  text-align: right;
+}
+#T_7841f th.col_heading.col4 {
+  text-align: right;
+}
+#T_7841f th.col_heading.col5 {
+  text-align: right;
+}
+#T_7841f_row0_col3, #T_7841f_row0_col4, #T_7841f_row0_col5, #T_7841f_row1_col3, #T_7841f_row1_col4, #T_7841f_row1_col5, #T_7841f_row2_col3, #T_7841f_row2_col4, #T_7841f_row2_col5, #T_7841f_row3_col3, #T_7841f_row3_col4, #T_7841f_row3_col5, #T_7841f_row4_col3, #T_7841f_row4_col4, #T_7841f_row4_col5, #T_7841f_row5_col3, #T_7841f_row5_col4, #T_7841f_row5_col5, #T_7841f_row6_col3, #T_7841f_row6_col4, #T_7841f_row6_col5, #T_7841f_row7_col3, #T_7841f_row7_col4, #T_7841f_row7_col5, #T_7841f_row8_col3, #T_7841f_row8_col4, #T_7841f_row8_col5, #T_7841f_row9_col3, #T_7841f_row9_col4, #T_7841f_row9_col5, #T_7841f_row10_col3, #T_7841f_row10_col4, #T_7841f_row10_col5, #T_7841f_row11_col3, #T_7841f_row11_col4, #T_7841f_row11_col5, #T_7841f_row12_col3, #T_7841f_row12_col4, #T_7841f_row12_col5, #T_7841f_row13_col3, #T_7841f_row13_col4, #T_7841f_row13_col5, #T_7841f_row14_col3, #T_7841f_row14_col4, #T_7841f_row14_col5, #T_7841f_row15_col3, #T_7841f_row15_col4, #T_7841f_row15_col5 {
+  text-align: right;
+}
+</style>
+
+<table id="T_7841f" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_7841f_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">FHWA Class</th>
+<th id="T_7841f_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Description</th>
+<th id="T_7841f_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Group</th>
+<th id="T_7841f_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Freeway</th>
+<th id="T_7841f_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Non-Freeway</th>
+<th id="T_7841f_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">All Stations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_7841f_row0_col0" class="data row0 col0">1</td>
+<td id="T_7841f_row0_col1" class="data row0 col1">Motorcycles</td>
+<td id="T_7841f_row0_col2" class="data row0 col2">LT</td>
+<td id="T_7841f_row0_col3" class="data row0 col3">2.52%</td>
+<td id="T_7841f_row0_col4" class="data row0 col4">0.48%</td>
+<td id="T_7841f_row0_col5" class="data row0 col5">2.03%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row1_col0" class="data row1 col0">2</td>
+<td id="T_7841f_row1_col1" class="data row1 col1">Passenger Cars</td>
+<td id="T_7841f_row1_col2" class="data row1 col2">LT</td>
+<td id="T_7841f_row1_col3" class="data row1 col3">54.36%</td>
+<td id="T_7841f_row1_col4" class="data row1 col4">58.59%</td>
+<td id="T_7841f_row1_col5" class="data row1 col5">55.37%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row2_col0" class="data row2 col0">3</td>
+<td id="T_7841f_row2_col1" class="data row2 col1">Other 2-Axle, 4-Tire Single Unit (pickups, vans)</td>
+<td id="T_7841f_row2_col2" class="data row2 col2">LT</td>
+<td id="T_7841f_row2_col3" class="data row2 col3">31.57%</td>
+<td id="T_7841f_row2_col4" class="data row2 col4">32.83%</td>
+<td id="T_7841f_row2_col5" class="data row2 col5">31.87%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row3_col0" class="data row3 col0">4</td>
+<td id="T_7841f_row3_col1" class="data row3 col1">Buses</td>
+<td id="T_7841f_row3_col2" class="data row3 col2">LT</td>
+<td id="T_7841f_row3_col3" class="data row3 col3">0.22%</td>
+<td id="T_7841f_row3_col4" class="data row3 col4">0.21%</td>
+<td id="T_7841f_row3_col5" class="data row3 col5">0.22%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row4_col0" class="data row4 col0">5</td>
+<td id="T_7841f_row4_col1" class="data row4 col1">2-Axle, 6-Tire Single Unit Trucks</td>
+<td id="T_7841f_row4_col2" class="data row4 col2">MD</td>
+<td id="T_7841f_row4_col3" class="data row4 col3">4.39%</td>
+<td id="T_7841f_row4_col4" class="data row4 col4">4.39%</td>
+<td id="T_7841f_row4_col5" class="data row4 col5">4.39%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row5_col0" class="data row5 col0">6</td>
+<td id="T_7841f_row5_col1" class="data row5 col1">3-Axle Single Unit Trucks</td>
+<td id="T_7841f_row5_col2" class="data row5 col2">MD</td>
+<td id="T_7841f_row5_col3" class="data row5 col3">1.02%</td>
+<td id="T_7841f_row5_col4" class="data row5 col4">1.01%</td>
+<td id="T_7841f_row5_col5" class="data row5 col5">1.02%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row6_col0" class="data row6 col0">7</td>
+<td id="T_7841f_row6_col1" class="data row6 col1">4+ Axle Single Unit Trucks</td>
+<td id="T_7841f_row6_col2" class="data row6 col2">MD</td>
+<td id="T_7841f_row6_col3" class="data row6 col3">0.24%</td>
+<td id="T_7841f_row6_col4" class="data row6 col4">0.24%</td>
+<td id="T_7841f_row6_col5" class="data row6 col5">0.24%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row7_col0" class="data row7 col0">8</td>
+<td id="T_7841f_row7_col1" class="data row7 col1">4 or Fewer Axle Single Trailer Trucks</td>
+<td id="T_7841f_row7_col2" class="data row7 col2">HV</td>
+<td id="T_7841f_row7_col3" class="data row7 col3">0.50%</td>
+<td id="T_7841f_row7_col4" class="data row7 col4">0.36%</td>
+<td id="T_7841f_row7_col5" class="data row7 col5">0.46%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row8_col0" class="data row8 col0">9</td>
+<td id="T_7841f_row8_col1" class="data row8 col1">5-Axle Single Trailer Trucks</td>
+<td id="T_7841f_row8_col2" class="data row8 col2">HV</td>
+<td id="T_7841f_row8_col3" class="data row8 col3">3.68%</td>
+<td id="T_7841f_row8_col4" class="data row8 col4">1.35%</td>
+<td id="T_7841f_row8_col5" class="data row8 col5">3.12%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row9_col0" class="data row9 col0">10</td>
+<td id="T_7841f_row9_col1" class="data row9 col1">6+ Axle Single Trailer Trucks</td>
+<td id="T_7841f_row9_col2" class="data row9 col2">HV</td>
+<td id="T_7841f_row9_col3" class="data row9 col3">0.33%</td>
+<td id="T_7841f_row9_col4" class="data row9 col4">0.13%</td>
+<td id="T_7841f_row9_col5" class="data row9 col5">0.28%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row10_col0" class="data row10 col0">11</td>
+<td id="T_7841f_row10_col1" class="data row10 col1">5 or Fewer Axle Multi-Trailer Trucks</td>
+<td id="T_7841f_row10_col2" class="data row10 col2">HV</td>
+<td id="T_7841f_row10_col3" class="data row10 col3">0.07%</td>
+<td id="T_7841f_row10_col4" class="data row10 col4">0.02%</td>
+<td id="T_7841f_row10_col5" class="data row10 col5">0.06%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row11_col0" class="data row11 col0">12</td>
+<td id="T_7841f_row11_col1" class="data row11 col1">6-Axle Multi-Trailer Trucks</td>
+<td id="T_7841f_row11_col2" class="data row11 col2">HV</td>
+<td id="T_7841f_row11_col3" class="data row11 col3">0.13%</td>
+<td id="T_7841f_row11_col4" class="data row11 col4">0.04%</td>
+<td id="T_7841f_row11_col5" class="data row11 col5">0.11%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row12_col0" class="data row12 col0">13</td>
+<td id="T_7841f_row12_col1" class="data row12 col1">7+ Axle Multi-Trailer Trucks</td>
+<td id="T_7841f_row12_col2" class="data row12 col2">HV</td>
+<td id="T_7841f_row12_col3" class="data row12 col3">0.98%</td>
+<td id="T_7841f_row12_col4" class="data row12 col4">0.34%</td>
+<td id="T_7841f_row12_col5" class="data row12 col5">0.82%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row13_col0" class="data row13 col0">LT subtotal</td>
+<td id="T_7841f_row13_col1" class="data row13 col1"></td>
+<td id="T_7841f_row13_col2" class="data row13 col2">LT</td>
+<td id="T_7841f_row13_col3" class="data row13 col3">88.67%</td>
+<td id="T_7841f_row13_col4" class="data row13 col4">92.11%</td>
+<td id="T_7841f_row13_col5" class="data row13 col5">89.49%</td>
+</tr>
+<tr class="odd">
+<td id="T_7841f_row14_col0" class="data row14 col0">MD subtotal</td>
+<td id="T_7841f_row14_col1" class="data row14 col1"></td>
+<td id="T_7841f_row14_col2" class="data row14 col2">MD</td>
+<td id="T_7841f_row14_col3" class="data row14 col3">5.65%</td>
+<td id="T_7841f_row14_col4" class="data row14 col4">5.65%</td>
+<td id="T_7841f_row14_col5" class="data row14 col5">5.65%</td>
+</tr>
+<tr class="even">
+<td id="T_7841f_row15_col0" class="data row15 col0">HV subtotal</td>
+<td id="T_7841f_row15_col1" class="data row15 col1"></td>
+<td id="T_7841f_row15_col2" class="data row15 col2">HV</td>
+<td id="T_7841f_row15_col3" class="data row15 col3">5.68%</td>
+<td id="T_7841f_row15_col4" class="data row15 col4">2.24%</td>
+<td id="T_7841f_row15_col5" class="data row15 col5">4.86%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The <strong>Group</strong> column rolls the classes up the same way as the main report: Classes 1–4 are LT, 5–7 are MD, and 8–13 are HV.</p>
+<p>The main difference between the two groups is in the combination-truck classes. Class 9 (5-axle semis) is 3.7% of Freeway volume and 1.3% of Non-Freeway volume. The single-unit truck classes (5–7) are nearly identical between the two groups. That is because almost all of their volume comes from the <code>L20-30</code> and <code>L30-50</code> bins, which make up a similar share of traffic in both groups.</p>
+<p><strong>Caveat on Class 1:</strong> UDOT’s table assigns the shortest bin (<code>L0-8</code>) entirely to motorcycles. That bin is 2.4% of Freeway volume versus 0.4% of Non-Freeway volume. Some of the Freeway figure is likely detector noise, such as short or split vehicle detections at high speed, rather than real motorcycles. Treat the Freeway Class 1 share as an upper bound.</p>
+</section>
+<section id="length-bin-shares" class="level2">
+<h2 class="anchored" data-anchor-id="length-bin-shares">Length-Bin Shares</h2>
+<p>Share of volume in each length bin, behind the table above:</p>
+<div id="cell-vehicle-mix-2025-bins" class="cell" data-execution_count="4">
+<div id="vehicle-mix-2025-bins" class="cell-output cell-output-display" data-execution_count="10">
+<style type="text/css">
+#T_57428 th.col_heading.col1 {
+  text-align: right;
+}
+#T_57428 th.col_heading.col2 {
+  text-align: right;
+}
+#T_57428 th.col_heading.col3 {
+  text-align: right;
+}
+#T_57428 th.col_heading.col4 {
+  text-align: right;
+}
+#T_57428 th.col_heading.col5 {
+  text-align: right;
+}
+#T_57428 th.col_heading.col6 {
+  text-align: right;
+}
+#T_57428_row0_col1, #T_57428_row0_col2, #T_57428_row0_col3, #T_57428_row0_col4, #T_57428_row0_col5, #T_57428_row0_col6, #T_57428_row1_col1, #T_57428_row1_col2, #T_57428_row1_col3, #T_57428_row1_col4, #T_57428_row1_col5, #T_57428_row1_col6, #T_57428_row2_col1, #T_57428_row2_col2, #T_57428_row2_col3, #T_57428_row2_col4, #T_57428_row2_col5, #T_57428_row2_col6 {
+  text-align: right;
+}
+</style>
+
+<table id="T_57428" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_57428_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Facility</th>
+<th id="T_57428_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">L0-8</th>
+<th id="T_57428_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">L8-20</th>
+<th id="T_57428_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">L20-30</th>
+<th id="T_57428_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">L30-50</th>
+<th id="T_57428_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">L50-79</th>
+<th id="T_57428_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">L79-120</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_57428_row0_col0" class="data row0 col0">Freeway</td>
+<td id="T_57428_row0_col1" class="data row0 col1">2.40%</td>
+<td id="T_57428_row0_col2" class="data row0 col2">70.23%</td>
+<td id="T_57428_row0_col3" class="data row0 col3">17.60%</td>
+<td id="T_57428_row0_col4" class="data row0 col4">4.29%</td>
+<td id="T_57428_row0_col5" class="data row0 col5">3.91%</td>
+<td id="T_57428_row0_col6" class="data row0 col6">1.57%</td>
+</tr>
+<tr class="even">
+<td id="T_57428_row1_col0" class="data row1 col0">Non-Freeway</td>
+<td id="T_57428_row1_col1" class="data row1 col1">0.36%</td>
+<td id="T_57428_row1_col2" class="data row1 col2">75.82%</td>
+<td id="T_57428_row1_col3" class="data row1 col3">17.70%</td>
+<td id="T_57428_row1_col4" class="data row1 col4">4.16%</td>
+<td id="T_57428_row1_col5" class="data row1 col5">1.42%</td>
+<td id="T_57428_row1_col6" class="data row1 col6">0.53%</td>
+</tr>
+<tr class="odd">
+<td id="T_57428_row2_col0" class="data row2 col0">All Stations</td>
+<td id="T_57428_row2_col1" class="data row2 col1">1.92%</td>
+<td id="T_57428_row2_col2" class="data row2 col2">71.56%</td>
+<td id="T_57428_row2_col3" class="data row2 col3">17.62%</td>
+<td id="T_57428_row2_col4" class="data row2 col4">4.26%</td>
+<td id="T_57428_row2_col5" class="data row2 col5">3.31%</td>
+<td id="T_57428_row2_col6" class="data row2 col6">1.32%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="explore-by-station" class="level2">
+<h2 class="anchored" data-anchor-id="explore-by-station">Explore by Station</h2>
+<p>Click a station on the map, or pick one from the list, to see its own vehicle-class distribution and count statistics. Marker size shows <strong>AWDT</strong>: average weekday daily traffic, averaged over complete Tue/Wed/Thu days in Sept–Nov 2025. In the chart, colored bars are the selected station and black ticks are the average for its facility group (Freeway or Non-Freeway). Class shares are estimated from length bins with the 2025 UDOT class-by-length table, so stations differ only through their length-bin mix.</p>
+<div id="cell-vehicle-mix-2025-stations" class="cell" data-execution_count="5">
+<div id="vehicle-mix-2025-stations" class="cell-output cell-output-display">
+<script type="ojs-define">{"contents": [{"name": "vmix_station_ojs", "value": {"site": ["-0301", "-0306", "-0312", "-0315", "-0316", "-0317", "-0319", "-0321", "-0322", "-0325", "-0327", "-0329", "-0332", "-0333", "-0335", "-0340", "-0341", "-0348", "-0349", "-0350", "-0351", "-0353", "-0354", "-0355", "-0406", "-0407", "-0408", "-0409", "-0416", "-0501", "-0601", "-0602", "-0611", "-0612", "-0613", "-0616", "-0617", "-0619", "-0624", "-0625", "-0626", "-0627", "-0628", "-0629", "-0630", "-0631", "-0632", "-0633", "-0634", "-0635", "-0636", "-0637", "-0638", "-0639", "-0640", "-0641", "-0642", "-0643", "-0644", "-0645", "-0646", "-0647", "-0648", "-0649", "-0650", "-0651", "-0653", "-0654", "-0655", "-0656", "-0657", "-0658", "-0659", "-0660", "-0661", "-0662", "-0663", "-0665", "-0667", "-0668", "-0669", "-0670", "-0671", "-0672", "-0673", "-0674", "-0675", "-0676", "-0677", "-0682", "-0686", "-0687", "-0688", "-0689", "-0690", "-0711", "-0757", "-0810", "-0813", "-0817", "-0818", "-0819", "-0820", "-0826", "-0827", "-0828", "-0829", "-0830", "-0831", "-0832", "-0833", "-0834", "-0835", "-0836", "-0837", "-0847", "-0848", "-0849", "-0850", "-0851"], "desc": ["I-80 1 mile E of I 215 Int; Parleys Canyon", "I-15 2 miles N of Center Street; Provo", "US-6 4.5 miles SE of US-89; Moark Jct", "I-15 0.5 Miles S of West Davis Corridor", "US-89 0.6 miles S of Antelope Dr; Layton", "SR-210 Mouth of Little Cottonwood Canyon; SLC", "US-189 1 mile W of SR 92; Provo Cyn; Vivian Park", "US-6 0.1 miles W of SR-68; Elberta", "SR-190 Mouth of Big Cottonwood Cyn", "US-89 1086 S State Street; SLC", "US-6 0.2 mile W of Center Street; Spanish Fork", "US-89 3450 S Washington Blvd; Ogden", "SR-186 950 S Foothill Blvd; SLC", "SR-71 1040 S 700 E; SLC", "SR-173 960 W 5400 S; Murray", "I-80 1325 W; SLC", "I-80 1 mile E of 300 E Overpass; SLC", "I-15 0.5 mile S of 31st Street; Ogden", "I-15 1.6 miles N of Santaquin Int", "US-189 3200 N University Ave; Provo", "I-215 1050 W; SLC", "I-215 2500 S; SLC", "SR-171 1200 W 3300 S; SLC", "SR-171 7356 W 3500 South; Magna", "SR-71 4550 S 700 East; SLC", "SR-68 Camp Williams Substation", "SR-68 1200 S Redwood Road; SLC", "FAR-2330 1200 W North Temple; SLC", "US-89 Birdseye; 9.8 miles S of US-6", "I-215 0.68 mile N of 2100 N Int; SLC", "SR-92 American Fork Canyon W Toll Booth", "SR-92 American Fork Canyon E Toll Booth", "I-15 1.34 miles S of SR-77 Int; Springville", "I-15 N of SR-126 Int; Layton", "I-15 0.65 miles N of Perry PoE", "I-15 0.7 miles N of I-215 On-Ramp; North Salt Lake", "I-215 5800 S Knudsens Corner; SLC", "SR-201 6174 W; SLC", "SR-67 1 mile N of I-215; Legacy Pkwy", "SR-67 1275 N Legacy Pkwy; Centerville", "SR-73 W of 800 W; Saratoga Springs", "SR-154 7700 S Bangerter Highway", "I-215 1100 West; East of Redwood Rd", "I-15 2900 South; South Salt Lake", "I-15 8550 South; Midvale", "SR-266 4700 S 1075 West; SLC", "SR-145 Pioneer Crossing VMS Sign; Lehi", "SR-131 2300 W Porter Rockwell Blvd", "SR-85 7600 S Mountain View Corr; West Jordan", "I-15; 15400 South; Draper", "SR-154 Bangerter Hwy; 700 West; Draper", "I-215 3900 S; West Valley", "I-15 Santaquin", "I-15 N of SR-178; Payson", "I-15 N of Center St; Orem", "I-15 N of SR-52 (800 North); Orem", "SR-52 700 W 800 North; Orem", "FAR-2932 1860 N 1200 East; Lehi", "FAR-2881 630 W Pony Express Pkwy; Saratoga Springs", "SR-129 200 N North County Blvd; Pleasant Grove", "SR-77 1445 W 400 South; Springville", "US-89 710 N State St; Pleasant Grove", "SR-194 3131 W 2100 North; Lehi", "SR-114 730 W Center St; Provo", "US-6 151 East Main St; Santaquin", "SR-114 1102 S Geneva Road; Orem", "SR-156 890 North Main St; Spanish Fork", "SR-178 808 W 800 South; Payson", "I-15 100 South Spanish Fork", "SR-129 1371 N North County Blvd; American Fork", "FAR-2889 9227 N Ranches Pkwy; Eagle Mountain", "US-89 765 W State St; American Fork", "US-189 871 N University Ave; Provo", "US-89 2779 S State St; Provo", "SR-52 921 E 800 North; Orem", "FAR-2878 960 N 2300 West; Lehi", "SR-68 2193 S Redwood Rd; Saratoga Springs", "I-15 750 N; Springville", "I-15 2400 S; Provo", "I-15 900 S; Provo", "I-15 680 South; Orem", "I-15 200 North; Lindon", "I-15 0.75 Miles N of SR-180 (500 East); American Fork", "I-15 300 N; American Fork", "I-15 1200 N; Lehi", "I-15 N of SR 92; Lehi", "SR-92 Timpanogos Hwy Collector Lanes", "SR-92 East of Center St; Lehi", "I-80 Lambs Canyon", "US-91 Mantua", "SR-13 30 N Main St; Brigham City", "FAR-3310 6000 S; Roy", "FAR-1384 Main St; North Salt Lake", "SR-134 (4700 West) N of 1500 North", "FAR-3360 2259 Grant Ave; Ogden", "SR-154 2500 S Bangerter Hwy; West Valley", "US-6 Soldier Summit", "I-15 1400 S; N of West Davis Corridor; Farmington", "US-89 1.25 miles N of I-84; South Ogden", "I-215 750 E; Murray", "I-215 1700 E; Murray", "SR-154 N of SR-175 (11400 S) South Jordan", "SR-154 North of 12600 S; South Jordan", "US-89 S of Center St; North Salt Lake", "SR-67 Legacy Pkwy S of Lagoon", "SR-177 N of 950 N; Farmington", "SR-177 N of 200 N; Kaysville", "SR-177 N of 2700 W (Bluff Ridge Rd); Layton", "SR-177 2450 S West Davis Corr; Syracuse", "SR-177 N of 700 S; Syracuse", "SR-177 N of I-15/ Legacy Pkwy; Farmington", "US-89 0.36 miles N of Park Lane; Farmington", "I-15 1500 South; SLC", "I-15P NB Collector Ramp 305; Ramp 55 0015PC30554", "I-15 SB Collector Ramp 305 0015NC30555", "SR-85 4825 S Mountain View Corr; West Valley", "SR-85 3835 S Mountain View Corr; West Valley", "SR-85 3100 S Mountain View Corr; West Valley", "SR-85 2400 S Mountain View Corr; West Valley", "SR-85 2100 S Mountain View Corr; SLC"], "route": ["I-80", "I-15", "US-6", "I-15", "US-89", "SR-210", "US-189", "US-6", "SR-190", "US-89", "US-6", "US-89", "SR-186", "SR-71", "SR-173", "I-80", "I-80", "I-15", "I-15", "US-189", "I-215", "I-215", "SR-171", "SR-171", "SR-71", "SR-68", "SR-68", "FAR-2330", "US-89", "I-215", "SR-92", "SR-92", "I-15", "I-15", "I-15", "I-15", "I-215", "SR-201", "SR-67", "SR-67", "SR-73", "SR-154", "I-215", "I-15", "I-15", "SR-266", "SR-145", "SR-131", "SR-85", "I-15", "SR-154", "I-215", "I-15", "I-15", "I-15", "I-15", "SR-52", "FAR-2932", "FAR-2881", "SR-129", "SR-77", "US-89", "SR-194", "SR-114", "US-6", "SR-114", "SR-156", "SR-178", "I-15", "SR-129", "FAR-2889", "US-89", "US-189", "US-89", "SR-52", "FAR-2878", "SR-68", "I-15", "I-15", "I-15", "I-15", "I-15", "I-15", "I-15", "I-15", "I-15", "SR-92", "SR-92", "I-80", "US-91", "SR-13", "FAR-3310", "FAR-1384", "SR-134", "FAR-3360", "SR-154", "US-6", "I-15", "US-89", "I-215", "I-215", "SR-154", "SR-154", "US-89", "SR-67", "SR-177", "SR-177", "SR-177", "SR-177", "SR-177", "SR-177", "US-89", "I-15", "I-15", "I-15", "SR-85", "SR-85", "SR-85", "SR-85", "SR-85"], "mp": [129.0, 267.841, 182.39, 321.7803, 402.606, 4.129, 13.342, 149.853, 2.46, 377.784, 174.652, 412.398, 6.186, 21.503, 8.367, 118.42, 123.54, 341.25, 246.735, 4.831, 12.381, 18.732, 8.8, 1.331, 16.337, 38.4453, 57.6096, 1.72, 303.711, 26.4, 8.349, 22.4969, 258.933, 331.326, 359.8045, 314.653, 5.53, 10.6, 0.944, 8.294, 35.153, 13.004, 28.55, 304.342, 296.4, 1.923, 5.8621, 0.2365, 18.0927, 287.23, 1.6373, 16.88, 243.78, 250.32, 271.376, 272.15, 1.215, 1.6, 12.0, 2.64, 7.79, 344.17, 1.233, 0.207, 159.993, 5.2, 1.043, 0.636, 255.582, 5.369, 0.777, 349.598, 2.72, 330.9977, 3.196, 3.091, 28.082, 261.075, 262.562, 264.53, 270.152, 274.926, 277.555, 279.272, 281.502, 284.974, 2.559, 2.558, 138.564, 5.625, 1.75, 1.907, 0.009, 6.838, 1.917, 20.05, 210.458, 322.29, 407.695, 9.62, 8.256, 8.9, 7.5, 385.3, 11.358, 6.81, 8.68, 11.15, 13.1505, 15.393, 1.01, 396.466, 306.497, 306.34, 306.3401, 21.84, 23.5744, 24.5993, 25.5554, 26.5482], "county": ["Salt Lake", "Utah", "Utah", "Davis", "Davis", "Salt Lake", "Utah", "Utah", "Salt Lake", "Salt Lake", "Utah", "Weber", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Weber", "Utah", "Utah", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Utah", "Salt Lake", "Utah", "Utah", "Utah", "Davis", "Box Elder", "Davis", "Salt Lake", "Salt Lake", "Davis", "Davis", "Utah", "Salt Lake", "Davis", "Salt Lake", "Salt Lake", "Salt Lake", "Utah", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Utah", "Salt Lake", "Box Elder", "Box Elder", "Weber", "Davis", "Weber", "Weber", "Salt Lake", "Utah", "Davis", "Weber", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Davis", "Davis", "Davis", "Davis", "Davis", "Davis", "Davis", "Davis", "Davis", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake", "Salt Lake"], "fc": ["Rural Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Rural Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Rural Minor Arterial", "Rural Principal Arterial - Other", "Rural Minor Arterial", "Rural Minor Arterial", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Minor Arterial", "Rural Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Rural Major Collector", "Rural Major Collector", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Minor Arterial", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Collector", "Urban Minor Arterial", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Minor Arterial", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Minor Arterial", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Minor Arterial", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Minor Arterial", "Urban Minor Arterial", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Other", "Rural Principal Arterial - Interstate", "Rural Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Minor Collector", "Urban Local System", "Urban Minor Arterial", "Urban Collector", "Urban Principal Arterial - Other", "Rural Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other Freeways", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Interstate", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other", "Urban Principal Arterial - Other"], "ft": ["Freeway", "Freeway", "Expressway", "Freeway", "Freeway", "Principal Arterial", "Expressway", "Principal Arterial", "Minor Arterial", "Principal Arterial", "Expressway", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Minor Arterial", "Freeway", "Freeway", "Freeway", "Freeway", "Expressway", "Freeway", "Freeway", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Minor Arterial", "Expressway", "Freeway", "Collector", "Collector", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Principal Arterial", "Expressway", "Freeway", "Freeway", "Freeway", "Principal Arterial", "Expressway", "Principal Arterial", "Expressway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Principal Arterial", "Collector", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Expressway", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Principal Arterial", "Minor Arterial", "Freeway", "Principal Arterial", "Minor Arterial", "Principal Arterial", "Principal Arterial", "Minor Arterial", "Principal Arterial", "Collector", "Principal Arterial", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Principal Arterial", "Principal Arterial", "Collector", "Collector", "Minor Arterial", "Collector", "Expressway", "Expressway", "Freeway", "Expressway", "Freeway", "Freeway", "Expressway", "Expressway", "Principal Arterial", "Freeway", "Collector", "Minor Arterial", "Collector", "Freeway", "Collector", "Collector", "Freeway", "Freeway", "Freeway", "Freeway", "Expressway", "Collector", "Collector", "Principal Arterial", "Principal Arterial"], "fac": ["Freeway", "Freeway", "Non-Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Non-Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Non-Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Freeway", "Freeway", "Freeway", "Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway", "Non-Freeway"], "lat": [40.7244, 40.255623, 40.03828, 40.949837, 41.08345, 40.571663, 40.356281, 39.951839, 40.619152, 40.745655, 40.113338, 41.20134, 40.746861, 40.746456, 40.652843, 40.764606, 40.718029, 41.196041, 40.004883, 40.275906, 40.637943, 40.713875, 40.699223, 40.696594, 40.67181, 40.466549, 40.742844, 40.771385, 39.890503, 40.823502, 40.433521, 40.405315, 40.141369, 41.067265, 41.449184, 40.850601, 40.648186, 40.725376, 40.840893, 40.932964, 40.386364, 40.615269, 40.834404, 40.707882, 40.59811, 40.672916, 40.375893, 40.46405, 40.613708, 40.470459, 40.496841, 40.687138, 39.965126, 40.04842, 40.302551, 40.318481, 40.311928, 40.41032, 40.362328, 40.365417, 40.161129, 40.353901, 40.413082, 40.23391, 39.975712, 40.277893, 40.121067, 40.031464, 40.107784, 40.404213, 40.369778, 40.385704, 40.245445, 40.192024, 40.312134, 40.399342, 40.323269, 40.177464, 40.198395, 40.221889, 40.284733, 40.343262, 40.367744, 40.383217, 40.403172, 40.438999, 40.432411, 40.432625, 40.749001, 41.497028, 41.511337, 41.154503, 40.840103, 41.289837, 41.225605, 40.714886, 39.928925, 40.957294, 41.148441, 40.63036, 40.631092, 40.552486, 40.532745, 40.840099, 40.976845, 41.017368, 41.043884, 41.06189, 41.07745, 41.104797, 40.968475, 40.996075, 40.738213, 40.735348, 40.736584, 40.664391, 40.689014, 40.703735, 40.717369, 40.731754], "lon": [-111.772934, -111.699318, -111.534615, -111.891609, -111.910622, -111.771439, -111.573372, -111.957825, -111.786041, -111.888458, -111.634239, -111.971115, -111.830383, -111.871361, -111.917946, -111.928871, -111.880188, -112.000259, -111.762199, -111.657356, -111.921036, -111.954094, -111.922279, -112.066582, -111.871689, -111.944862, -111.938866, -111.926514, -111.54866, -111.949249, -111.738426, -111.604713, -111.646484, -111.970085, -112.055611, -111.912239, -111.808083, -112.038986, -111.942146, -111.892853, -111.940475, -111.976265, -111.923042, -111.904228, -111.903847, -111.918701, -111.835823, -111.950066, -112.037735, -111.90863, -111.913635, -111.952042, -111.786652, -111.7397, -111.72541, -111.726593, -111.711769, -111.8302, -111.93161, -111.768944, -111.634987, -111.733833, -111.899597, -111.671631, -111.782326, -111.729912, -111.654503, -111.746712, -111.677742, -111.773506, -111.975899, -111.81942, -111.658844, -111.612335, -111.674179, -111.886322, -111.903473, -111.646988, -111.650734, -111.671844, -111.725899, -111.757889, -111.796059, -111.830223, -111.852097, -111.897842, -111.847298, -111.847282, -111.634018, -111.956284, -112.015541, -112.027931, -111.911308, -112.09304, -111.973328, -111.98391, -111.084007, -111.891502, -111.931046, -111.869904, -111.843872, -111.978813, -111.983902, -111.911278, -111.897018, -111.969589, -112.003265, -112.044357, -112.070984, -112.093391, -111.921509, -111.904709, -111.90432, -111.904182, -111.905067, -112.034538, -112.030312, -112.028656, -112.029648, -112.028748], "days": [31, 33, 32, 32, 33, 32, 33, 33, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 32, 32, 33, 33, 33, 29, 33, 33, 33, 33, 33, 33, 33, 33, 30, 33, 4, 33, 33, 33, 33, 33, 33, 33, 27, 33, 33, 33, 33, 33, 33, 31, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 32, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 33, 32, 32, 33, 33, 33], "awdt": [74348.7741935484, 187968.8787878788, 13481.03125, 179074.0, 61592.1818181818, 4406.875, 25615.696969697, 1917.6363636364, 6398.375, 28450.4242424242, 38442.1818181818, 34487.696969697, 54497.1212121212, 44931.5454545455, 34116.2424242424, 100164.2727272727, 163485.5454545454, 144691.2727272727, 57738.875, 33559.0, 130091.696969697, 138167.9393939394, 33004.7272727273, 18669.303030303, 31542.0303030303, 31548.6363636364, 28713.6666666667, 13139.4242424242, 3625.3939393939, 110617.7272727273, 3232.4375, 1033.09375, 142100.2121212121, 147837.303030303, 66104.0909090909, 189583.0689655172, 88517.393939394, 57462.7878787879, 49595.0606060606, 57353.4545454546, 56198.0909090909, 96363.5454545455, 38848.2121212121, 252581.9393939393, 232451.2666666667, 23321.5454545455, 57065.25, 26203.1212121212, 40406.1515151515, 243497.9393939394, 71934.303030303, 132882.2121212122, 40791.0, 66540.8787878788, 226203.6296296296, 233250.393939394, 49604.393939394, 12873.7575757576, 32832.3939393939, 23852.9393939394, 44338.5454545455, 35632.4193548387, 55564.0625, 39346.3939393939, 18368.9696969697, 27408.5151515152, 37151.2727272727, 17865.5757575758, 89841.8181818182, 29895.7272727273, 27264.6060606061, 28797.5454545455, 39646.2121212121, 22428.1818181818, 39799.303030303, 17162.8484848485, 24248.6060606061, 166884.0, 181508.3939393939, 164032.4242424243, 216534.3333333333, 247841.696969697, 249371.0303030303, 225940.5454545455, 214632.9393939394, 241795.8181818182, 27441.5757575758, 21655.8484848485, 71671.1818181818, 29284.3939393939, 15773.0303030303, 6072.3939393939, 6647.0303030303, 5112.7878787879, 3809.9393939394, 51222.696969697, 9004.5454545455, 165072.393939394, 57340.303030303, 136329.1212121212, 108501.4545454545, 83677.0909090909, 77304.8787878788, 14561.4242424242, 46141.8181818182, 31083.4848484848, 33143.4848484849, 29058.9393939394, 22095.3333333333, 15493.303030303, 31155.4545454545, 75561.6363636364, 204455.4242424242, 43441.0, 41599.1818181818, 39701.3125, 40341.40625, 45388.5757575758, 40867.3333333333, 13169.4242424242], "b0": [297.935483871, 6830.6060606061, 10.96875, 1954.78125, 180.0, 10.8125, 37.696969697, 1.0606060606, 40.09375, 316.0303030303, 34.9090909091, 183.0909090909, 311.0606060606, 211.6666666667, 79.9090909091, 443.7878787879, 797.8787878788, 751.7272727273, 28.5, 52.2121212121, 1764.5757575758, 5551.7272727273, 94.8787878788, 48.0, 61.4545454545, 48.9090909091, 93.9090909091, 89.9393939394, 1.6060606061, 1215.9696969697, 26.3125, 3.3125, 3670.6666666667, 866.3636363636, 196.8181818182, 1165.7586206897, 279.6363636364, 74.4848484848, 139.6666666667, 61.1212121212, 93.696969697, 130.9090909091, 67.5757575758, 2686.5454545455, 1971.3333333333, 92.6363636364, 207.5, 25.7272727273, 204.4848484848, 6536.2121212121, 56.8787878788, 2006.1212121212, 82.0, 118.0, 3982.5925925926, 33804.303030303, 159.2727272727, 17.4848484848, 96.3939393939, 48.1818181818, 36.303030303, 132.8064516129, 55.09375, 125.2424242424, 44.7575757576, 178.303030303, 357.7575757576, 190.2424242424, 308.7272727273, 24.9696969697, 56.9090909091, 216.4545454545, 315.5151515152, 11.6363636364, 123.8787878788, 57.6666666667, 17.0909090909, 4043.0, 1759.4848484848, 1747.2424242424, 8212.5757575758, 4218.9696969697, 17101.303030303, 3985.6363636364, 8355.6363636364, 19328.6060606061, 202.0303030303, 36.6060606061, 285.5757575758, 210.6363636364, 71.1212121212, 71.0606060606, 28.5454545455, 9.1212121212, 13.9090909091, 107.4242424242, 29.1212121212, 8651.1818181818, 352.4545454545, 490.0303030303, 471.0303030303, 657.2121212121, 229.3333333333, 22.1212121212, 120.8787878788, 53.2121212121, 17.6363636364, 42.2727272727, 10.8484848485, 10.8787878788, 49.6060606061, 571.5454545455, 2145.303030303, 60.6060606061, 50.2121212121, 357.46875, 196.0, 227.0909090909, 69.8181818182, 10.2727272727], "b1": [45351.2258064516, 125984.0303030303, 8074.53125, 136579.5, 49229.7575757576, 2755.125, 6999.5151515152, 1282.9090909091, 4046.875, 23940.9090909091, 30041.696969697, 28083.2727272727, 46075.6666666667, 38445.0909090909, 27416.8484848485, 50096.7878787879, 117820.9393939394, 89642.6666666667, 39241.09375, 29345.7575757576, 89578.303030303, 105063.2121212121, 23205.1818181818, 16179.4848484848, 27060.3636363636, 26293.2727272727, 22544.6666666667, 10254.0303030303, 2379.6363636364, 73620.0606060606, 2534.46875, 452.15625, 98914.0, 102015.2727272727, 29676.3939393939, 143993.8620689655, 74235.3333333333, 32021.3333333333, 36902.5151515152, 35084.9696969697, 37304.3636363636, 67742.8484848485, 27050.5757575758, 173414.8787878788, 147567.0666666667, 16347.2727272727, 40491.0, 20375.5757575758, 28975.5151515152, 182016.6666666667, 43608.4242424242, 107930.5151515152, 27146.303030303, 40938.8181818182, 171049.2962962963, 165398.3333333333, 41346.0909090909, 10959.9696969697, 27176.0, 19471.2727272727, 34253.5757575758, 22439.3870967742, 45897.6875, 25566.1212121212, 13547.0, 21653.4848484848, 16865.2727272727, 7115.6363636364, 52940.9393939394, 24831.2727272727, 24573.9696969697, 20684.7575757576, 32012.6363636364, 17119.4848484848, 30840.2121212121, 13433.5454545455, 20501.8484848485, 129809.34375, 105185.0909090909, 108249.6666666667, 154736.2121212121, 189657.4848484849, 179044.8787878788, 129353.8787878788, 157356.393939394, 157110.8484848485, 22685.7575757576, 16665.6060606061, 48088.8787878788, 18724.9696969697, 10329.9696969697, 5518.1212121212, 3666.9393939394, 3817.3333333333, 3294.5454545455, 41230.696969697, 5879.9393939394, 123874.4848484848, 43183.6666666667, 110303.6060606061, 94884.8181818182, 73955.0606060606, 62591.0, 12004.4242424242, 31839.8484848485, 26797.5757575758, 26866.303030303, 24467.0606060606, 17514.8787878788, 13416.4545454545, 26997.0909090909, 55539.1515151515, 153153.0606060606, 36523.696969697, 32859.2727272727, 29410.8125, 26067.59375, 29562.9393939394, 28301.0303030303, 7919.4545454545], "b2": [18296.4838709677, 36126.2727272727, 2193.71875, 25583.25, 7231.8484848485, 1327.0, 14910.6363636364, 374.4242424242, 2014.53125, 3112.0, 4656.9090909091, 5040.7878787879, 5818.1818181818, 5182.8787878788, 5827.0606060606, 38712.3939393939, 30336.7575757576, 29716.8181818182, 8031.1875, 2984.5151515152, 30380.9090909091, 18788.9393939394, 7846.2121212121, 1759.2121212121, 3664.0303030303, 3766.8484848485, 4011.6363636364, 2177.0606060606, 850.2424242424, 19640.4242424242, 596.0625, 549.625, 23179.696969697, 27168.6363636364, 19914.1515151515, 29756.6896551724, 9208.9393939394, 19559.6666666667, 6022.8181818182, 14044.6363636364, 15460.0909090909, 24589.1515151515, 8256.8484848485, 53624.8787878788, 60403.8333333333, 6030.8787878788, 12330.0, 4517.5757575758, 8468.6666666667, 34857.0909090909, 24485.0909090909, 15491.1818181818, 4474.303030303, 14252.3333333333, 29929.5555555556, 16161.4242424242, 5759.8787878788, 1655.1515151515, 4092.1818181818, 3362.3636363636, 8071.1818181818, 7025.064516129, 7502.21875, 11419.696969697, 3279.0606060606, 4263.1212121212, 14191.3636363636, 6260.2424242424, 23610.4545454545, 4010.1515151515, 2018.0, 6158.3636363636, 5495.4242424242, 4218.7878787879, 5908.1515151515, 2993.1212121212, 2421.3333333333, 16528.125, 51008.8787878788, 34537.696969697, 32781.3939393939, 32922.1818181818, 31675.7272727273, 66298.0303030303, 27946.6363636364, 41989.2121212121, 3730.3939393939, 3871.9696969697, 13496.7272727273, 6813.4242424242, 4337.6363636364, 403.4545454545, 2612.0303030303, 1012.8787878788, 445.2121212121, 7249.0303030303, 516.3636363636, 18197.4545454545, 9622.9696969697, 20589.2424242424, 8753.6363636364, 6362.6363636364, 10186.5757575758, 2011.2121212121, 7140.2121212121, 3251.8787878788, 5190.3939393939, 3664.8181818182, 3782.6060606061, 1518.3333333333, 3117.5454545455, 15421.6363636364, 29728.5151515152, 5388.7575757576, 6699.7272727273, 7071.40625, 10303.0625, 11203.8484848485, 9175.1515151515, 3380.8787878788], "b3": [3590.5161290323, 7943.0303030303, 1127.96875, 6715.96875, 3113.1818181818, 263.8125, 2212.8787878788, 123.3636363636, 248.21875, 962.5454545455, 1538.8484848485, 921.7878787879, 1647.0, 964.4848484848, 689.8181818182, 4710.7575757576, 7426.1212121212, 9240.3333333333, 3021.90625, 710.8787878788, 4618.9696969697, 4463.1515151515, 1556.303030303, 594.0606060606, 687.2121212121, 968.0, 1498.0, 489.1515151515, 265.0909090909, 6660.2424242424, 65.28125, 17.21875, 6215.9393939394, 6607.4242424242, 4410.8484848485, 6215.1034482759, 3560.696969697, 3446.7878787879, 1951.4848484848, 3104.5151515152, 2012.0606060606, 2987.1818181818, 1218.1818181818, 12437.5757575758, 11762.4, 702.9090909091, 2502.25, 902.2424242424, 1540.2121212121, 8423.8787878788, 2577.4848484848, 3705.1515151515, 2165.6060606061, 3381.9090909091, 9759.6296296296, 7004.7272727273, 1601.0606060606, 211.9393939394, 962.5454545455, 766.1212121212, 1558.8484848485, 5338.1290322581, 1404.15625, 1928.7878787879, 879.8181818182, 837.1212121212, 4631.7272727273, 3384.4242424242, 4745.8484848485, 881.1212121212, 504.6666666667, 1551.9393939394, 1069.303030303, 881.3333333333, 2029.3939393939, 514.8484848485, 670.5454545455, 6533.3125, 11305.7878787879, 8417.1515151515, 8795.7575757576, 9525.6363636364, 9693.6060606061, 13221.2727272727, 9408.5757575758, 10800.5454545455, 640.696969697, 691.4242424242, 3143.0303030303, 1548.4545454545, 731.2727272727, 69.5454545455, 290.9090909091, 225.5151515152, 48.2424242424, 1864.4848484848, 749.303030303, 6286.1212121212, 3403.6363636364, 3479.3333333333, 3047.9696969697, 2092.5151515152, 3525.6666666667, 400.5151515152, 2274.9393939394, 707.0606060606, 767.5757575758, 626.9090909091, 552.6363636364, 391.1212121212, 706.7575757576, 2424.3333333333, 8766.9090909091, 1021.1818181818, 1260.9393939394, 1454.0625, 2039.875, 2430.6060606061, 1863.0606060606, 1173.3636363636], "b4": [3747.935483871, 8315.3939393939, 1826.46875, 6579.9375, 1386.3333333333, 41.28125, 831.4242424242, 107.0, 42.375, 91.4242424242, 1848.2121212121, 184.0303030303, 371.1818181818, 101.9393939394, 86.7878787879, 3029.696969697, 4949.0909090909, 9650.4545454545, 5687.4375, 343.7878787879, 2391.4242424242, 3047.3939393939, 260.6363636364, 65.9696969697, 58.7575757576, 338.6060606061, 463.1515151515, 97.1515151515, 111.1212121212, 6658.4545454545, 9.25, 4.59375, 8452.5151515152, 7382.3939393939, 6034.7878787879, 6190.0689655172, 1008.0909090909, 1481.5757575758, 3542.6060606061, 3138.1515151515, 749.2727272727, 711.4242424242, 1595.6666666667, 7633.4848484848, 7666.5666666667, 106.4545454545, 921.75, 311.2727272727, 1008.4848484848, 8933.9696969697, 737.303030303, 3013.8787878788, 5731.6363636364, 4648.0606060606, 9398.6296296296, 9119.3636363636, 506.1212121212, 27.4545454545, 211.1818181818, 140.2121212121, 327.6666666667, 570.6774193548, 463.28125, 230.4242424242, 401.4545454545, 421.5454545455, 828.3939393939, 691.3636363636, 4474.9393939394, 121.1515151515, 78.7575757576, 153.9090909091, 396.3939393939, 160.1212121212, 623.0606060606, 108.9393939394, 295.5757575758, 8317.46875, 8135.3636363636, 7818.3636363636, 9327.0303030303, 8964.6666666667, 8799.1212121212, 7722.3939393939, 8565.696969697, 8431.2424242424, 154.1515151515, 266.6363636364, 5179.4545454545, 1277.6363636364, 192.8484848485, 7.696969697, 38.2727272727, 43.7878787879, 5.5454545455, 614.5454545455, 1670.2121212121, 6495.696969697, 541.9090909091, 1216.1515151515, 1109.1515151515, 534.1212121212, 667.8787878788, 106.7575757576, 3589.4545454545, 248.8787878788, 272.0303030303, 239.6060606061, 212.3939393939, 146.6666666667, 256.4848484848, 1257.4545454545, 7812.8181818182, 343.2727272727, 544.4848484848, 1019.75, 1125.4375, 1166.303030303, 1043.0909090909, 516.0909090909], "b5": [3064.6774193548, 2769.5454545455, 247.375, 1660.5625, 451.0606060606, 8.84375, 623.5454545455, 28.8787878788, 6.28125, 27.5151515152, 321.6060606061, 74.7272727273, 274.0303030303, 25.4848484848, 15.8181818182, 3170.8484848485, 2154.7575757576, 5689.2727272727, 1728.75, 121.8484848485, 1357.5151515152, 1253.5151515152, 41.5151515152, 22.5757575758, 10.2121212121, 133.0, 102.303030303, 32.0909090909, 17.696969697, 2822.5757575758, 1.0625, 6.1875, 1667.3939393939, 3797.2121212121, 5871.0909090909, 2261.5862068966, 224.696969697, 878.9393939394, 1035.9696969697, 1920.0606060606, 578.6060606061, 202.0303030303, 659.3636363636, 2784.5757575758, 3080.0666666667, 41.3939393939, 612.75, 70.7272727273, 208.7878787879, 2730.1212121212, 469.1212121212, 735.3636363636, 1191.1515151515, 3201.7575757576, 2083.9259259259, 1762.2424242424, 231.9696969697, 1.7575757576, 294.0909090909, 64.7878787879, 90.9696969697, 126.3548387097, 241.625, 76.1212121212, 216.8787878788, 54.9393939394, 276.7575757576, 223.6666666667, 3760.9090909091, 27.0606060606, 32.303030303, 32.1212121212, 356.9393939394, 36.8181818182, 274.6060606061, 54.7272727273, 342.2121212121, 1652.75, 4113.7878787879, 3262.303030303, 2681.3636363636, 2552.7575757576, 3056.3939393939, 5359.3333333333, 3000.0, 4135.3636363636, 28.5454545455, 123.6060606061, 1477.5151515152, 709.2727272727, 110.1818181818, 2.5151515152, 10.3333333333, 4.1515151515, 2.4848484848, 156.5151515152, 159.6060606061, 1567.4545454545, 235.6666666667, 250.7575757576, 234.8484848485, 75.5454545455, 104.4242424242, 16.3939393939, 1176.4848484848, 24.8787878788, 29.5454545455, 18.2727272727, 21.9696969697, 9.8484848485, 27.9696969697, 347.5151515152, 2848.8181818182, 103.4848484848, 184.5454545455, 387.8125, 609.4375, 797.7878787879, 415.1818181818, 169.3636363636], "c1": [0.5303764069, 3.7516435981, 0.1959369654, 1.2018835298, 0.4012852413, 0.3931251603, 0.3510470707, 0.1790756737, 0.7738227663, 1.2168279602, 0.197295148, 0.6432710005, 0.6756531943, 0.5769957321, 0.3509915814, 0.6020339516, 0.6085743772, 0.6424834337, 0.1563475619, 0.2557688412, 1.4851382483, 4.1249117527, 0.4209949032, 0.3604969412, 0.3012178777, 0.2625611127, 0.4413755923, 0.8020274359, 0.1795335615, 1.2170849217, 0.9329613978, 0.5070947985, 2.6954107693, 0.7038237044, 0.4351077252, 0.7277197979, 0.4218248098, 0.2831816928, 0.3854510421, 0.2373224776, 0.3049661409, 0.2704309046, 0.296875336, 1.1896717421, 0.9834635394, 0.5323420954, 0.4911318176, 0.2167456981, 0.6310853085, 2.7927813993, 0.2306444058, 1.6142443348, 0.2993744267, 0.2994917923, 1.8688244822, 14.5765764699, 0.4280916793, 0.2438623658, 0.4018192463, 0.314372727, 0.2028041292, 0.5131559775, 0.209125992, 0.4624795912, 0.3640577188, 0.7645592904, 1.1346429451, 1.2386536747, 0.4772954888, 0.1945011269, 0.3062125775, 0.8813264138, 0.905777639, 0.1746988798, 0.4269379837, 0.4544321812, 0.1730347704, 2.5225568675, 1.1091580525, 1.189393601, 3.9023386294, 1.8102181707, 6.9604126381, 1.9056939005, 3.9989628305, 8.1052264576, 0.8459735749, 0.2881811776, 0.5159501883, 0.848334948, 0.5908020807, 1.2645353233, 0.5928947452, 0.3037649804, 0.4700712148, 0.3224062196, 0.4136297856, 5.3412728452, 0.7357949665, 0.4725103978, 0.5336187837, 0.8835969904, 0.4091164217, 0.2630779502, 0.3731245689, 0.2750195186, 0.1673680619, 0.2533513546, 0.1662957943, 0.1731192689, 0.2621352263, 0.8798238992, 1.1604960356, 0.2471944127, 0.2361957613, 1.018337614, 0.6208959379, 0.6341253293, 0.2998172364, 0.2188770715], "c2": [47.809610188, 52.0230887221, 46.7431794885, 58.720820374, 61.4320390618, 49.2944495508, 24.352384804, 52.0859468238, 49.7868819262, 64.4715712184, 60.0418704661, 62.566904122, 64.7389467622, 65.4955843682, 61.8491472796, 40.2329186812, 55.8217420476, 48.4134832702, 52.5295136315, 66.7792804311, 53.5838196998, 58.4760261531, 54.7693321117, 66.2803776361, 65.6740600582, 63.8974862592, 60.4888309595, 60.1727605104, 51.3858150343, 51.7109893447, 60.4418743101, 36.0723437356, 53.8320450135, 53.5010523322, 36.0734516175, 58.5283127692, 64.2698951336, 44.3762324346, 57.2207027367, 47.9671375981, 51.932615214, 54.754765733, 54.0379795311, 53.4059863184, 49.7558569426, 54.6127518775, 55.1300452653, 59.9798819278, 55.627573079, 57.5561073007, 47.9223454336, 62.2633868321, 51.3112324691, 48.0601416992, 58.2064909749, 54.2239002117, 63.89750695, 65.2095945012, 63.4886028189, 62.7251865095, 59.6525233478, 49.6490561835, 63.3879101642, 51.0279034541, 57.0698384755, 60.8053956525, 37.1825583691, 33.2123828231, 46.3606714961, 63.7519473454, 68.7126986133, 55.8332696891, 62.015905477, 59.0111436726, 59.7541226871, 60.3491449816, 64.6942925591, 59.6443309559, 45.7642186424, 51.4020620988, 55.1496876917, 58.8657279882, 55.2634266914, 45.2775194953, 56.4601124885, 50.3907770885, 63.428098045, 59.392614214, 52.0744613787, 49.9809297856, 51.3232608982, 69.1877880091, 44.1208836033, 57.8324161303, 66.1359900856, 61.8951881978, 50.2703864535, 57.6216619324, 58.2594273628, 62.1919817475, 66.7811506841, 67.440305349, 62.2574050085, 63.2924882877, 53.376763693, 65.937222062, 62.320340343, 64.5211570358, 61.0550240196, 66.2077396238, 66.2464386582, 56.9143829156, 57.7410366584, 64.4315326381, 60.8254786086, 57.2462646491, 50.5910279194, 50.9556688093, 53.8967862521, 47.447603005], "c3": [34.9068817199, 31.9898595992, 30.6101462745, 30.2235465756, 29.8985803032, 39.8744545963, 53.9043764859, 33.4258346728, 39.8805103744, 29.3270991659, 29.2173881899, 31.0116665361, 29.0321732228, 29.4054481483, 32.2108740226, 42.5866196465, 32.820726972, 33.0228329794, 28.9467487228, 27.8953650799, 35.0372379885, 29.3553510459, 36.3082111632, 28.6828772994, 29.5348722137, 29.7138472265, 31.2906183332, 32.248871103, 36.4675287584, 31.8252472878, 32.7580159919, 50.1135011818, 30.5548909415, 31.9734589328, 36.3333252716, 30.9188137646, 29.2350586915, 41.2252418106, 28.3754499455, 35.1867688906, 37.5283247294, 36.6921506849, 33.4784183566, 34.2096805626, 36.5891957626, 36.8449647716, 34.6967320182, 32.5296605433, 34.0897584475, 29.7333732375, 40.9925992388, 28.8806997126, 26.5643380991, 32.8547811211, 29.6173552173, 23.1710418288, 29.5625022835, 30.0001162337, 29.8860182764, 30.9753411745, 33.1538806907, 37.3324050112, 30.3878302569, 39.036131574, 32.814752434, 31.3668946684, 45.4745316216, 45.4816533172, 35.906917265, 30.6541758256, 27.2597014366, 35.2736356451, 30.3205861184, 33.6150530324, 31.6302605794, 32.5399547477, 28.3922452208, 27.4638477732, 37.5345357083, 33.6083793985, 29.9229859952, 29.5961378418, 28.1022676364, 38.0599871251, 28.9678285901, 30.2756254445, 30.3596369718, 32.676123474, 31.8526721318, 34.8407752362, 37.8987729776, 26.4807918357, 44.0288793022, 34.2338257212, 29.2369429642, 31.0001268332, 24.1636395287, 27.5793931064, 33.0048401843, 31.1875272288, 27.6722951285, 27.3695466033, 30.8977694348, 30.6996460508, 30.1372282467, 28.8459212121, 31.5000760155, 29.896258483, 32.2635605747, 28.5886179017, 28.6100842854, 33.7526439898, 30.3964485471, 29.8230574767, 31.7533006504, 32.2431972969, 36.5140068737, 36.1669440115, 35.0338752506, 37.727543009], "c4": [0.2516009045, 0.2188701311, 0.4345989972, 0.1933651253, 0.2559796619, 0.3035400831, 0.44348364, 0.3298572597, 0.1987993447, 0.1703838259, 0.2068081603, 0.1360156031, 0.1530055896, 0.1089595652, 0.103715704, 0.2449225888, 0.232822468, 0.3300084247, 0.2749233752, 0.1081676749, 0.18288954, 0.1657321481, 0.2391907419, 0.1601926037, 0.1105127718, 0.1559167063, 0.2635215231, 0.1887142259, 0.3708197186, 0.3100623244, 0.1038503741, 0.0924986246, 0.2273835049, 0.2319677989, 0.3507935571, 0.1698088054, 0.2030442767, 0.3072409366, 0.2066488524, 0.2807120021, 0.1844710357, 0.1592511072, 0.1648343651, 0.2521179579, 0.2600676505, 0.1547049308, 0.2237850243, 0.1754732914, 0.1959890471, 0.1790050022, 0.1851694284, 0.1433916911, 0.2829489285, 0.2661711621, 0.221745453, 0.1552163453, 0.1637347785, 0.0843061663, 0.1489379244, 0.1627793904, 0.1786908586, 0.7492225783, 0.1290376771, 0.2491213794, 0.243962645, 0.1562495435, 0.6283514507, 0.951480398, 0.274334716, 0.1492448888, 0.0937016346, 0.2719475885, 0.1379309349, 0.1992883702, 0.2579014457, 0.1528764453, 0.1411529688, 0.2023320249, 0.3202050867, 0.2647615662, 0.2098350969, 0.1977975934, 0.1998498452, 0.3005129916, 0.2251552517, 0.2295572976, 0.11904649, 0.1633243622, 0.2302026866, 0.2726131204, 0.2366214318, 0.0583176708, 0.2246960441, 0.2234717391, 0.0651881692, 0.184758152, 0.4362837725, 0.1959917441, 0.2989329677, 0.13050212, 0.1422636473, 0.1263779221, 0.229852635, 0.139924867, 0.2575522537, 0.1158121155, 0.1187427457, 0.110360793, 0.1283449451, 0.1282619056, 0.1154579228, 0.1649634364, 0.2204677421, 0.1199643859, 0.1550406576, 0.1883405855, 0.2593146111, 0.2738536972, 0.2336056168, 0.4518355187], "c5": [5.5069284063, 4.6100725134, 5.0041021633, 3.8429054766, 3.6858884064, 6.4942175995, 11.0080143623, 5.0728004532, 6.3379161332, 3.2691313058, 3.5944745637, 3.6920223736, 3.1771139929, 3.1573841561, 3.9433561196, 7.5082310812, 4.5886559928, 5.1931322591, 4.091030342, 2.7788919644, 5.09969355, 3.6082520945, 5.3637824537, 3.0259861302, 3.177436535, 3.3776601788, 4.0325387007, 4.149125617, 5.7710391783, 4.7300806838, 4.1339489829, 9.1142837616, 4.2448997828, 4.5577830188, 6.6075897963, 3.9671761355, 3.3137533317, 7.0704649109, 3.5975594606, 5.6020771392, 5.7151319637, 5.3491890746, 4.7578686328, 5.0351182018, 5.7497936062, 5.3789350595, 4.9933442351, 4.2113749056, 4.8181726015, 3.7787594864, 6.6631756238, 3.2865810468, 3.7217416647, 5.102947238, 3.7811193524, 2.5053006104, 3.3535740256, 3.2701418631, 3.4198436214, 3.7097166077, 4.3589412965, 6.4818327495, 3.512285575, 6.1523065702, 4.5225587642, 3.9007581802, 8.7398706001, 9.3664362777, 5.8234839178, 3.5682537732, 2.5124319212, 5.1214853257, 3.5815729439, 4.5158991672, 4.1358097506, 4.1575636663, 3.0365249859, 3.2334766434, 6.2518259922, 5.0536533947, 3.9910844732, 3.7043879194, 3.5659712187, 6.3475059603, 3.7311529666, 4.3193948336, 3.4870337546, 4.2590151831, 4.6411374591, 5.39500891, 5.8876754673, 2.2739071116, 7.5528971795, 4.7415639673, 3.0335901592, 3.7948802929, 3.5212916323, 3.335237711, 4.5479341826, 3.7486726664, 2.7720440569, 2.6468970296, 3.8033102811, 3.5958787926, 4.2474027373, 3.0324299807, 3.7940501928, 3.3252632501, 4.0376305856, 2.9807869186, 2.9656932216, 4.6273601436, 3.9659825485, 3.3251922175, 3.9778559464, 4.3288949577, 5.681270293, 5.6016776604, 5.1573865622, 6.3579361919], "c6": [1.3543245658, 1.084857867, 1.1830198599, 0.8448862914, 0.8033252571, 1.6505297547, 3.0160539317, 1.217350275, 1.5973976809, 0.6776534019, 0.7646102976, 0.7998680783, 0.6475598349, 0.6376096685, 0.8720030101, 1.9561521333, 1.0728983264, 1.2610924185, 0.9122413631, 0.5219394784, 1.2275045291, 0.785921598, 1.3070171667, 0.6012667635, 0.6428829503, 0.7051439806, 0.9083346973, 0.9408889317, 1.4330892333, 1.1191736747, 0.93086164, 2.4234253347, 0.967118651, 1.0630247929, 1.6979668603, 0.8810563214, 0.6892068263, 1.8235902689, 0.7642101748, 1.3798938913, 1.4097667607, 1.2966159849, 1.1158640265, 1.2092334599, 1.4234883922, 1.3067132931, 1.1962917669, 0.9554973191, 1.1374566866, 0.8304031478, 1.6932348875, 0.6782696588, 0.7902161913, 1.2306286512, 0.8292177055, 0.4822816581, 0.6993682906, 0.6683704038, 0.7207674234, 0.8061942971, 1.0009775112, 1.6794214908, 0.7440504982, 1.5451360498, 1.0550379068, 0.8614010754, 2.348932918, 2.5586498669, 1.4511861385, 0.7622145417, 0.4423069362, 1.2389905991, 0.7690203642, 1.0494074372, 0.9402436328, 0.9402018216, 0.604860218, 0.6635400689, 1.5791273569, 1.2141247721, 0.8985232914, 0.8061908936, 0.7822614883, 1.6123350153, 0.8235826025, 1.015994414, 0.7372693229, 0.9701233285, 1.0789077186, 1.3187895192, 1.465376372, 0.3713596344, 1.9634791799, 1.1185621091, 0.5971290388, 0.8317744361, 0.7246758903, 0.7054112254, 1.0685810893, 0.8147348656, 0.5227809919, 0.4858028352, 0.8382837548, 0.7691541713, 0.9627580239, 0.5981414085, 0.8263227002, 0.6853161044, 0.8997002021, 0.5827883528, 0.5780391093, 1.0808858737, 0.8850589154, 0.6867702707, 0.8843336093, 0.9929916539, 1.4039103698, 1.3827680087, 1.2426803346, 1.6158653355], "c7": [0.3049315387, 0.2517771674, 0.3009543746, 0.2055424014, 0.2091325225, 0.3706688432, 0.6377518421, 0.2940035521, 0.3441807944, 0.1735686578, 0.1929930812, 0.190044343, 0.1650844058, 0.1565983104, 0.198113904, 0.4138845907, 0.2533553675, 0.3001263753, 0.2273249123, 0.1351467691, 0.2736441949, 0.1903983497, 0.29831454, 0.1583048946, 0.1578991837, 0.175911748, 0.2297818705, 0.2239019389, 0.3412494596, 0.2721055927, 0.2086142431, 0.4760037474, 0.2315996637, 0.249895204, 0.3788705212, 0.2084266263, 0.1806878622, 0.4011357782, 0.1911630598, 0.3145183365, 0.307330762, 0.283496231, 0.249483526, 0.2810659876, 0.3208515657, 0.2846645508, 0.2749658085, 0.2243149541, 0.259670725, 0.2001240278, 0.3589673779, 0.168089482, 0.2046637484, 0.2837846723, 0.2069355793, 0.130645148, 0.176098361, 0.1582629502, 0.1775336416, 0.195552729, 0.2332893921, 0.4477264867, 0.1786952723, 0.3429667242, 0.2524500071, 0.2039507327, 0.5483798382, 0.6375997411, 0.3261141009, 0.1856196234, 0.1188701093, 0.2913564486, 0.1841734482, 0.2454107416, 0.2344940025, 0.2180634597, 0.1548831601, 0.1733032391, 0.3576654938, 0.2827630776, 0.2168026354, 0.1991042927, 0.1938211694, 0.3607147772, 0.2058004005, 0.2403432249, 0.1759847466, 0.2248018862, 0.2517424044, 0.302988752, 0.3259690727, 0.1002060208, 0.414529041, 0.2617607331, 0.1422527395, 0.2034341321, 0.2161529033, 0.1796586418, 0.2646640823, 0.1917268981, 0.1408319067, 0.1317343561, 0.2121367646, 0.1851834747, 0.2347472916, 0.1503807054, 0.1920653298, 0.1652386636, 0.2068006093, 0.1495924971, 0.1466818524, 0.2447778996, 0.2169036771, 0.1669896464, 0.2080089297, 0.2319965065, 0.3174251886, 0.3159423646, 0.28457637, 0.3865904368], "c8": [0.5988959354, 0.519176313, 1.2639428568, 0.4464868442, 0.4616669094, 0.4609357052, 0.7696391188, 0.7278508634, 0.3040560195, 0.248560885, 0.5205132666, 0.2122143708, 0.2432275566, 0.1598679347, 0.1539989758, 0.4887349438, 0.4692162144, 0.7859556503, 0.8656429722, 0.1986031571, 0.3419131697, 0.3363754855, 0.3656416238, 0.2362556294, 0.1599487535, 0.2663632356, 0.4399024251, 0.2944196488, 0.6582349156, 0.7242757634, 0.1557163793, 0.14876321, 0.6053578372, 0.5670456689, 0.9440546803, 0.3945877424, 0.3337318098, 0.5491124345, 0.6374585745, 0.6585341066, 0.3191584687, 0.2539681226, 0.4301030443, 0.4949510339, 0.5197619522, 0.2338217732, 0.3868996371, 0.298440597, 0.3912871494, 0.4269337554, 0.3042312279, 0.3083004814, 1.0833261468, 0.7157602668, 0.5089376182, 0.405704641, 0.2745259876, 0.1254116088, 0.2364766599, 0.2515676231, 0.2806184417, 1.1032480785, 0.2178414001, 0.3692543015, 0.4427681534, 0.2892884292, 0.9695104169, 1.4928747914, 0.6271146292, 0.2237649088, 0.1421966663, 0.3978458184, 0.2389874206, 0.3074643799, 0.4304597551, 0.2404015365, 0.255096759, 0.5233596049, 0.661891394, 0.5996562499, 0.5007106501, 0.4499114517, 0.4487167329, 0.5827584272, 0.5063615871, 0.4880991215, 0.1902129179, 0.2844884179, 0.6736823104, 0.5912669362, 0.384422901, 0.0857188111, 0.3352469695, 0.3473875054, 0.0960426355, 0.3117982405, 1.5123725252, 0.462980735, 0.4555042645, 0.2222642375, 0.2448541611, 0.2040198724, 0.3566182392, 0.2272042626, 0.73914503, 0.1975318136, 0.2025084273, 0.1912110641, 0.2225598965, 0.2217120734, 0.1981784822, 0.3078326458, 0.4915798066, 0.2029562489, 0.2767760264, 0.3852370605, 0.49403187, 0.5035042534, 0.4463537988, 0.8123978696], "c9": [5.2565200745, 4.082365908, 11.7861621692, 3.3186610559, 2.0961041513, 0.8885378842, 3.3929569886, 5.0683366173, 0.6195390086, 0.3222107124, 4.2391726965, 0.5245415825, 0.718596853, 0.2245850199, 0.2465759566, 3.3502329328, 2.8853331045, 6.5733376226, 8.9733294512, 0.9616482361, 1.8239765839, 2.0885206543, 0.7350235417, 0.3525272976, 0.1851208208, 1.0254544308, 1.475431374, 0.7113895839, 2.7355366229, 5.6878438961, 0.2702814026, 0.5556109377, 5.275131468, 4.8278012979, 9.8464331327, 3.0410625959, 1.0451621607, 2.5830231209, 6.4888557417, 5.4276722625, 1.4030171526, 0.7013886933, 3.8672624138, 2.8321208657, 3.1197551261, 0.4587221676, 1.6516847946, 1.0887045567, 2.2413652572, 3.3598138659, 1.0567075188, 2.0487880008, 12.4459321519, 7.043226329, 3.7203971942, 3.4625367943, 0.9938742867, 0.1994129893, 0.7842643417, 0.5870612158, 0.7006154872, 1.5433847649, 0.826246881, 0.5860584587, 2.1533773819, 1.3587347532, 2.151366015, 3.6880063899, 5.2266725052, 0.3882403566, 0.287112771, 0.5234066798, 1.080661108, 0.6731155614, 1.5178525675, 0.6376871347, 1.3876129325, 4.4218665401, 4.3462441747, 4.5021696914, 3.9243710597, 3.2966033776, 3.2713541839, 3.4854726524, 3.7020895842, 3.3631133866, 0.5170221702, 1.1973700465, 6.5582649791, 4.2760112206, 1.2374582376, 0.1275550687, 0.5693392242, 0.7752606153, 0.1523869136, 1.1073798307, 15.9212789766, 3.5396770109, 0.9406536612, 0.813698597, 0.9285519878, 0.5756957112, 0.7928071936, 0.6649081857, 7.1406048186, 0.7077408852, 0.7294762678, 0.7234679618, 0.8509113162, 0.8266031098, 0.7286341658, 1.5311328399, 3.5600530361, 0.7395999844, 1.2284203289, 2.4127309621, 2.7428271254, 2.6226870753, 2.4180490878, 3.6555181134], "c10": [0.5665664935, 0.3484722259, 0.8652975561, 0.2697330211, 0.186419747, 0.0841604206, 0.3691968511, 0.4190068723, 0.055215743, 0.0355278877, 0.3235914098, 0.0524205258, 0.0812177559, 0.0234215312, 0.0236990896, 0.3943811523, 0.2658074578, 0.6440673253, 0.7412083162, 0.0862637296, 0.1810869355, 0.1897018341, 0.066762592, 0.0381656954, 0.0197253441, 0.0962490713, 0.1275726878, 0.0688202304, 0.2200751749, 0.5130410615, 0.0244157443, 0.0707045935, 0.4078932613, 0.4550714874, 1.1169229359, 0.2650768614, 0.0914364705, 0.2621836663, 0.5322825601, 0.5374560381, 0.1538262044, 0.0641505753, 0.3435851911, 0.2519502935, 0.2822973822, 0.0468820025, 0.1744916012, 0.0930576889, 0.1798625756, 0.2818639419, 0.1115431945, 0.1668604319, 0.9559732093, 0.7169414118, 0.2964398062, 0.2674638167, 0.0972410539, 0.0179454074, 0.1061629154, 0.0609795869, 0.0653559541, 0.1615509496, 0.0827263898, 0.0614509256, 0.2131566329, 0.1051600385, 0.2125323797, 0.3564448075, 0.5694806302, 0.0379356799, 0.0298951102, 0.0548245831, 0.124290777, 0.0626708228, 0.1478120482, 0.0659563624, 0.1714228711, 0.3431539601, 0.4136331453, 0.405341803, 0.3255012988, 0.2741879879, 0.2832813039, 0.3639778031, 0.321150345, 0.3167749324, 0.0448775854, 0.11529693, 0.5363594903, 0.4148447323, 0.1288370677, 0.0135683534, 0.0564332915, 0.0660776605, 0.0166314951, 0.0968465945, 1.122207914, 0.2851072031, 0.0990017392, 0.0684613852, 0.0784347826, 0.0485172306, 0.0707400313, 0.0559098349, 0.6010363514, 0.0554923928, 0.0573204044, 0.0551337252, 0.0660370889, 0.0628685178, 0.0573250909, 0.1302959935, 0.3116422834, 0.0661847609, 0.1099640197, 0.2150401784, 0.268583289, 0.2752612195, 0.2200909514, 0.3257217032], "c11": [0.1244918342, 0.0702726751, 0.1665412229, 0.0529780271, 0.0354394896, 0.0128566021, 0.0761602519, 0.082227655, 0.0082949124, 0.0049170682, 0.0624697504, 0.0091846157, 0.0158367964, 0.0032613606, 0.0033435686, 0.087284677, 0.0537192046, 0.1370470724, 0.1512607381, 0.016671071, 0.0370410843, 0.0381744373, 0.0100494768, 0.0056719322, 0.0024197672, 0.0182145508, 0.0223331011, 0.0117083767, 0.0390041218, 0.1055591549, 0.0034105466, 0.0152595578, 0.0798038966, 0.0957825826, 0.2512077676, 0.0537833352, 0.015809924, 0.0531527289, 0.108191791, 0.1146483704, 0.0318239105, 0.0110687278, 0.0712327716, 0.0497505265, 0.0565099413, 0.0077138606, 0.0353991611, 0.0165844186, 0.033928441, 0.0564500157, 0.0219315804, 0.0323559982, 0.191211697, 0.1561423696, 0.0575916393, 0.0521675329, 0.0185314008, 0.0023445445, 0.0226072479, 0.0107162103, 0.0109944873, 0.0221901705, 0.0161017852, 0.0092739292, 0.0429483121, 0.018762753, 0.0354619755, 0.0608005744, 0.1250666121, 0.005629173, 0.0049934968, 0.0072814927, 0.0261960047, 0.0100023596, 0.0279327352, 0.0120365687, 0.0376390234, 0.0669972993, 0.0852629646, 0.083009992, 0.0648543786, 0.0542813822, 0.0569676094, 0.0767210714, 0.0646410149, 0.0653692754, 0.007413083, 0.022479831, 0.1085168618, 0.086919229, 0.0247182056, 0.0019989935, 0.008486215, 0.009894984, 0.002616484, 0.0173486237, 0.2145564064, 0.0559445948, 0.0167620233, 0.0121130035, 0.0139836958, 0.0079159428, 0.0109484487, 0.0092536922, 0.1228232387, 0.0093257747, 0.0096887679, 0.0092485358, 0.0112568671, 0.0104611595, 0.009724577, 0.0247197085, 0.0628946976, 0.0120985457, 0.0209314913, 0.0430076156, 0.0548881375, 0.0572138936, 0.0435594954, 0.0619025597], "c12": [0.3004375506, 0.1261214636, 0.2145027545, 0.0857359027, 0.0630585066, 0.0195656129, 0.1793415663, 0.1364678475, 0.0110287958, 0.0084997248, 0.0880136721, 0.0177118289, 0.0371221957, 0.0052593024, 0.0047916625, 0.2246822298, 0.1061758244, 0.299883141, 0.262438191, 0.0306102527, 0.0800725572, 0.0739552801, 0.0137106025, 0.010281598, 0.0034077159, 0.0347109638, 0.0343787673, 0.0209495806, 0.0532106345, 0.2066881858, 0.0041529171, 0.0415974331, 0.1177666335, 0.2004417449, 0.6349650722, 0.0998510244, 0.0244199645, 0.116540766, 0.1850283669, 0.2538455089, 0.0755717465, 0.0187233487, 0.1382226935, 0.0923113204, 0.1085619139, 0.0146469556, 0.0804208522, 0.0258016028, 0.0509778225, 0.0981360154, 0.0491573675, 0.0517029971, 0.2877059684, 0.3585701103, 0.0887809988, 0.0763964623, 0.0372877931, 0.0023993168, 0.0620556588, 0.0216231688, 0.0184410141, 0.034189293, 0.0338523022, 0.0165943039, 0.0913528453, 0.0238460016, 0.0637173421, 0.1079569098, 0.3041211903, 0.0087016472, 0.009664014, 0.0109734155, 0.0648969672, 0.0156310495, 0.0554454041, 0.0249898487, 0.0992395292, 0.0991362075, 0.1774104973, 0.1616316327, 0.1102085941, 0.0919138122, 0.1038315993, 0.1765797914, 0.1181741837, 0.1346229934, 0.0106860644, 0.0454106946, 0.1838721351, 0.1865384733, 0.0535456853, 0.0035625477, 0.0140859097, 0.0113272191, 0.0052236419, 0.0281723223, 0.2462154827, 0.0890252442, 0.0331166889, 0.0181722482, 0.0211878303, 0.010351623, 0.0148374208, 0.0124598598, 0.2191364466, 0.0108544542, 0.011582064, 0.0099243995, 0.0132456893, 0.0108405443, 0.0116402071, 0.0413914399, 0.1166826349, 0.0209267816, 0.0378089883, 0.0810122532, 0.1168402747, 0.1311111108, 0.0834049849, 0.1104944516], "c13": [2.4884343817, 0.9234218161, 1.2316153171, 0.5934553747, 0.4710807419, 0.1529581871, 1.4995930867, 0.9612414341, 0.0823565005, 0.0740481859, 0.550799298, 0.1441350197, 0.31446184, 0.0450249025, 0.0393891255, 1.9099213911, 0.8209726426, 2.3965500274, 1.8679904225, 0.2316433146, 0.6459819187, 0.5666791667, 0.1019690828, 0.0875955787, 0.0304960079, 0.2704805355, 0.2453799683, 0.1664228167, 0.3448635863, 1.5778481085, 0.0318960701, 0.3689130836, 0.7606985769, 1.5728514343, 5.3293110619, 0.7443242206, 0.1759687389, 0.9488994507, 1.3069976938, 2.0394133781, 0.6339959109, 0.1448008121, 1.0482701115, 0.6960417297, 0.8303962249, 0.1231366618, 0.664808018, 0.184462497, 0.3428728591, 0.706248804, 0.4102927151, 0.3573293326, 1.8613352988, 2.9114131762, 0.5961639786, 0.4907684806, 0.2976631095, 0.0178316492, 0.5449102238, 0.1789087599, 0.1428673896, 0.282616266, 0.2742958059, 0.1413227383, 0.733738723, 0.1449988813, 0.510144128, 0.8470604281, 2.5275413098, 0.0697711096, 0.0802147131, 0.0936563006, 0.5500007968, 0.1202145258, 0.4407274082, 0.2066912455, 0.8519950018, 0.6420988153, 1.3988214913, 1.2330527221, 0.7830962057, 0.6535372886, 0.7678378832, 1.4502209892, 0.8749881547, 1.0551015299, 0.0767452735, 0.3607704544, 1.2942302558, 1.4849791373, 0.4425396025, 0.0306906199, 0.1181492947, 0.0746866352, 0.0459344587, 0.2058861246, 1.237308729, 0.6086380057, 0.2747867873, 0.1276346044, 0.1480023433, 0.0692385343, 0.1061743658, 0.0849105706, 1.5876772995, 0.0641276768, 0.0704586795, 0.0540686291, 0.0786324113, 0.0566081266, 0.0699672009, 0.2997892144, 0.8707534171, 0.1575326307, 0.285884982, 0.6129486665, 0.9349781099, 1.0792425664, 0.6398140592, 0.827714734]}}, {"name": "vmix_group_ojs", "value": {"fac": ["Freeway", "Non-Freeway", "All Stations"], "c1": [2.5188485896, 0.4847903445, 2.0327358212], "c2": [54.3642473978, 58.5865625089, 55.3733243467], "c3": [31.5665487634, 32.8264364064, 31.8676450922], "c4": [0.2214737, 0.2116757444, 0.2191321194], "c5": [4.3935994309, 4.3947143655, 4.3938658854], "c6": [1.0180845786, 1.0143646441, 1.0171955639], "c7": [0.240629615, 0.2405166686, 0.2406026223], "c8": [0.4975869205, 0.3596649978, 0.4646254221], "c9": [3.6785801362, 1.3484006964, 3.1216983551], "c10": [0.3285709375, 0.1253958619, 0.2800148066], "c11": [0.066984959, 0.0235024999, 0.0565932317], "c12": [0.1286885564, 0.0438968493, 0.1084244703], "c13": [0.9761564149, 0.3400784122, 0.8241422631], "p0": [2.4029000687, 0.3647646147, 1.9158129018], "p1": [70.2267243252, 75.8234523275, 71.5642676083], "p2": [17.5957734592, 17.7047277977, 17.6218120917], "p3": [4.294495141, 4.1633611021, 4.2631558561], "p4": [3.9093944286, 1.4172310278, 3.3138006431], "p5": [1.5707125773, 0.5264631302, 1.3211508989]}}, {"name": "fhwa_classes_ojs", "value": {"cls": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "name": ["Motorcycles", "Passenger Cars", "Other 2-Axle, 4-Tire Single Unit (pickups, vans)", "Buses", "2-Axle, 6-Tire Single Unit Trucks", "3-Axle Single Unit Trucks", "4+ Axle Single Unit Trucks", "4 or Fewer Axle Single Trailer Trucks", "5-Axle Single Trailer Trucks", "6+ Axle Single Trailer Trucks", "5 or Fewer Axle Multi-Trailer Trucks", "6-Axle Multi-Trailer Trucks", "7+ Axle Multi-Trailer Trucks"], "grp": ["LT", "LT", "LT", "LT", "MD", "MD", "MD", "HV", "HV", "HV", "HV", "HV", "HV"]}}, {"name": "vmix_bin_order", "value": ["L0-8", "L8-20", "L20-30", "L30-50", "L50-79", "L79-120"]}]}</script>
+</div>
+</div>
+<div id="vmix-explorer-data" class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="303" data-source-offset="-1"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 302;"><span id="cb1-303"><a href="#cb1-303" aria-hidden="true" tabindex="-1"></a>vmixStations <span class="op">=</span> <span class="fu">transpose</span>(vmix_station_ojs)<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">ascending</span>(a<span class="op">.</span><span class="at">site</span><span class="op">,</span> b<span class="op">.</span><span class="at">site</span>))</span>
+<span id="cb1-304"><a href="#cb1-304" aria-hidden="true" tabindex="-1"></a>vmixById <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>(vmixStations<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">site</span><span class="op">,</span> d]))</span>
+<span id="cb1-305"><a href="#cb1-305" aria-hidden="true" tabindex="-1"></a>vmixGroups <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>(<span class="fu">transpose</span>(vmix_group_ojs)<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">fac</span><span class="op">,</span> d]))</span>
+<span id="cb1-306"><a href="#cb1-306" aria-hidden="true" tabindex="-1"></a>vmixClasses <span class="op">=</span> <span class="fu">transpose</span>(fhwa_classes_ojs)</span>
+<span id="cb1-307"><a href="#cb1-307" aria-hidden="true" tabindex="-1"></a>vmixFacColor <span class="op">=</span> ({ <span class="dt">Freeway</span><span class="op">:</span> <span class="st">"#6a4ce2"</span><span class="op">,</span> <span class="st">"Non-Freeway"</span><span class="op">:</span> <span class="st">"#f47230"</span> })</span>
+<span id="cb1-308"><a href="#cb1-308" aria-hidden="true" tabindex="-1"></a>vmixGrpColor <span class="op">=</span> ({ <span class="dt">LT</span><span class="op">:</span> <span class="st">"#2a78d6"</span><span class="op">,</span> <span class="dt">MD</span><span class="op">:</span> <span class="st">"#008300"</span><span class="op">,</span> <span class="dt">HV</span><span class="op">:</span> <span class="st">"#e87ba4"</span> })</span>
+<span id="cb1-309"><a href="#cb1-309" aria-hidden="true" tabindex="-1"></a>vmixNum <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">",.0f"</span>)</span>
+<span id="cb1-310"><a href="#cb1-310" aria-hidden="true" tabindex="-1"></a>vmixPct <span class="op">=</span> (v) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>v<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">%`</span></span>
+<span id="cb1-311"><a href="#cb1-311" aria-hidden="true" tabindex="-1"></a>vmixGroupAwdt <span class="op">=</span> d3<span class="op">.</span><span class="fu">rollup</span>(vmixStations<span class="op">,</span> (v) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">mean</span>(v<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">awdt</span>)<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">fac</span>)</span>
+<span id="cb1-312"><a href="#cb1-312" aria-hidden="true" tabindex="-1"></a>vmixDefault <span class="op">=</span> d3<span class="op">.</span><span class="fu">greatest</span>(vmixStations<span class="op">.</span><span class="fu">filter</span>((d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">fac</span> <span class="op">===</span> <span class="st">"Freeway"</span>)<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">awdt</span>)<span class="op">.</span><span class="at">site</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-1">
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-2">
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-3">
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-4">
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-5">
+<div id="ojs-cell-1-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-6">
+<div id="ojs-cell-1-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-7">
+<div id="ojs-cell-1-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-8">
+<div id="ojs-cell-1-8" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-9">
+<div id="ojs-cell-1-9" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display hidden">
+<div id="vmix-explorer-data-10">
+<div id="ojs-cell-1-10" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="316" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 315;"><span id="cb2-316"><a href="#cb2-316" aria-hidden="true" tabindex="-1"></a>viewof vmixSite <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(vmixStations<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">site</span>)<span class="op">,</span> {</span>
+<span id="cb2-317"><a href="#cb2-317" aria-hidden="true" tabindex="-1"></a>  <span class="dt">label</span><span class="op">:</span> <span class="st">"Station:"</span><span class="op">,</span></span>
+<span id="cb2-318"><a href="#cb2-318" aria-hidden="true" tabindex="-1"></a>  <span class="dt">value</span><span class="op">:</span> vmixDefault<span class="op">,</span></span>
+<span id="cb2-319"><a href="#cb2-319" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> (s) <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>s<span class="sc">}</span><span class="vs"> — </span><span class="sc">${</span>vmixById<span class="op">.</span><span class="fu">get</span>(s)<span class="op">.</span><span class="at">desc</span><span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span>vmixById<span class="op">.</span><span class="fu">get</span>(s)<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs">)`</span><span class="op">,</span></span>
+<span id="cb2-320"><a href="#cb2-320" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-select" class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="326" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 325;"><span id="cb3-326"><a href="#cb3-326" aria-hidden="true" tabindex="-1"></a>vmixMap <span class="op">=</span> {</span>
+<span id="cb3-327"><a href="#cb3-327" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> container <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div style="height:500px;border:1px solid #e1e0d9;border-radius:4px;"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-328"><a href="#cb3-328" aria-hidden="true" tabindex="-1"></a>  <span class="kw">yield</span> container<span class="op">;</span></span>
+<span id="cb3-329"><a href="#cb3-329" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-330"><a href="#cb3-330" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> map <span class="op">=</span> L<span class="op">.</span><span class="fu">map</span>(container<span class="op">,</span> { <span class="dt">scrollWheelZoom</span><span class="op">:</span> <span class="kw">false</span> })<span class="op">;</span></span>
+<span id="cb3-331"><a href="#cb3-331" aria-hidden="true" tabindex="-1"></a>  L<span class="op">.</span><span class="fu">tileLayer</span>(<span class="st">"https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"</span><span class="op">,</span> {</span>
+<span id="cb3-332"><a href="#cb3-332" aria-hidden="true" tabindex="-1"></a>    <span class="dt">attribution</span><span class="op">:</span> <span class="st">"Tiles &amp;copy; Esri &amp;mdash; Esri, HERE, Garmin, &amp;copy; OpenStreetMap contributors"</span><span class="op">,</span></span>
+<span id="cb3-333"><a href="#cb3-333" aria-hidden="true" tabindex="-1"></a>    <span class="dt">maxZoom</span><span class="op">:</span> <span class="dv">16</span><span class="op">,</span></span>
+<span id="cb3-334"><a href="#cb3-334" aria-hidden="true" tabindex="-1"></a>  })<span class="op">.</span><span class="fu">addTo</span>(map)<span class="op">;</span></span>
+<span id="cb3-335"><a href="#cb3-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-336"><a href="#cb3-336" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> radius <span class="op">=</span> d3<span class="op">.</span><span class="fu">scaleSqrt</span>()<span class="op">.</span><span class="fu">domain</span>([<span class="dv">0</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">max</span>(vmixStations<span class="op">,</span> (d) <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">awdt</span>)])<span class="op">.</span><span class="fu">range</span>([<span class="dv">3</span><span class="op">,</span> <span class="dv">14</span>])<span class="op">;</span></span>
+<span id="cb3-337"><a href="#cb3-337" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> markers <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
+<span id="cb3-338"><a href="#cb3-338" aria-hidden="true" tabindex="-1"></a>  <span class="co">// Draw the biggest stations first so smaller ones stay clickable on top</span></span>
+<span id="cb3-339"><a href="#cb3-339" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> d <span class="kw">of</span> [<span class="op">...</span>vmixStations]<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">awdt</span> <span class="op">-</span> a<span class="op">.</span><span class="at">awdt</span>)) {</span>
+<span id="cb3-340"><a href="#cb3-340" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> m <span class="op">=</span> L<span class="op">.</span><span class="fu">circleMarker</span>([d<span class="op">.</span><span class="at">lat</span><span class="op">,</span> d<span class="op">.</span><span class="at">lon</span>]<span class="op">,</span> {</span>
+<span id="cb3-341"><a href="#cb3-341" aria-hidden="true" tabindex="-1"></a>      <span class="dt">radius</span><span class="op">:</span> <span class="fu">radius</span>(d<span class="op">.</span><span class="at">awdt</span>)<span class="op">,</span></span>
+<span id="cb3-342"><a href="#cb3-342" aria-hidden="true" tabindex="-1"></a>      <span class="dt">color</span><span class="op">:</span> <span class="st">"#ffffff"</span><span class="op">,</span></span>
+<span id="cb3-343"><a href="#cb3-343" aria-hidden="true" tabindex="-1"></a>      <span class="dt">weight</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span></span>
+<span id="cb3-344"><a href="#cb3-344" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fillColor</span><span class="op">:</span> vmixFacColor[d<span class="op">.</span><span class="at">fac</span>]<span class="op">,</span></span>
+<span id="cb3-345"><a href="#cb3-345" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.9</span><span class="op">,</span></span>
+<span id="cb3-346"><a href="#cb3-346" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb3-347"><a href="#cb3-347" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">bindTooltip</span>(<span class="vs">`&lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">site</span><span class="sc">}</span><span class="vs">&lt;/b&gt; </span><span class="sc">${</span>d<span class="op">.</span><span class="at">desc</span><span class="sc">}</span><span class="vs">&lt;br&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> · AWDT </span><span class="sc">${</span><span class="fu">vmixNum</span>(d<span class="op">.</span><span class="at">awdt</span>)<span class="sc">}</span><span class="vs">`</span>)</span>
+<span id="cb3-348"><a href="#cb3-348" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">on</span>(<span class="st">"click"</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb3-349"><a href="#cb3-349" aria-hidden="true" tabindex="-1"></a>        <span class="kw">const</span> input <span class="op">=</span> viewof vmixSite<span class="op">;</span></span>
+<span id="cb3-350"><a href="#cb3-350" aria-hidden="true" tabindex="-1"></a>        input<span class="op">.</span><span class="at">value</span> <span class="op">=</span> d<span class="op">.</span><span class="at">site</span><span class="op">;</span></span>
+<span id="cb3-351"><a href="#cb3-351" aria-hidden="true" tabindex="-1"></a>        input<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">Event</span>(<span class="st">"input"</span><span class="op">,</span> { <span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span> }))<span class="op">;</span></span>
+<span id="cb3-352"><a href="#cb3-352" aria-hidden="true" tabindex="-1"></a>      })</span>
+<span id="cb3-353"><a href="#cb3-353" aria-hidden="true" tabindex="-1"></a>      <span class="op">.</span><span class="fu">addTo</span>(map)<span class="op">;</span></span>
+<span id="cb3-354"><a href="#cb3-354" aria-hidden="true" tabindex="-1"></a>    markers<span class="op">.</span><span class="fu">set</span>(d<span class="op">.</span><span class="at">site</span><span class="op">,</span> m)<span class="op">;</span></span>
+<span id="cb3-355"><a href="#cb3-355" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-356"><a href="#cb3-356" aria-hidden="true" tabindex="-1"></a>  map<span class="op">.</span><span class="fu">fitBounds</span>(L<span class="op">.</span><span class="fu">latLngBounds</span>(vmixStations<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> [d<span class="op">.</span><span class="at">lat</span><span class="op">,</span> d<span class="op">.</span><span class="at">lon</span>]))<span class="op">,</span> { <span class="dt">padding</span><span class="op">:</span> [<span class="dv">20</span><span class="op">,</span> <span class="dv">20</span>] })<span class="op">;</span></span>
+<span id="cb3-357"><a href="#cb3-357" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-358"><a href="#cb3-358" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> legend <span class="op">=</span> L<span class="op">.</span><span class="fu">control</span>({ <span class="dt">position</span><span class="op">:</span> <span class="st">"bottomright"</span> })<span class="op">;</span></span>
+<span id="cb3-359"><a href="#cb3-359" aria-hidden="true" tabindex="-1"></a>  legend<span class="op">.</span><span class="at">onAdd</span> <span class="op">=</span> () <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;div style="background:#fff;padding:6px 10px;font-size:12px;line-height:1.6;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.25);"&gt;</span></span>
+<span id="cb3-360"><a href="#cb3-360" aria-hidden="true" tabindex="-1"></a><span class="vs">    </span><span class="sc">${</span><span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(vmixFacColor)<span class="op">.</span><span class="fu">map</span>(([k<span class="op">,</span> v]) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;&lt;span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:</span><span class="sc">${</span>v<span class="sc">}</span><span class="vs">;margin-right:6px;"&gt;&lt;/span&gt;</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb3-361"><a href="#cb3-361" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="color:#666;"&gt;Size = AWDT&lt;/div&gt;</span></span>
+<span id="cb3-362"><a href="#cb3-362" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-363"><a href="#cb3-363" aria-hidden="true" tabindex="-1"></a>  legend<span class="op">.</span><span class="fu">addTo</span>(map)<span class="op">;</span></span>
+<span id="cb3-364"><a href="#cb3-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-365"><a href="#cb3-365" aria-hidden="true" tabindex="-1"></a>  container<span class="op">.</span><span class="at">map</span> <span class="op">=</span> map<span class="op">;</span></span>
+<span id="cb3-366"><a href="#cb3-366" aria-hidden="true" tabindex="-1"></a>  container<span class="op">.</span><span class="at">markers</span> <span class="op">=</span> markers<span class="op">;</span></span>
+<span id="cb3-367"><a href="#cb3-367" aria-hidden="true" tabindex="-1"></a>  invalidation<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> map<span class="op">.</span><span class="fu">remove</span>())<span class="op">;</span></span>
+<span id="cb3-368"><a href="#cb3-368" aria-hidden="true" tabindex="-1"></a>  <span class="kw">yield</span> container<span class="op">;</span> <span class="co">// re-yield so dependent cells (highlight) see the markers</span></span>
+<span id="cb3-369"><a href="#cb3-369" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-map" class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell hidden">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="376" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 375;"><span id="cb4-376"><a href="#cb4-376" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-377"><a href="#cb4-377" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>vmixMap<span class="op">.</span><span class="at">markers</span>) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb4-378"><a href="#cb4-378" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">const</span> [site<span class="op">,</span> m] <span class="kw">of</span> vmixMap<span class="op">.</span><span class="at">markers</span>) {</span>
+<span id="cb4-379"><a href="#cb4-379" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> selected <span class="op">=</span> site <span class="op">===</span> vmixSite<span class="op">;</span></span>
+<span id="cb4-380"><a href="#cb4-380" aria-hidden="true" tabindex="-1"></a>    m<span class="op">.</span><span class="fu">setStyle</span>({ <span class="dt">color</span><span class="op">:</span> selected <span class="op">?</span> <span class="st">"#191919"</span> <span class="op">:</span> <span class="st">"#ffffff"</span><span class="op">,</span> <span class="dt">weight</span><span class="op">:</span> selected <span class="op">?</span> <span class="dv">3</span> <span class="op">:</span> <span class="dv">2</span> })<span class="op">;</span></span>
+<span id="cb4-381"><a href="#cb4-381" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (selected) {</span>
+<span id="cb4-382"><a href="#cb4-382" aria-hidden="true" tabindex="-1"></a>      m<span class="op">.</span><span class="fu">bringToFront</span>()<span class="op">;</span></span>
+<span id="cb4-383"><a href="#cb4-383" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (<span class="op">!</span>vmixMap<span class="op">.</span><span class="at">map</span><span class="op">.</span><span class="fu">getBounds</span>()<span class="op">.</span><span class="fu">contains</span>(m<span class="op">.</span><span class="fu">getLatLng</span>())) vmixMap<span class="op">.</span><span class="at">map</span><span class="op">.</span><span class="fu">panTo</span>(m<span class="op">.</span><span class="fu">getLatLng</span>())<span class="op">;</span></span>
+<span id="cb4-384"><a href="#cb4-384" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb4-385"><a href="#cb4-385" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb4-386"><a href="#cb4-386" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-highlight" class="cell-output cell-output-display hidden">
+<div id="ojs-cell-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="392" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 391;"><span id="cb5-392"><a href="#cb5-392" aria-hidden="true" tabindex="-1"></a>vmixSel <span class="op">=</span> vmixById<span class="op">.</span><span class="fu">get</span>(vmixSite)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-stats" class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="398" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 397;"><span id="cb6-398"><a href="#cb6-398" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-399"><a href="#cb6-399" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> d <span class="op">=</span> vmixSel<span class="op">;</span></span>
+<span id="cb6-400"><a href="#cb6-400" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> vmixGroups<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">fac</span>)<span class="op">;</span></span>
+<span id="cb6-401"><a href="#cb6-401" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> grpSum <span class="op">=</span> (row<span class="op">,</span> grp) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">sum</span>(vmixClasses<span class="op">.</span><span class="fu">filter</span>((c) <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">grp</span> <span class="op">===</span> grp)<span class="op">,</span> (c) <span class="kw">=&gt;</span> row[<span class="vs">`c</span><span class="sc">${</span>c<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">`</span>])<span class="op">;</span></span>
+<span id="cb6-402"><a href="#cb6-402" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> md <span class="op">=</span> <span class="fu">grpSum</span>(d<span class="op">,</span> <span class="st">"MD"</span>)<span class="op">,</span> hv <span class="op">=</span> <span class="fu">grpSum</span>(d<span class="op">,</span> <span class="st">"HV"</span>)<span class="op">;</span></span>
+<span id="cb6-403"><a href="#cb6-403" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> gMd <span class="op">=</span> <span class="fu">grpSum</span>(g<span class="op">,</span> <span class="st">"MD"</span>)<span class="op">,</span> gHv <span class="op">=</span> <span class="fu">grpSum</span>(g<span class="op">,</span> <span class="st">"HV"</span>)<span class="op">;</span></span>
+<span id="cb6-404"><a href="#cb6-404" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> tile <span class="op">=</span> (label<span class="op">,</span> value<span class="op">,</span> note) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;div style="flex:1 1 140px;padding:8px 12px;border:1px solid #e1e0d9;border-radius:4px;background:#fcfcfb;"&gt;</span></span>
+<span id="cb6-405"><a href="#cb6-405" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="font-size:12px;color:#52514e;"&gt;</span><span class="sc">${</span>label<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb6-406"><a href="#cb6-406" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="font-size:20px;font-weight:600;color:#0b0b0b;"&gt;</span><span class="sc">${</span>value<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb6-407"><a href="#cb6-407" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="font-size:11px;color:#6b6a65;"&gt;</span><span class="sc">${</span>note<span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb6-408"><a href="#cb6-408" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb6-409"><a href="#cb6-409" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;</span></span>
+<span id="cb6-410"><a href="#cb6-410" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="font-size:16px;font-weight:600;margin:4px 0 2px;"&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">site</span><span class="sc">}</span><span class="vs"> — </span><span class="sc">${</span>d<span class="op">.</span><span class="at">desc</span><span class="sc">}</span><span class="vs">&lt;/div&gt;</span></span>
+<span id="cb6-411"><a href="#cb6-411" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="font-size:13px;color:#52514e;margin-bottom:8px;"&gt;</span></span>
+<span id="cb6-412"><a href="#cb6-412" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span>d<span class="op">.</span><span class="at">route</span><span class="sc">}${</span><span class="bu">Number</span><span class="op">.</span><span class="fu">isFinite</span>(d<span class="op">.</span><span class="at">mp</span>) <span class="op">?</span> <span class="vs">` MP </span><span class="sc">${</span>d<span class="op">.</span><span class="at">mp</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs"> · </span><span class="sc">${</span>d<span class="op">.</span><span class="at">county</span><span class="sc">}</span><span class="vs"> County · UDOT: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">fc</span><span class="sc">}</span><span class="vs"> · Model: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">ft</span><span class="sc">}</span><span class="vs"> → &lt;b&gt;</span><span class="sc">${</span>d<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs">&lt;/b&gt;</span></span>
+<span id="cb6-413"><a href="#cb6-413" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb6-414"><a href="#cb6-414" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;div style="display:flex;flex-wrap:wrap;gap:8px;"&gt;</span></span>
+<span id="cb6-415"><a href="#cb6-415" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span><span class="fu">tile</span>(<span class="st">"AWDT (Tue–Thu)"</span><span class="op">,</span> <span class="fu">vmixNum</span>(d<span class="op">.</span><span class="at">awdt</span>)<span class="op">,</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> station avg </span><span class="sc">${</span><span class="fu">vmixNum</span>(vmixGroupAwdt<span class="op">.</span><span class="fu">get</span>(d<span class="op">.</span><span class="at">fac</span>))<span class="sc">}</span><span class="vs">`</span>)<span class="sc">}</span></span>
+<span id="cb6-416"><a href="#cb6-416" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span><span class="fu">tile</span>(<span class="st">"Days counted"</span><span class="op">,</span> d<span class="op">.</span><span class="at">days</span><span class="op">,</span> <span class="st">"complete Tue/Wed/Thu days"</span>)<span class="sc">}</span></span>
+<span id="cb6-417"><a href="#cb6-417" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span><span class="fu">tile</span>(<span class="st">"Medium truck (MD) %"</span><span class="op">,</span> <span class="fu">vmixPct</span>(md)<span class="op">,</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">vmixNum</span>(d<span class="op">.</span><span class="at">awdt</span> <span class="op">*</span> md <span class="op">/</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">/day · </span><span class="sc">${</span>d<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vmixPct</span>(gMd)<span class="sc">}</span><span class="vs">`</span>)<span class="sc">}</span></span>
+<span id="cb6-418"><a href="#cb6-418" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span><span class="fu">tile</span>(<span class="st">"Heavy truck (HV) %"</span><span class="op">,</span> <span class="fu">vmixPct</span>(hv)<span class="op">,</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">vmixNum</span>(d<span class="op">.</span><span class="at">awdt</span> <span class="op">*</span> hv <span class="op">/</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">/day · </span><span class="sc">${</span>d<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vmixPct</span>(gHv)<span class="sc">}</span><span class="vs">`</span>)<span class="sc">}</span></span>
+<span id="cb6-419"><a href="#cb6-419" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span><span class="fu">tile</span>(<span class="st">"Class 9 (5-axle semi) %"</span><span class="op">,</span> <span class="fu">vmixPct</span>(d<span class="op">.</span><span class="at">c9</span>)<span class="op">,</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">vmixNum</span>(d<span class="op">.</span><span class="at">awdt</span> <span class="op">*</span> d<span class="op">.</span><span class="at">c9</span> <span class="op">/</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">/day · </span><span class="sc">${</span>d<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> </span><span class="sc">${</span><span class="fu">vmixPct</span>(g<span class="op">.</span><span class="at">c9</span>)<span class="sc">}</span><span class="vs">`</span>)<span class="sc">}</span></span>
+<span id="cb6-420"><a href="#cb6-420" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/div&gt;</span></span>
+<span id="cb6-421"><a href="#cb6-421" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb6-422"><a href="#cb6-422" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-panel" class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="428" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 427;"><span id="cb7-428"><a href="#cb7-428" aria-hidden="true" tabindex="-1"></a>viewof vmixView <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>([<span class="st">"All classes"</span><span class="op">,</span> <span class="st">"Trucks only (Classes 5–13)"</span>]<span class="op">,</span> { <span class="dt">value</span><span class="op">:</span> <span class="st">"All classes"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Show:"</span> })</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-view" class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="434" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 433;"><span id="cb8-434"><a href="#cb8-434" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb8-435"><a href="#cb8-435" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> vmixGroups<span class="op">.</span><span class="fu">get</span>(vmixSel<span class="op">.</span><span class="at">fac</span>)<span class="op">;</span></span>
+<span id="cb8-436"><a href="#cb8-436" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> vmixClasses</span>
+<span id="cb8-437"><a href="#cb8-437" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">map</span>((c) <span class="kw">=&gt;</span> ({</span>
+<span id="cb8-438"><a href="#cb8-438" aria-hidden="true" tabindex="-1"></a>      <span class="op">...</span>c<span class="op">,</span></span>
+<span id="cb8-439"><a href="#cb8-439" aria-hidden="true" tabindex="-1"></a>      <span class="dt">station</span><span class="op">:</span> vmixSel[<span class="vs">`c</span><span class="sc">${</span>c<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">`</span>]<span class="op">,</span></span>
+<span id="cb8-440"><a href="#cb8-440" aria-hidden="true" tabindex="-1"></a>      <span class="dt">group</span><span class="op">:</span> g[<span class="vs">`c</span><span class="sc">${</span>c<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">`</span>]<span class="op">,</span></span>
+<span id="cb8-441"><a href="#cb8-441" aria-hidden="true" tabindex="-1"></a>      <span class="dt">vol</span><span class="op">:</span> (vmixSel<span class="op">.</span><span class="at">awdt</span> <span class="op">*</span> vmixSel[<span class="vs">`c</span><span class="sc">${</span>c<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">`</span>]) <span class="op">/</span> <span class="dv">100</span><span class="op">,</span></span>
+<span id="cb8-442"><a href="#cb8-442" aria-hidden="true" tabindex="-1"></a>    }))</span>
+<span id="cb8-443"><a href="#cb8-443" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">filter</span>((r) <span class="kw">=&gt;</span> vmixView <span class="op">===</span> <span class="st">"All classes"</span> <span class="op">||</span> r<span class="op">.</span><span class="at">cls</span> <span class="op">&gt;=</span> <span class="dv">5</span>)<span class="op">;</span></span>
+<span id="cb8-444"><a href="#cb8-444" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-445"><a href="#cb8-445" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb8-446"><a href="#cb8-446" aria-hidden="true" tabindex="-1"></a>    width<span class="op">,</span></span>
+<span id="cb8-447"><a href="#cb8-447" aria-hidden="true" tabindex="-1"></a>    <span class="dt">height</span><span class="op">:</span> <span class="dv">340</span><span class="op">,</span></span>
+<span id="cb8-448"><a href="#cb8-448" aria-hidden="true" tabindex="-1"></a>    <span class="dt">caption</span><span class="op">:</span> <span class="vs">`Bars: selected station. Black ticks: </span><span class="sc">${</span>vmixSel<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> station average.`</span><span class="op">,</span></span>
+<span id="cb8-449"><a href="#cb8-449" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span></span>
+<span id="cb8-450"><a href="#cb8-450" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marginBottom</span><span class="op">:</span> <span class="dv">45</span><span class="op">,</span></span>
+<span id="cb8-451"><a href="#cb8-451" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> { <span class="dt">background</span><span class="op">:</span> <span class="st">"#fcfcfb"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="st">"12px"</span> }<span class="op">,</span></span>
+<span id="cb8-452"><a href="#cb8-452" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> { <span class="dt">label</span><span class="op">:</span> <span class="st">"FHWA vehicle class"</span><span class="op">,</span> <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span> <span class="dt">labelOffset</span><span class="op">:</span> <span class="dv">38</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> rows<span class="op">.</span><span class="fu">map</span>((r) <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">cls</span>)<span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.25</span> }<span class="op">,</span></span>
+<span id="cb8-453"><a href="#cb8-453" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> { <span class="dt">label</span><span class="op">:</span> <span class="st">"Share of daily volume (%)"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span> }<span class="op">,</span></span>
+<span id="cb8-454"><a href="#cb8-454" aria-hidden="true" tabindex="-1"></a>    <span class="dt">color</span><span class="op">:</span> { <span class="dt">domain</span><span class="op">:</span> [<span class="st">"LT"</span><span class="op">,</span> <span class="st">"MD"</span><span class="op">,</span> <span class="st">"HV"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="st">"LT"</span><span class="op">,</span> <span class="st">"MD"</span><span class="op">,</span> <span class="st">"HV"</span>]<span class="op">.</span><span class="fu">map</span>((k) <span class="kw">=&gt;</span> vmixGrpColor[k])<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span> }<span class="op">,</span></span>
+<span id="cb8-455"><a href="#cb8-455" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb8-456"><a href="#cb8-456" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">barY</span>(rows<span class="op">,</span> { <span class="dt">x</span><span class="op">:</span> <span class="st">"cls"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"grp"</span> })<span class="op">,</span></span>
+<span id="cb8-457"><a href="#cb8-457" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">tickY</span>(rows<span class="op">,</span> { <span class="dt">x</span><span class="op">:</span> <span class="st">"cls"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"group"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#191919"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="dv">2</span> })<span class="op">,</span></span>
+<span id="cb8-458"><a href="#cb8-458" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>]<span class="op">,</span> { <span class="dt">stroke</span><span class="op">:</span> <span class="st">"#c3c2b7"</span> })<span class="op">,</span></span>
+<span id="cb8-459"><a href="#cb8-459" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">tip</span>(</span>
+<span id="cb8-460"><a href="#cb8-460" aria-hidden="true" tabindex="-1"></a>        rows<span class="op">,</span></span>
+<span id="cb8-461"><a href="#cb8-461" aria-hidden="true" tabindex="-1"></a>        Plot<span class="op">.</span><span class="fu">pointerX</span>({</span>
+<span id="cb8-462"><a href="#cb8-462" aria-hidden="true" tabindex="-1"></a>          <span class="dt">x</span><span class="op">:</span> <span class="st">"cls"</span><span class="op">,</span></span>
+<span id="cb8-463"><a href="#cb8-463" aria-hidden="true" tabindex="-1"></a>          <span class="dt">y</span><span class="op">:</span> <span class="st">"station"</span><span class="op">,</span></span>
+<span id="cb8-464"><a href="#cb8-464" aria-hidden="true" tabindex="-1"></a>          <span class="dt">title</span><span class="op">:</span> (r) <span class="kw">=&gt;</span></span>
+<span id="cb8-465"><a href="#cb8-465" aria-hidden="true" tabindex="-1"></a>            <span class="vs">`Class </span><span class="sc">${</span>r<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>r<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs"> (</span><span class="sc">${</span>r<span class="op">.</span><span class="at">grp</span><span class="sc">}</span><span class="vs">)</span><span class="sc">\n</span><span class="vs">This station: </span><span class="sc">${</span>r<span class="op">.</span><span class="at">station</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">% · </span><span class="sc">${</span><span class="fu">vmixNum</span>(r<span class="op">.</span><span class="at">vol</span>)<span class="sc">}</span><span class="vs">/day</span><span class="sc">\n${</span>vmixSel<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> average: </span><span class="sc">${</span>r<span class="op">.</span><span class="at">group</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs">%`</span><span class="op">,</span></span>
+<span id="cb8-466"><a href="#cb8-466" aria-hidden="true" tabindex="-1"></a>        })</span>
+<span id="cb8-467"><a href="#cb8-467" aria-hidden="true" tabindex="-1"></a>      )<span class="op">,</span></span>
+<span id="cb8-468"><a href="#cb8-468" aria-hidden="true" tabindex="-1"></a>    ]<span class="op">,</span></span>
+<span id="cb8-469"><a href="#cb8-469" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb8-470"><a href="#cb8-470" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-chart" class="cell-output cell-output-display">
+<div id="ojs-cell-8" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="476" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 475;"><span id="cb9-476"><a href="#cb9-476" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb9-477"><a href="#cb9-477" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> vmixGroups<span class="op">.</span><span class="fu">get</span>(vmixSel<span class="op">.</span><span class="at">fac</span>)<span class="op">;</span></span>
+<span id="cb9-478"><a href="#cb9-478" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;table class="table table-sm table-striped small caption-top"&gt;</span></span>
+<span id="cb9-479"><a href="#cb9-479" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;caption&gt;Length-bin counts behind the chart (average weekday daily)&lt;/caption&gt;</span></span>
+<span id="cb9-480"><a href="#cb9-480" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;thead&gt;&lt;tr&gt;</span></span>
+<span id="cb9-481"><a href="#cb9-481" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th&gt;Length Bin&lt;/th&gt;</span></span>
+<span id="cb9-482"><a href="#cb9-482" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th style="text-align:right"&gt;Daily Volume&lt;/th&gt;</span></span>
+<span id="cb9-483"><a href="#cb9-483" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th style="text-align:right"&gt;Share&lt;/th&gt;</span></span>
+<span id="cb9-484"><a href="#cb9-484" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;th style="text-align:right"&gt;</span><span class="sc">${</span>vmixSel<span class="op">.</span><span class="at">fac</span><span class="sc">}</span><span class="vs"> Share&lt;/th&gt;</span></span>
+<span id="cb9-485"><a href="#cb9-485" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tr&gt;&lt;/thead&gt;</span></span>
+<span id="cb9-486"><a href="#cb9-486" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;tbody&gt;</span></span>
+<span id="cb9-487"><a href="#cb9-487" aria-hidden="true" tabindex="-1"></a><span class="vs">      </span><span class="sc">${</span>vmix_bin_order<span class="op">.</span><span class="fu">map</span>((b<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr&gt;</span></span>
+<span id="cb9-488"><a href="#cb9-488" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td&gt;</span><span class="sc">${</span>b<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb9-489"><a href="#cb9-489" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">vmixNum</span>(vmixSel[<span class="vs">`b</span><span class="sc">${</span>i<span class="sc">}</span><span class="vs">`</span>])<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb9-490"><a href="#cb9-490" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">vmixPct</span>((vmixSel[<span class="vs">`b</span><span class="sc">${</span>i<span class="sc">}</span><span class="vs">`</span>] <span class="op">/</span> vmixSel<span class="op">.</span><span class="at">awdt</span>) <span class="op">*</span> <span class="dv">100</span>)<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb9-491"><a href="#cb9-491" aria-hidden="true" tabindex="-1"></a><span class="vs">        &lt;td style="text-align:right"&gt;</span><span class="sc">${</span><span class="fu">vmixPct</span>(g[<span class="vs">`p</span><span class="sc">${</span>i<span class="sc">}</span><span class="vs">`</span>])<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb9-492"><a href="#cb9-492" aria-hidden="true" tabindex="-1"></a><span class="vs">      &lt;/tr&gt;`</span>)<span class="sc">}</span></span>
+<span id="cb9-493"><a href="#cb9-493" aria-hidden="true" tabindex="-1"></a><span class="vs">    &lt;/tbody&gt;</span></span>
+<span id="cb9-494"><a href="#cb9-494" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;/table&gt;`</span><span class="op">;</span></span>
+<span id="cb9-495"><a href="#cb9-495" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-bins" class="cell-output cell-output-display">
+<div id="ojs-cell-9" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p>All stations at a glance (click a column header to sort):</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb10" data-startfrom="503" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 502;"><span id="cb10-503"><a href="#cb10-503" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(</span>
+<span id="cb10-504"><a href="#cb10-504" aria-hidden="true" tabindex="-1"></a>  vmixStations<span class="op">.</span><span class="fu">map</span>((d) <span class="kw">=&gt;</span> {</span>
+<span id="cb10-505"><a href="#cb10-505" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> grpSum <span class="op">=</span> (grp) <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">sum</span>(vmixClasses<span class="op">.</span><span class="fu">filter</span>((c) <span class="kw">=&gt;</span> c<span class="op">.</span><span class="at">grp</span> <span class="op">===</span> grp)<span class="op">,</span> (c) <span class="kw">=&gt;</span> d[<span class="vs">`c</span><span class="sc">${</span>c<span class="op">.</span><span class="at">cls</span><span class="sc">}</span><span class="vs">`</span>])<span class="op">;</span></span>
+<span id="cb10-506"><a href="#cb10-506" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb10-507"><a href="#cb10-507" aria-hidden="true" tabindex="-1"></a>      <span class="dt">Site</span><span class="op">:</span> d<span class="op">.</span><span class="at">site</span><span class="op">,</span></span>
+<span id="cb10-508"><a href="#cb10-508" aria-hidden="true" tabindex="-1"></a>      <span class="dt">Description</span><span class="op">:</span> d<span class="op">.</span><span class="at">desc</span><span class="op">,</span></span>
+<span id="cb10-509"><a href="#cb10-509" aria-hidden="true" tabindex="-1"></a>      <span class="dt">Facility</span><span class="op">:</span> d<span class="op">.</span><span class="at">fac</span><span class="op">,</span></span>
+<span id="cb10-510"><a href="#cb10-510" aria-hidden="true" tabindex="-1"></a>      <span class="dt">AWDT</span><span class="op">:</span> d<span class="op">.</span><span class="at">awdt</span><span class="op">,</span></span>
+<span id="cb10-511"><a href="#cb10-511" aria-hidden="true" tabindex="-1"></a>      <span class="st">"MD %"</span><span class="op">:</span> <span class="fu">grpSum</span>(<span class="st">"MD"</span>)<span class="op">,</span></span>
+<span id="cb10-512"><a href="#cb10-512" aria-hidden="true" tabindex="-1"></a>      <span class="st">"HV %"</span><span class="op">:</span> <span class="fu">grpSum</span>(<span class="st">"HV"</span>)<span class="op">,</span></span>
+<span id="cb10-513"><a href="#cb10-513" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Class 9 %"</span><span class="op">:</span> d<span class="op">.</span><span class="at">c9</span><span class="op">,</span></span>
+<span id="cb10-514"><a href="#cb10-514" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb10-515"><a href="#cb10-515" aria-hidden="true" tabindex="-1"></a>  })<span class="op">,</span></span>
+<span id="cb10-516"><a href="#cb10-516" aria-hidden="true" tabindex="-1"></a>  {</span>
+<span id="cb10-517"><a href="#cb10-517" aria-hidden="true" tabindex="-1"></a>    <span class="dt">sort</span><span class="op">:</span> <span class="st">"AWDT"</span><span class="op">,</span></span>
+<span id="cb10-518"><a href="#cb10-518" aria-hidden="true" tabindex="-1"></a>    <span class="dt">reverse</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb10-519"><a href="#cb10-519" aria-hidden="true" tabindex="-1"></a>    <span class="dt">rows</span><span class="op">:</span> <span class="dv">12</span><span class="op">,</span></span>
+<span id="cb10-520"><a href="#cb10-520" aria-hidden="true" tabindex="-1"></a>    <span class="dt">format</span><span class="op">:</span> {</span>
+<span id="cb10-521"><a href="#cb10-521" aria-hidden="true" tabindex="-1"></a>      <span class="dt">AWDT</span><span class="op">:</span> vmixNum<span class="op">,</span></span>
+<span id="cb10-522"><a href="#cb10-522" aria-hidden="true" tabindex="-1"></a>      <span class="st">"MD %"</span><span class="op">:</span> (v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span></span>
+<span id="cb10-523"><a href="#cb10-523" aria-hidden="true" tabindex="-1"></a>      <span class="st">"HV %"</span><span class="op">:</span> (v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span></span>
+<span id="cb10-524"><a href="#cb10-524" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Class 9 %"</span><span class="op">:</span> (v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="op">,</span></span>
+<span id="cb10-525"><a href="#cb10-525" aria-hidden="true" tabindex="-1"></a>    }<span class="op">,</span></span>
+<span id="cb10-526"><a href="#cb10-526" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-527"><a href="#cb10-527" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="vmix-station-table" class="cell-output cell-output-display">
+<div id="ojs-cell-10" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxudm1peFN0YXRpb25zID0gdHJhbnNwb3NlKHZtaXhfc3RhdGlvbl9vanMpLnNvcnQoKGEsIGIpID0+IGQzLmFzY2VuZGluZyhhLnNpdGUsIGIuc2l0ZSkpXG52bWl4QnlJZCA9IG5ldyBNYXAodm1peFN0YXRpb25zLm1hcCgoZCkgPT4gW2Quc2l0ZSwgZF0pKVxudm1peEdyb3VwcyA9IG5ldyBNYXAodHJhbnNwb3NlKHZtaXhfZ3JvdXBfb2pzKS5tYXAoKGQpID0+IFtkLmZhYywgZF0pKVxudm1peENsYXNzZXMgPSB0cmFuc3Bvc2UoZmh3YV9jbGFzc2VzX29qcylcbnZtaXhGYWNDb2xvciA9ICh7IEZyZWV3YXk6IFwiIzZhNGNlMlwiLCBcIk5vbi1GcmVld2F5XCI6IFwiI2Y0NzIzMFwiIH0pXG52bWl4R3JwQ29sb3IgPSAoeyBMVDogXCIjMmE3OGQ2XCIsIE1EOiBcIiMwMDgzMDBcIiwgSFY6IFwiI2U4N2JhNFwiIH0pXG52bWl4TnVtID0gZDMuZm9ybWF0KFwiLC4wZlwiKVxudm1peFBjdCA9ICh2KSA9PiBgJHt2LnRvRml4ZWQoMSl9JWBcbnZtaXhHcm91cEF3ZHQgPSBkMy5yb2xsdXAodm1peFN0YXRpb25zLCAodikgPT4gZDMubWVhbih2LCAoZCkgPT4gZC5hd2R0KSwgKGQpID0+IGQuZmFjKVxudm1peERlZmF1bHQgPSBkMy5ncmVhdGVzdCh2bWl4U3RhdGlvbnMuZmlsdGVyKChkKSA9PiBkLmZhYyA9PT0gXCJGcmVld2F5XCIpLCAoZCkgPT4gZC5hd2R0KS5zaXRlXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJcbnZpZXdvZiB2bWl4U2l0ZSA9IElucHV0cy5zZWxlY3Qodm1peFN0YXRpb25zLm1hcCgoZCkgPT4gZC5zaXRlKSwge1xuICBsYWJlbDogXCJTdGF0aW9uOlwiLFxuICB2YWx1ZTogdm1peERlZmF1bHQsXG4gIGZvcm1hdDogKHMpID0+IGAke3N9IOKAlCAke3ZtaXhCeUlkLmdldChzKS5kZXNjfSAoJHt2bWl4QnlJZC5nZXQocykuZmFjfSlgLFxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxudm1peE1hcCA9IHtcbiAgY29uc3QgY29udGFpbmVyID0gaHRtbGA8ZGl2IHN0eWxlPVwiaGVpZ2h0OjUwMHB4O2JvcmRlcjoxcHggc29saWQgI2UxZTBkOTtib3JkZXItcmFkaXVzOjRweDtcIj48L2Rpdj5gO1xuICB5aWVsZCBjb250YWluZXI7XG5cbiAgY29uc3QgbWFwID0gTC5tYXAoY29udGFpbmVyLCB7IHNjcm9sbFdoZWVsWm9vbTogZmFsc2UgfSk7XG4gIEwudGlsZUxheWVyKFwiaHR0cHM6Ly9zZXJ2ZXIuYXJjZ2lzb25saW5lLmNvbS9BcmNHSVMvcmVzdC9zZXJ2aWNlcy9DYW52YXMvV29ybGRfTGlnaHRfR3JheV9CYXNlL01hcFNlcnZlci90aWxlL3t6fS97eX0ve3h9XCIsIHtcbiAgICBhdHRyaWJ1dGlvbjogXCJUaWxlcyAmY29weTsgRXNyaSAmbWRhc2g7IEVzcmksIEhFUkUsIEdhcm1pbiwgJmNvcHk7IE9wZW5TdHJlZXRNYXAgY29udHJpYnV0b3JzXCIsXG4gICAgbWF4Wm9vbTogMTYsXG4gIH0pLmFkZFRvKG1hcCk7XG5cbiAgY29uc3QgcmFkaXVzID0gZDMuc2NhbGVTcXJ0KCkuZG9tYWluKFswLCBkMy5tYXgodm1peFN0YXRpb25zLCAoZCkgPT4gZC5hd2R0KV0pLnJhbmdlKFszLCAxNF0pO1xuICBjb25zdCBtYXJrZXJzID0gbmV3IE1hcCgpO1xuICAvLyBEcmF3IHRoZSBiaWdnZXN0IHN0YXRpb25zIGZpcnN0IHNvIHNtYWxsZXIgb25lcyBzdGF5IGNsaWNrYWJsZSBvbiB0b3BcbiAgZm9yIChjb25zdCBkIG9mIFsuLi52bWl4U3RhdGlvbnNdLnNvcnQoKGEsIGIpID0+IGIuYXdkdCAtIGEuYXdkdCkpIHtcbiAgICBjb25zdCBtID0gTC5jaXJjbGVNYXJrZXIoW2QubGF0LCBkLmxvbl0sIHtcbiAgICAgIHJhZGl1czogcmFkaXVzKGQuYXdkdCksXG4gICAgICBjb2xvcjogXCIjZmZmZmZmXCIsXG4gICAgICB3ZWlnaHQ6IDIsXG4gICAgICBmaWxsQ29sb3I6IHZtaXhGYWNDb2xvcltkLmZhY10sXG4gICAgICBmaWxsT3BhY2l0eTogMC45LFxuICAgIH0pXG4gICAgICAuYmluZFRvb2x0aXAoYDxiPiR7ZC5zaXRlfTwvYj4gJHtkLmRlc2N9PGJyPiR7ZC5mYWN9IMK3IEFXRFQgJHt2bWl4TnVtKGQuYXdkdCl9YClcbiAgICAgIC5vbihcImNsaWNrXCIsICgpID0+IHtcbiAgICAgICAgY29uc3QgaW5wdXQgPSB2aWV3b2Ygdm1peFNpdGU7XG4gICAgICAgIGlucHV0LnZhbHVlID0gZC5zaXRlO1xuICAgICAgICBpbnB1dC5kaXNwYXRjaEV2ZW50KG5ldyBFdmVudChcImlucHV0XCIsIHsgYnViYmxlczogdHJ1ZSB9KSk7XG4gICAgICB9KVxuICAgICAgLmFkZFRvKG1hcCk7XG4gICAgbWFya2Vycy5zZXQoZC5zaXRlLCBtKTtcbiAgfVxuICBtYXAuZml0Qm91bmRzKEwubGF0TG5nQm91bmRzKHZtaXhTdGF0aW9ucy5tYXAoKGQpID0+IFtkLmxhdCwgZC5sb25dKSksIHsgcGFkZGluZzogWzIwLCAyMF0gfSk7XG5cbiAgY29uc3QgbGVnZW5kID0gTC5jb250cm9sKHsgcG9zaXRpb246IFwiYm90dG9tcmlnaHRcIiB9KTtcbiAgbGVnZW5kLm9uQWRkID0gKCkgPT4gaHRtbGA8ZGl2IHN0eWxlPVwiYmFja2dyb3VuZDojZmZmO3BhZGRpbmc6NnB4IDEwcHg7Zm9udC1zaXplOjEycHg7bGluZS1oZWlnaHQ6MS42O2JvcmRlci1yYWRpdXM6NHB4O2JveC1zaGFkb3c6MCAxcHggM3B4IHJnYmEoMCwwLDAsLjI1KTtcIj5cbiAgICAke09iamVjdC5lbnRyaWVzKHZtaXhGYWNDb2xvcikubWFwKChbaywgdl0pID0+IGh0bWxgPGRpdj48c3BhbiBzdHlsZT1cImRpc3BsYXk6aW5saW5lLWJsb2NrO3dpZHRoOjEwcHg7aGVpZ2h0OjEwcHg7Ym9yZGVyLXJhZGl1czo1MCU7YmFja2dyb3VuZDoke3Z9O21hcmdpbi1yaWdodDo2cHg7XCI+PC9zcGFuPiR7a308L2Rpdj5gKX1cbiAgICA8ZGl2IHN0eWxlPVwiY29sb3I6IzY2NjtcIj5TaXplID0gQVdEVDwvZGl2PlxuICA8L2Rpdj5gO1xuICBsZWdlbmQuYWRkVG8obWFwKTtcblxuICBjb250YWluZXIubWFwID0gbWFwO1xuICBjb250YWluZXIubWFya2VycyA9IG1hcmtlcnM7XG4gIGludmFsaWRhdGlvbi50aGVuKCgpID0+IG1hcC5yZW1vdmUoKSk7XG4gIHlpZWxkIGNvbnRhaW5lcjsgLy8gcmUteWllbGQgc28gZGVwZW5kZW50IGNlbGxzIChoaWdobGlnaHQpIHNlZSB0aGUgbWFya2Vyc1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC00IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG57XG4gIGlmICghdm1peE1hcC5tYXJrZXJzKSByZXR1cm47XG4gIGZvciAoY29uc3QgW3NpdGUsIG1dIG9mIHZtaXhNYXAubWFya2Vycykge1xuICAgIGNvbnN0IHNlbGVjdGVkID0gc2l0ZSA9PT0gdm1peFNpdGU7XG4gICAgbS5zZXRTdHlsZSh7IGNvbG9yOiBzZWxlY3RlZCA/IFwiIzE5MTkxOVwiIDogXCIjZmZmZmZmXCIsIHdlaWdodDogc2VsZWN0ZWQgPyAzIDogMiB9KTtcbiAgICBpZiAoc2VsZWN0ZWQpIHtcbiAgICAgIG0uYnJpbmdUb0Zyb250KCk7XG4gICAgICBpZiAoIXZtaXhNYXAubWFwLmdldEJvdW5kcygpLmNvbnRhaW5zKG0uZ2V0TGF0TG5nKCkpKSB2bWl4TWFwLm1hcC5wYW5UbyhtLmdldExhdExuZygpKTtcbiAgICB9XG4gIH1cbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxudm1peFNlbCA9IHZtaXhCeUlkLmdldCh2bWl4U2l0ZSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxue1xuICBjb25zdCBkID0gdm1peFNlbDtcbiAgY29uc3QgZyA9IHZtaXhHcm91cHMuZ2V0KGQuZmFjKTtcbiAgY29uc3QgZ3JwU3VtID0gKHJvdywgZ3JwKSA9PiBkMy5zdW0odm1peENsYXNzZXMuZmlsdGVyKChjKSA9PiBjLmdycCA9PT0gZ3JwKSwgKGMpID0+IHJvd1tgYyR7Yy5jbHN9YF0pO1xuICBjb25zdCBtZCA9IGdycFN1bShkLCBcIk1EXCIpLCBodiA9IGdycFN1bShkLCBcIkhWXCIpO1xuICBjb25zdCBnTWQgPSBncnBTdW0oZywgXCJNRFwiKSwgZ0h2ID0gZ3JwU3VtKGcsIFwiSFZcIik7XG4gIGNvbnN0IHRpbGUgPSAobGFiZWwsIHZhbHVlLCBub3RlKSA9PiBodG1sYDxkaXYgc3R5bGU9XCJmbGV4OjEgMSAxNDBweDtwYWRkaW5nOjhweCAxMnB4O2JvcmRlcjoxcHggc29saWQgI2UxZTBkOTtib3JkZXItcmFkaXVzOjRweDtiYWNrZ3JvdW5kOiNmY2ZjZmI7XCI+XG4gICAgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZToxMnB4O2NvbG9yOiM1MjUxNGU7XCI+JHtsYWJlbH08L2Rpdj5cbiAgICA8ZGl2IHN0eWxlPVwiZm9udC1zaXplOjIwcHg7Zm9udC13ZWlnaHQ6NjAwO2NvbG9yOiMwYjBiMGI7XCI+JHt2YWx1ZX08L2Rpdj5cbiAgICA8ZGl2IHN0eWxlPVwiZm9udC1zaXplOjExcHg7Y29sb3I6IzZiNmE2NTtcIj4ke25vdGV9PC9kaXY+XG4gIDwvZGl2PmA7XG4gIHJldHVybiBodG1sYDxkaXY+XG4gICAgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZToxNnB4O2ZvbnQtd2VpZ2h0OjYwMDttYXJnaW46NHB4IDAgMnB4O1wiPiR7ZC5zaXRlfSDigJQgJHtkLmRlc2N9PC9kaXY+XG4gICAgPGRpdiBzdHlsZT1cImZvbnQtc2l6ZToxM3B4O2NvbG9yOiM1MjUxNGU7bWFyZ2luLWJvdHRvbTo4cHg7XCI+XG4gICAgICAke2Qucm91dGV9JHtOdW1iZXIuaXNGaW5pdGUoZC5tcCkgPyBgIE1QICR7ZC5tcC50b0ZpeGVkKDIpfWAgOiBcIlwifSDCtyAke2QuY291bnR5fSBDb3VudHkgwrcgVURPVDogJHtkLmZjfSDCtyBNb2RlbDogJHtkLmZ0fSDihpIgPGI+JHtkLmZhY308L2I+XG4gICAgPC9kaXY+XG4gICAgPGRpdiBzdHlsZT1cImRpc3BsYXk6ZmxleDtmbGV4LXdyYXA6d3JhcDtnYXA6OHB4O1wiPlxuICAgICAgJHt0aWxlKFwiQVdEVCAoVHVl4oCTVGh1KVwiLCB2bWl4TnVtKGQuYXdkdCksIGAke2QuZmFjfSBzdGF0aW9uIGF2ZyAke3ZtaXhOdW0odm1peEdyb3VwQXdkdC5nZXQoZC5mYWMpKX1gKX1cbiAgICAgICR7dGlsZShcIkRheXMgY291bnRlZFwiLCBkLmRheXMsIFwiY29tcGxldGUgVHVlL1dlZC9UaHUgZGF5c1wiKX1cbiAgICAgICR7dGlsZShcIk1lZGl1bSB0cnVjayAoTUQpICVcIiwgdm1peFBjdChtZCksIGAke3ZtaXhOdW0oZC5hd2R0ICogbWQgLyAxMDApfS9kYXkgwrcgJHtkLmZhY30gJHt2bWl4UGN0KGdNZCl9YCl9XG4gICAgICAke3RpbGUoXCJIZWF2eSB0cnVjayAoSFYpICVcIiwgdm1peFBjdChodiksIGAke3ZtaXhOdW0oZC5hd2R0ICogaHYgLyAxMDApfS9kYXkgwrcgJHtkLmZhY30gJHt2bWl4UGN0KGdIdil9YCl9XG4gICAgICAke3RpbGUoXCJDbGFzcyA5ICg1LWF4bGUgc2VtaSkgJVwiLCB2bWl4UGN0KGQuYzkpLCBgJHt2bWl4TnVtKGQuYXdkdCAqIGQuYzkgLyAxMDApfS9kYXkgwrcgJHtkLmZhY30gJHt2bWl4UGN0KGcuYzkpfWApfVxuICAgIDwvZGl2PlxuICA8L2Rpdj5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC03IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG52aWV3b2Ygdm1peFZpZXcgPSBJbnB1dHMucmFkaW8oW1wiQWxsIGNsYXNzZXNcIiwgXCJUcnVja3Mgb25seSAoQ2xhc3NlcyA14oCTMTMpXCJdLCB7IHZhbHVlOiBcIkFsbCBjbGFzc2VzXCIsIGxhYmVsOiBcIlNob3c6XCIgfSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxue1xuICBjb25zdCBnID0gdm1peEdyb3Vwcy5nZXQodm1peFNlbC5mYWMpO1xuICBjb25zdCByb3dzID0gdm1peENsYXNzZXNcbiAgICAubWFwKChjKSA9PiAoe1xuICAgICAgLi4uYyxcbiAgICAgIHN0YXRpb246IHZtaXhTZWxbYGMke2MuY2xzfWBdLFxuICAgICAgZ3JvdXA6IGdbYGMke2MuY2xzfWBdLFxuICAgICAgdm9sOiAodm1peFNlbC5hd2R0ICogdm1peFNlbFtgYyR7Yy5jbHN9YF0pIC8gMTAwLFxuICAgIH0pKVxuICAgIC5maWx0ZXIoKHIpID0+IHZtaXhWaWV3ID09PSBcIkFsbCBjbGFzc2VzXCIgfHwgci5jbHMgPj0gNSk7XG5cbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgd2lkdGgsXG4gICAgaGVpZ2h0OiAzNDAsXG4gICAgY2FwdGlvbjogYEJhcnM6IHNlbGVjdGVkIHN0YXRpb24uIEJsYWNrIHRpY2tzOiAke3ZtaXhTZWwuZmFjfSBzdGF0aW9uIGF2ZXJhZ2UuYCxcbiAgICBtYXJnaW5MZWZ0OiA1MCxcbiAgICBtYXJnaW5Cb3R0b206IDQ1LFxuICAgIHN0eWxlOiB7IGJhY2tncm91bmQ6IFwiI2ZjZmNmYlwiLCBmb250U2l6ZTogXCIxMnB4XCIgfSxcbiAgICB4OiB7IGxhYmVsOiBcIkZIV0EgdmVoaWNsZSBjbGFzc1wiLCBsYWJlbEFuY2hvcjogXCJjZW50ZXJcIiwgbGFiZWxPZmZzZXQ6IDM4LCBkb21haW46IHJvd3MubWFwKChyKSA9PiByLmNscyksIHBhZGRpbmc6IDAuMjUgfSxcbiAgICB5OiB7IGxhYmVsOiBcIlNoYXJlIG9mIGRhaWx5IHZvbHVtZSAoJSlcIiwgZ3JpZDogdHJ1ZSB9LFxuICAgIGNvbG9yOiB7IGRvbWFpbjogW1wiTFRcIiwgXCJNRFwiLCBcIkhWXCJdLCByYW5nZTogW1wiTFRcIiwgXCJNRFwiLCBcIkhWXCJdLm1hcCgoaykgPT4gdm1peEdycENvbG9yW2tdKSwgbGVnZW5kOiB0cnVlIH0sXG4gICAgbWFya3M6IFtcbiAgICAgIFBsb3QuYmFyWShyb3dzLCB7IHg6IFwiY2xzXCIsIHk6IFwic3RhdGlvblwiLCBmaWxsOiBcImdycFwiIH0pLFxuICAgICAgUGxvdC50aWNrWShyb3dzLCB7IHg6IFwiY2xzXCIsIHk6IFwiZ3JvdXBcIiwgc3Ryb2tlOiBcIiMxOTE5MTlcIiwgc3Ryb2tlV2lkdGg6IDIgfSksXG4gICAgICBQbG90LnJ1bGVZKFswXSwgeyBzdHJva2U6IFwiI2MzYzJiN1wiIH0pLFxuICAgICAgUGxvdC50aXAoXG4gICAgICAgIHJvd3MsXG4gICAgICAgIFBsb3QucG9pbnRlclgoe1xuICAgICAgICAgIHg6IFwiY2xzXCIsXG4gICAgICAgICAgeTogXCJzdGF0aW9uXCIsXG4gICAgICAgICAgdGl0bGU6IChyKSA9PlxuICAgICAgICAgICAgYENsYXNzICR7ci5jbHN9OiAke3IubmFtZX0gKCR7ci5ncnB9KVxcblRoaXMgc3RhdGlvbjogJHtyLnN0YXRpb24udG9GaXhlZCgyKX0lIMK3ICR7dm1peE51bShyLnZvbCl9L2RheVxcbiR7dm1peFNlbC5mYWN9IGF2ZXJhZ2U6ICR7ci5ncm91cC50b0ZpeGVkKDIpfSVgLFxuICAgICAgICB9KVxuICAgICAgKSxcbiAgICBdLFxuICB9KTtcbn1cbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtOSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ilxue1xuICBjb25zdCBnID0gdm1peEdyb3Vwcy5nZXQodm1peFNlbC5mYWMpO1xuICByZXR1cm4gaHRtbGA8dGFibGUgY2xhc3M9XCJ0YWJsZSB0YWJsZS1zbSB0YWJsZS1zdHJpcGVkIHNtYWxsIGNhcHRpb24tdG9wXCI+XG4gICAgPGNhcHRpb24+TGVuZ3RoLWJpbiBjb3VudHMgYmVoaW5kIHRoZSBjaGFydCAoYXZlcmFnZSB3ZWVrZGF5IGRhaWx5KTwvY2FwdGlvbj5cbiAgICA8dGhlYWQ+PHRyPlxuICAgICAgPHRoPkxlbmd0aCBCaW48L3RoPlxuICAgICAgPHRoIHN0eWxlPVwidGV4dC1hbGlnbjpyaWdodFwiPkRhaWx5IFZvbHVtZTwvdGg+XG4gICAgICA8dGggc3R5bGU9XCJ0ZXh0LWFsaWduOnJpZ2h0XCI+U2hhcmU8L3RoPlxuICAgICAgPHRoIHN0eWxlPVwidGV4dC1hbGlnbjpyaWdodFwiPiR7dm1peFNlbC5mYWN9IFNoYXJlPC90aD5cbiAgICA8L3RyPjwvdGhlYWQ+XG4gICAgPHRib2R5PlxuICAgICAgJHt2bWl4X2Jpbl9vcmRlci5tYXAoKGIsIGkpID0+IGh0bWxgPHRyPlxuICAgICAgICA8dGQ+JHtifTwvdGQ+XG4gICAgICAgIDx0ZCBzdHlsZT1cInRleHQtYWxpZ246cmlnaHRcIj4ke3ZtaXhOdW0odm1peFNlbFtgYiR7aX1gXSl9PC90ZD5cbiAgICAgICAgPHRkIHN0eWxlPVwidGV4dC1hbGlnbjpyaWdodFwiPiR7dm1peFBjdCgodm1peFNlbFtgYiR7aX1gXSAvIHZtaXhTZWwuYXdkdCkgKiAxMDApfTwvdGQ+XG4gICAgICAgIDx0ZCBzdHlsZT1cInRleHQtYWxpZ246cmlnaHRcIj4ke3ZtaXhQY3QoZ1tgcCR7aX1gXSl9PC90ZD5cbiAgICAgIDwvdHI+YCl9XG4gICAgPC90Ym9keT5cbiAgPC90YWJsZT5gO1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0xMCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuSW5wdXRzLnRhYmxlKFxuICB2bWl4U3RhdGlvbnMubWFwKChkKSA9PiB7XG4gICAgY29uc3QgZ3JwU3VtID0gKGdycCkgPT4gZDMuc3VtKHZtaXhDbGFzc2VzLmZpbHRlcigoYykgPT4gYy5ncnAgPT09IGdycCksIChjKSA9PiBkW2BjJHtjLmNsc31gXSk7XG4gICAgcmV0dXJuIHtcbiAgICAgIFNpdGU6IGQuc2l0ZSxcbiAgICAgIERlc2NyaXB0aW9uOiBkLmRlc2MsXG4gICAgICBGYWNpbGl0eTogZC5mYWMsXG4gICAgICBBV0RUOiBkLmF3ZHQsXG4gICAgICBcIk1EICVcIjogZ3JwU3VtKFwiTURcIiksXG4gICAgICBcIkhWICVcIjogZ3JwU3VtKFwiSFZcIiksXG4gICAgICBcIkNsYXNzIDkgJVwiOiBkLmM5LFxuICAgIH07XG4gIH0pLFxuICB7XG4gICAgc29ydDogXCJBV0RUXCIsXG4gICAgcmV2ZXJzZTogdHJ1ZSxcbiAgICByb3dzOiAxMixcbiAgICBmb3JtYXQ6IHtcbiAgICAgIEFXRFQ6IHZtaXhOdW0sXG4gICAgICBcIk1EICVcIjogKHYpID0+IHYudG9GaXhlZCgxKSxcbiAgICAgIFwiSFYgJVwiOiAodikgPT4gdi50b0ZpeGVkKDEpLFxuICAgICAgXCJDbGFzcyA5ICVcIjogKHYpID0+IHYudG9GaXhlZCgxKSxcbiAgICB9LFxuICB9XG4pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3ZtaXhTaXRlJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3ZtaXhWaWV3JykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../..";
+window._ojs.paths.runtimeToRoot = "../../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

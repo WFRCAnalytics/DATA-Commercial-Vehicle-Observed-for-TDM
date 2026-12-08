@@ -1,0 +1,537 @@
+---
+title: 2025 Vehicle Mix by FHWA Class
+subtitle: Freeway vs. Non-Freeway CCS Stations
+jupyter: wftdm-docs
+echo: false
+warning: false
+message: false
+---
+
+This page estimates the share of traffic in each of the 13 FHWA vehicle classes, separately for Freeway and Non-Freeway CCS stations. It uses the **2025 (Sept–Nov) UDOT CCS length counts**, `data/UDOT_VehicleClassificationCounts/WFRC_261207/`; the main [Truck Validation report](cv-observed-for-tdm.html) still uses the 2023 counts. CCS stations record vehicle *length*, not axle class, so each station's length-bin volumes are converted to FHWA classes using UDOT Statistics' 2025 class-by-length-bin distribution. That is the same source as the 2025 LT/MD/HV factors in [Recomputed LT/MD/HV Split Factors](cv-observed-for-tdm.html#recomputed-ltmdhv-split-factors).
+
+## Downloads
+
+- [2025 Vehicle Mix by FHWA Class, Freeway vs. Non-Freeway (CSV)](data_processed/Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv) — from [Freeway vs. Non-Freeway Mix](#freeway-vs.-non-freeway-mix)
+- [2025 Vehicle Mix by FHWA Class, by Station (CSV)](data_processed/Vehicle_Mix_FHWA13_by_Station_2025.csv) — from [Explore by Station](#explore-by-station)
+
+## Method
+
+1. **Stations:** each station in the 2025 site metadata is clipped to the region and matched to a model segment the same way as [CCS Station Truck Percentages](cv-observed-for-tdm.html#ccs-station-truck-percentages) on the main report, and the same manually excluded sites are dropped. Stations whose matched segment has a model `FTCLASS` of Freeway are **Freeway**, and all others (Expressway, arterials, collectors) are **Non-Freeway**. Stations that match no model segment, outside the model area, are dropped. Site `-0831` (SR-177 West Davis Corridor) is set to Freeway by hand. That road isn't in the v1000 network, so the station would otherwise snap to a nearby Collector.
+2. **Volumes:** for Tue/Wed/Thu days with all 24 hours reported, each station's daily count in each length bin is averaged across days.
+3. **Mix:** for each group, station volumes are summed by length bin, so the result is volume-weighted like the main report. Each bin's volume is split into the 13 classes using the 2025 class shares, then the class volumes are divided by the group total.
+
+```{python}
+# | label: setup
+
+import numpy as np
+import pandas as pd
+import geopandas as gpd
+
+CRS_UTM = 26912  # NAD83 / UTM zone 12N
+BIN_ORDER = ["L0-8", "L8-20", "L20-30", "L30-50", "L50-79", "L79-120"]
+
+
+def right_align(styler):
+    """Right-justify every numeric column's header and data cells."""
+    numeric_cols = [c for c in styler.data.columns if pd.api.types.is_numeric_dtype(styler.data[c])]
+    table_styles = [
+        {"selector": f"th.col_heading.col{i}", "props": [("text-align", "right")]}
+        for i, c in enumerate(styler.data.columns)
+        if c in numeric_cols
+    ]
+    return styler.set_properties(subset=numeric_cols, **{"text-align": "right"}).set_table_styles(
+        table_styles, overwrite=False
+    )
+
+
+# Model network + FTCLASS lookup, region buffer: same inputs as the main
+# report's network-load / ccs-region / ccs-spatial-join cells.
+gdf_net_join = gpd.read_file("data/seg_shp/WFv1000_Segments.shp").to_crs(CRS_UTM)
+gdf_net_join["SEGID"] = gdf_net_join["SEGID"].astype(str)
+gdf_net_join["MODEL_ROUTE"] = pd.to_numeric(gdf_net_join["SEGID"].str.split("_").str[0], errors="coerce")
+gdf_net_join["MODEL_MP"] = pd.to_numeric(gdf_net_join["SEGID"].str.split("_").str[1], errors="coerce")
+gdf_net_join = gdf_net_join.dropna(subset=["MODEL_ROUTE", "MODEL_MP"]).copy()
+gdf_net_join["MODEL_ROUTE"] = gdf_net_join["MODEL_ROUTE"].astype(int)
+gdf_net_join["BMP"] = pd.to_numeric(gdf_net_join["BMP"], errors="coerce")
+gdf_net_join["EMP"] = pd.to_numeric(gdf_net_join["EMP"], errors="coerce")
+
+ft_lookup = (
+    pd.read_csv("data/Summary_SEGID.csv", usecols=["SEGID", "FTCLASS"])
+    .assign(SEGID=lambda d: d["SEGID"].astype(str))
+    .drop_duplicates()
+)
+
+gdf_region = (
+    gpd.read_file(
+        "data/RegionalBoundary.gpkg",
+        layer="RegionalBoundaryComponents",
+        where="PlanOrg IN ('MAG MPO', 'WFRC MPO')",
+    )
+    .dissolve()
+    .to_crs(CRS_UTM)
+)
+gdf_region["geometry"] = gdf_region.buffer(1).buffer(-1).buffer(16093.4)  # 10 mile buffer
+```
+
+```{python}
+# | label: vehicle-mix-2025
+
+VMIX_COUNTS = "data/UDOT_VehicleClassificationCounts/WFRC_261207/JKLP_Length_WFRC_2025_Sept_Nov.csv"
+VMIX_SITES = "data/UDOT_VehicleClassificationCounts/WFRC_261207/SiteMetadata.csv"
+
+FHWA_CLASSES = pd.DataFrame(
+    {
+        "FHWA Class": range(1, 14),
+        "Description": [
+            "Motorcycles",
+            "Passenger Cars",
+            "Other 2-Axle, 4-Tire Single Unit (pickups, vans)",
+            "Buses",
+            "2-Axle, 6-Tire Single Unit Trucks",
+            "3-Axle Single Unit Trucks",
+            "4+ Axle Single Unit Trucks",
+            "4 or Fewer Axle Single Trailer Trucks",
+            "5-Axle Single Trailer Trucks",
+            "6+ Axle Single Trailer Trucks",
+            "5 or Fewer Axle Multi-Trailer Trucks",
+            "6-Axle Multi-Trailer Trucks",
+            "7+ Axle Multi-Trailer Trucks",
+        ],
+        "Group": ["LT"] * 4 + ["MD"] * 3 + ["HV"] * 6,
+    }
+)
+
+# UDOT Statistics 2025 FHWA class shares within each length bin
+# (Length_to_Class.xlsx, 2025 table). Rows sum to 1.0 within source rounding;
+# renormalized below.
+class_by_bin_2025 = pd.DataFrame.from_dict(
+    {
+        "L0-8": [1.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000],
+        "L8-20": [0.000806, 0.756660, 0.230688, 0.000002, 0.011337, 0.000216, 0.000280, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000, 0.000000],
+        "L20-30": [0.002766, 0.053489, 0.734672, 0.000167, 0.156246, 0.043677, 0.008153, 0.000219, 0.000476, 0.000000, 0.000000, 0.000000, 0.000124],
+        "L30-50": [0.002331, 0.062702, 0.553746, 0.049649, 0.176994, 0.053620, 0.017970, 0.067867, 0.007695, 0.003553, 0.000000, 0.000000, 0.003852],
+        "L50-79": [0.000112, 0.001008, 0.014874, 0.001146, 0.022126, 0.000656, 0.000085, 0.050796, 0.831164, 0.052280, 0.009830, 0.007144, 0.008779],
+        "L79-120": [0.000144, 0.007321, 0.001519, 0.000441, 0.000965, 0.000978, 0.000000, 0.002350, 0.246900, 0.069350, 0.018180, 0.064149, 0.587701],
+    },
+    orient="index",
+    columns=list(range(1, 14)),
+)
+class_by_bin_2025 = class_by_bin_2025.div(class_by_bin_2025.sum(axis=1), axis=0)
+
+# --- Stations: clip to region and match to model segments (same logic as ccs-spatial-join)
+df_sites_2025 = pd.read_csv(VMIX_SITES, dtype={"SITE": str, "ROUTE": str})
+gdf_sites_2025 = (
+    gpd.GeoDataFrame(
+        df_sites_2025,
+        geometry=gpd.points_from_xy(df_sites_2025.LONGITUDE, df_sites_2025.LATITUDE),
+        crs="EPSG:4326",
+    )
+    .to_crs(CRS_UTM)
+    .clip(gdf_region)
+)
+gdf_sites_2025["ROUTE"] = pd.to_numeric(gdf_sites_2025["ROUTE"], errors="coerce").fillna(0).astype(int)
+gdf_sites_2025["MILEPOST"] = pd.to_numeric(gdf_sites_2025["MilePost"], errors="coerce")
+
+vmix_matches = []
+for _, row in gdf_sites_2025.iterrows():
+    route_segs = gdf_net_join[gdf_net_join["MODEL_ROUTE"] == row["ROUTE"]] if row["ROUTE"] > 0 else gdf_net_join.iloc[0:0]
+    mp_match = route_segs[
+        (route_segs["BMP"] <= row["MILEPOST"] + 0.001) & (route_segs["EMP"] >= row["MILEPOST"] - 0.001)
+    ]
+    candidates = mp_match if not mp_match.empty else gdf_net_join
+    vmix_matches.append(
+        {"SITE": row["SITE"], "MATCHED_SEGID": candidates.loc[candidates.distance(row["geometry"]).idxmin(), "SEGID"]}
+    )
+
+vmix_bridge = (
+    pd.DataFrame(vmix_matches)
+    .merge(ft_lookup, left_on="MATCHED_SEGID", right_on="SEGID", how="left")
+    .drop(columns=["SEGID"])
+)
+vmix_bridge.loc[vmix_bridge["SITE"] == "-0831", "FTCLASS"] = "Freeway"  # West Davis Corridor, not in v1000 network
+vmix_bridge = vmix_bridge[
+    ~vmix_bridge["SITE"].isin(["-0680", "-0816", "-0302", "-0664"]) & vmix_bridge["FTCLASS"].notna()
+]
+vmix_bridge["Facility"] = np.where(vmix_bridge["FTCLASS"] == "Freeway", "Freeway", "Non-Freeway")
+
+# --- Average Tue/Wed/Thu daily volume by length bin, complete days only
+vmix_counts = pd.read_csv(VMIX_COUNTS, dtype={"SITE": str})
+vmix_counts["DATE_ONLY"] = pd.to_datetime(vmix_counts["DATE_ONLY"])
+vmix_counts = vmix_counts[vmix_counts["DATE_ONLY"].dt.dayofweek.isin([1, 2, 3])]
+hours_per_day = vmix_counts.groupby(["SITE", "DATE_ONLY"])["hour"].transform("nunique")
+vmix_partial_days = vmix_counts.loc[hours_per_day < 24, ["SITE", "DATE_ONLY"]].drop_duplicates().shape[0]
+vmix_counts = vmix_counts[hours_per_day == 24]
+
+vmix_site_bins = (
+    vmix_counts.groupby(["SITE", "DATE_ONLY", "length_def"])["count"].sum()
+    .groupby(["SITE", "length_def"]).mean()
+    .unstack()
+    .reindex(columns=BIN_ORDER)
+    .reset_index()
+    .merge(vmix_bridge[["SITE", "Facility"]], on="SITE", how="inner")
+)
+
+# --- Volume-weighted bin totals by facility group, then convert to FHWA classes
+vmix_bins = vmix_site_bins.groupby("Facility")[BIN_ORDER].sum()
+vmix_bins.loc["All Stations"] = vmix_bins.sum()
+vmix_class_vol = vmix_bins.dot(class_by_bin_2025)
+vmix_pct = vmix_class_vol.div(vmix_class_vol.sum(axis=1), axis=0) * 100
+
+vmix_stations = vmix_site_bins.groupby("Facility")["SITE"].nunique()
+vmix_stations["All Stations"] = vmix_stations.sum()
+
+vehicle_mix_2025 = FHWA_CLASSES.merge(
+    vmix_pct.T.rename_axis("FHWA Class").reset_index(), on="FHWA Class"
+)[["FHWA Class", "Description", "Group", "Freeway", "Non-Freeway", "All Stations"]]
+
+vmix_bin_pct = vmix_bins.div(vmix_bins.sum(axis=1), axis=0) * 100
+```
+
+## Freeway vs. Non-Freeway Mix
+
+`{python} f"{vmix_stations['Freeway']:.0f}"` Freeway and `{python} f"{vmix_stations['Non-Freeway']:.0f}"` Non-Freeway stations are used. `{python} f"{vmix_partial_days:,}"` station-days with fewer than 24 reported hours were excluded.
+
+```{python}
+# | label: vehicle-mix-2025-table
+
+vmix_group_rows = (
+    vehicle_mix_2025.groupby("Group", sort=False)[["Freeway", "Non-Freeway", "All Stations"]].sum()
+    .reset_index()
+    .assign(**{"FHWA Class": lambda d: d["Group"] + " subtotal", "Description": ""})
+)
+vmix_display = vehicle_mix_2025.astype({"FHWA Class": str})
+vmix_display = pd.concat([vmix_display, vmix_group_rows], ignore_index=True)[
+    ["FHWA Class", "Description", "Group", "Freeway", "Non-Freeway", "All Stations"]
+]
+
+styler = vmix_display.style.format(
+    {"Freeway": "{:.2f}%", "Non-Freeway": "{:.2f}%", "All Stations": "{:.2f}%"}
+).hide(axis="index")
+right_align(styler)
+```
+
+The **Group** column rolls the classes up the same way as the main report: Classes 1–4 are LT, 5–7 are MD, and 8–13 are HV.
+
+The main difference between the two groups is in the combination-truck classes. Class 9 (5-axle semis) is `{python} f"{vmix_pct.loc['Freeway', 9]:.1f}"`% of Freeway volume and `{python} f"{vmix_pct.loc['Non-Freeway', 9]:.1f}"`% of Non-Freeway volume. The single-unit truck classes (5–7) are nearly identical between the two groups. That is because almost all of their volume comes from the `L20-30` and `L30-50` bins, which make up a similar share of traffic in both groups.
+
+**Caveat on Class 1:** UDOT's table assigns the shortest bin (`L0-8`) entirely to motorcycles. That bin is `{python} f"{vmix_bin_pct.loc['Freeway', 'L0-8']:.1f}"`% of Freeway volume versus `{python} f"{vmix_bin_pct.loc['Non-Freeway', 'L0-8']:.1f}"`% of Non-Freeway volume. Some of the Freeway figure is likely detector noise, such as short or split vehicle detections at high speed, rather than real motorcycles. Treat the Freeway Class 1 share as an upper bound.
+
+## Length-Bin Shares
+
+Share of volume in each length bin, behind the table above:
+
+```{python}
+# | label: vehicle-mix-2025-bins
+
+vmix_bin_display = vmix_bin_pct.reindex(["Freeway", "Non-Freeway", "All Stations"]).rename_axis("Facility").reset_index()
+styler = vmix_bin_display.style.format({b: "{:.2f}%" for b in BIN_ORDER}).hide(axis="index")
+right_align(styler)
+```
+
+## Explore by Station
+
+Click a station on the map, or pick one from the list, to see its own vehicle-class distribution and count statistics. Marker size shows **AWDT**: average weekday daily traffic, averaged over complete Tue/Wed/Thu days in Sept–Nov 2025. In the chart, colored bars are the selected station and black ticks are the average for its facility group (Freeway or Non-Freeway). Class shares are estimated from length bins with the 2025 UDOT class-by-length table, so stations differ only through their length-bin mix.
+
+```{python}
+# | label: vehicle-mix-2025-stations
+
+vmix_days = vmix_counts.groupby("SITE")["DATE_ONLY"].nunique().rename("Days Counted")
+st_bins = vmix_site_bins.set_index("SITE")[BIN_ORDER]
+st_awdt = st_bins.sum(axis=1)
+st_pct = st_bins.dot(class_by_bin_2025).div(st_awdt, axis=0) * 100
+
+vmix_station = (
+    df_sites_2025.set_index("SITE")[
+        ["SITE_DESCRIPTION", "RT_TYP", "MilePost", "COUNTY", "FUNCTIONAL_CLASS", "LATITUDE", "LONGITUDE"]
+    ]
+    .join(vmix_bridge.set_index("SITE")[["MATCHED_SEGID", "FTCLASS", "Facility"]], how="inner")
+    .join(vmix_days)
+    .loc[st_bins.index]
+)
+vmix_station["AWDT"] = st_awdt
+for b in BIN_ORDER:
+    vmix_station[f"Vol {b}"] = st_bins[b]
+for c in range(1, 14):
+    vmix_station[f"Class {c} %"] = st_pct[c]
+for grp in ["LT", "MD", "HV"]:
+    cls = FHWA_CLASSES.loc[FHWA_CLASSES["Group"] == grp, "FHWA Class"]
+    vmix_station[f"{grp} %"] = st_pct[list(cls)].sum(axis=1)
+vmix_station = vmix_station.rename(columns={"MilePost": "MILEPOST"}).reset_index()
+
+# Compact, JS-friendly copies for the interactive cells below
+vmix_station_ojs = pd.DataFrame(
+    {
+        "site": vmix_station["SITE"],
+        "desc": vmix_station["SITE_DESCRIPTION"],
+        "route": vmix_station["RT_TYP"],
+        "mp": pd.to_numeric(vmix_station["MILEPOST"], errors="coerce"),
+        "county": vmix_station["COUNTY"],
+        "fc": vmix_station["FUNCTIONAL_CLASS"],
+        "ft": vmix_station["FTCLASS"],
+        "fac": vmix_station["Facility"],
+        "lat": vmix_station["LATITUDE"],
+        "lon": vmix_station["LONGITUDE"],
+        "days": vmix_station["Days Counted"],
+        "awdt": vmix_station["AWDT"],
+    }
+)
+for i, b in enumerate(BIN_ORDER):
+    vmix_station_ojs[f"b{i}"] = vmix_station[f"Vol {b}"]
+for c in range(1, 14):
+    vmix_station_ojs[f"c{c}"] = vmix_station[f"Class {c} %"]
+
+vmix_group_ojs = vmix_pct.copy()
+vmix_group_ojs.columns = [f"c{c}" for c in vmix_group_ojs.columns]
+for i, b in enumerate(BIN_ORDER):
+    vmix_group_ojs[f"p{i}"] = vmix_bin_pct[b]
+vmix_group_ojs = vmix_group_ojs.rename_axis("fac").reset_index()
+
+fhwa_classes_ojs = FHWA_CLASSES.rename(columns={"FHWA Class": "cls", "Description": "name", "Group": "grp"})
+
+ojs_define(
+    vmix_station_ojs=vmix_station_ojs,
+    vmix_group_ojs=vmix_group_ojs,
+    fhwa_classes_ojs=fhwa_classes_ojs,
+    vmix_bin_order=BIN_ORDER,
+)
+```
+
+```{ojs}
+//| label: vmix-explorer-data
+//| output: false
+
+vmixStations = transpose(vmix_station_ojs).sort((a, b) => d3.ascending(a.site, b.site))
+vmixById = new Map(vmixStations.map((d) => [d.site, d]))
+vmixGroups = new Map(transpose(vmix_group_ojs).map((d) => [d.fac, d]))
+vmixClasses = transpose(fhwa_classes_ojs)
+vmixFacColor = ({ Freeway: "#6a4ce2", "Non-Freeway": "#f47230" })
+vmixGrpColor = ({ LT: "#2a78d6", MD: "#008300", HV: "#e87ba4" })
+vmixNum = d3.format(",.0f")
+vmixPct = (v) => `${v.toFixed(1)}%`
+vmixGroupAwdt = d3.rollup(vmixStations, (v) => d3.mean(v, (d) => d.awdt), (d) => d.fac)
+vmixDefault = d3.greatest(vmixStations.filter((d) => d.fac === "Freeway"), (d) => d.awdt).site
+```
+
+```{ojs}
+//| label: vmix-station-select
+
+viewof vmixSite = Inputs.select(vmixStations.map((d) => d.site), {
+  label: "Station:",
+  value: vmixDefault,
+  format: (s) => `${s} — ${vmixById.get(s).desc} (${vmixById.get(s).fac})`,
+})
+```
+
+```{ojs}
+//| label: vmix-station-map
+
+vmixMap = {
+  const container = html`<div style="height:500px;border:1px solid #e1e0d9;border-radius:4px;"></div>`;
+  yield container;
+
+  const map = L.map(container, { scrollWheelZoom: false });
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+    attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+    maxZoom: 16,
+  }).addTo(map);
+
+  const radius = d3.scaleSqrt().domain([0, d3.max(vmixStations, (d) => d.awdt)]).range([3, 14]);
+  const markers = new Map();
+  // Draw the biggest stations first so smaller ones stay clickable on top
+  for (const d of [...vmixStations].sort((a, b) => b.awdt - a.awdt)) {
+    const m = L.circleMarker([d.lat, d.lon], {
+      radius: radius(d.awdt),
+      color: "#ffffff",
+      weight: 2,
+      fillColor: vmixFacColor[d.fac],
+      fillOpacity: 0.9,
+    })
+      .bindTooltip(`<b>${d.site}</b> ${d.desc}<br>${d.fac} · AWDT ${vmixNum(d.awdt)}`)
+      .on("click", () => {
+        const input = viewof vmixSite;
+        input.value = d.site;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      })
+      .addTo(map);
+    markers.set(d.site, m);
+  }
+  map.fitBounds(L.latLngBounds(vmixStations.map((d) => [d.lat, d.lon])), { padding: [20, 20] });
+
+  const legend = L.control({ position: "bottomright" });
+  legend.onAdd = () => html`<div style="background:#fff;padding:6px 10px;font-size:12px;line-height:1.6;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.25);">
+    ${Object.entries(vmixFacColor).map(([k, v]) => html`<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${v};margin-right:6px;"></span>${k}</div>`)}
+    <div style="color:#666;">Size = AWDT</div>
+  </div>`;
+  legend.addTo(map);
+
+  container.map = map;
+  container.markers = markers;
+  invalidation.then(() => map.remove());
+  yield container; // re-yield so dependent cells (highlight) see the markers
+}
+```
+
+```{ojs}
+//| label: vmix-station-highlight
+//| output: false
+
+{
+  if (!vmixMap.markers) return;
+  for (const [site, m] of vmixMap.markers) {
+    const selected = site === vmixSite;
+    m.setStyle({ color: selected ? "#191919" : "#ffffff", weight: selected ? 3 : 2 });
+    if (selected) {
+      m.bringToFront();
+      if (!vmixMap.map.getBounds().contains(m.getLatLng())) vmixMap.map.panTo(m.getLatLng());
+    }
+  }
+}
+```
+
+```{ojs}
+//| label: vmix-station-stats
+
+vmixSel = vmixById.get(vmixSite)
+```
+
+```{ojs}
+//| label: vmix-station-panel
+
+{
+  const d = vmixSel;
+  const g = vmixGroups.get(d.fac);
+  const grpSum = (row, grp) => d3.sum(vmixClasses.filter((c) => c.grp === grp), (c) => row[`c${c.cls}`]);
+  const md = grpSum(d, "MD"), hv = grpSum(d, "HV");
+  const gMd = grpSum(g, "MD"), gHv = grpSum(g, "HV");
+  const tile = (label, value, note) => html`<div style="flex:1 1 140px;padding:8px 12px;border:1px solid #e1e0d9;border-radius:4px;background:#fcfcfb;">
+    <div style="font-size:12px;color:#52514e;">${label}</div>
+    <div style="font-size:20px;font-weight:600;color:#0b0b0b;">${value}</div>
+    <div style="font-size:11px;color:#6b6a65;">${note}</div>
+  </div>`;
+  return html`<div>
+    <div style="font-size:16px;font-weight:600;margin:4px 0 2px;">${d.site} — ${d.desc}</div>
+    <div style="font-size:13px;color:#52514e;margin-bottom:8px;">
+      ${d.route}${Number.isFinite(d.mp) ? ` MP ${d.mp.toFixed(2)}` : ""} · ${d.county} County · UDOT: ${d.fc} · Model: ${d.ft} → <b>${d.fac}</b>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${tile("AWDT (Tue–Thu)", vmixNum(d.awdt), `${d.fac} station avg ${vmixNum(vmixGroupAwdt.get(d.fac))}`)}
+      ${tile("Days counted", d.days, "complete Tue/Wed/Thu days")}
+      ${tile("Medium truck (MD) %", vmixPct(md), `${vmixNum(d.awdt * md / 100)}/day · ${d.fac} ${vmixPct(gMd)}`)}
+      ${tile("Heavy truck (HV) %", vmixPct(hv), `${vmixNum(d.awdt * hv / 100)}/day · ${d.fac} ${vmixPct(gHv)}`)}
+      ${tile("Class 9 (5-axle semi) %", vmixPct(d.c9), `${vmixNum(d.awdt * d.c9 / 100)}/day · ${d.fac} ${vmixPct(g.c9)}`)}
+    </div>
+  </div>`;
+}
+```
+
+```{ojs}
+//| label: vmix-station-view
+
+viewof vmixView = Inputs.radio(["All classes", "Trucks only (Classes 5–13)"], { value: "All classes", label: "Show:" })
+```
+
+```{ojs}
+//| label: vmix-station-chart
+
+{
+  const g = vmixGroups.get(vmixSel.fac);
+  const rows = vmixClasses
+    .map((c) => ({
+      ...c,
+      station: vmixSel[`c${c.cls}`],
+      group: g[`c${c.cls}`],
+      vol: (vmixSel.awdt * vmixSel[`c${c.cls}`]) / 100,
+    }))
+    .filter((r) => vmixView === "All classes" || r.cls >= 5);
+
+  return Plot.plot({
+    width,
+    height: 340,
+    caption: `Bars: selected station. Black ticks: ${vmixSel.fac} station average.`,
+    marginLeft: 50,
+    marginBottom: 45,
+    style: { background: "#fcfcfb", fontSize: "12px" },
+    x: { label: "FHWA vehicle class", labelAnchor: "center", labelOffset: 38, domain: rows.map((r) => r.cls), padding: 0.25 },
+    y: { label: "Share of daily volume (%)", grid: true },
+    color: { domain: ["LT", "MD", "HV"], range: ["LT", "MD", "HV"].map((k) => vmixGrpColor[k]), legend: true },
+    marks: [
+      Plot.barY(rows, { x: "cls", y: "station", fill: "grp" }),
+      Plot.tickY(rows, { x: "cls", y: "group", stroke: "#191919", strokeWidth: 2 }),
+      Plot.ruleY([0], { stroke: "#c3c2b7" }),
+      Plot.tip(
+        rows,
+        Plot.pointerX({
+          x: "cls",
+          y: "station",
+          title: (r) =>
+            `Class ${r.cls}: ${r.name} (${r.grp})\nThis station: ${r.station.toFixed(2)}% · ${vmixNum(r.vol)}/day\n${vmixSel.fac} average: ${r.group.toFixed(2)}%`,
+        })
+      ),
+    ],
+  });
+}
+```
+
+```{ojs}
+//| label: vmix-station-bins
+
+{
+  const g = vmixGroups.get(vmixSel.fac);
+  return html`<table class="table table-sm table-striped small caption-top">
+    <caption>Length-bin counts behind the chart (average weekday daily)</caption>
+    <thead><tr>
+      <th>Length Bin</th>
+      <th style="text-align:right">Daily Volume</th>
+      <th style="text-align:right">Share</th>
+      <th style="text-align:right">${vmixSel.fac} Share</th>
+    </tr></thead>
+    <tbody>
+      ${vmix_bin_order.map((b, i) => html`<tr>
+        <td>${b}</td>
+        <td style="text-align:right">${vmixNum(vmixSel[`b${i}`])}</td>
+        <td style="text-align:right">${vmixPct((vmixSel[`b${i}`] / vmixSel.awdt) * 100)}</td>
+        <td style="text-align:right">${vmixPct(g[`p${i}`])}</td>
+      </tr>`)}
+    </tbody>
+  </table>`;
+}
+```
+
+All stations at a glance (click a column header to sort):
+
+```{ojs}
+//| label: vmix-station-table
+
+Inputs.table(
+  vmixStations.map((d) => {
+    const grpSum = (grp) => d3.sum(vmixClasses.filter((c) => c.grp === grp), (c) => d[`c${c.cls}`]);
+    return {
+      Site: d.site,
+      Description: d.desc,
+      Facility: d.fac,
+      AWDT: d.awdt,
+      "MD %": grpSum("MD"),
+      "HV %": grpSum("HV"),
+      "Class 9 %": d.c9,
+    };
+  }),
+  {
+    sort: "AWDT",
+    reverse: true,
+    rows: 12,
+    format: {
+      AWDT: vmixNum,
+      "MD %": (v) => v.toFixed(1),
+      "HV %": (v) => v.toFixed(1),
+      "Class 9 %": (v) => v.toFixed(1),
+    },
+  }
+)
+```
+
+```{python}
+# | label: vehicle-mix-2025-export
+
+vehicle_mix_2025.to_csv("data_processed/Vehicle_Mix_FHWA13_Freeway_NonFreeway_2025.csv", index=False, float_format="%.4f")
+vmix_station.to_csv("data_processed/Vehicle_Mix_FHWA13_by_Station_2025.csv", index=False, float_format="%.4f")
+```
