@@ -184,6 +184,14 @@ vehicle_mix_2025 = FHWA_CLASSES.merge(
     vmix_pct.T.rename_axis("FHWA Class").reset_index(), on="FHWA Class"
 )[["FHWA Class", "Description", "Group", "Freeway", "Non-Freeway", "All Stations"]]
 
+# Truck-only distribution: each truck class (5-13) as a share of all truck volume (blank for 1-4)
+VMIX_FACILITIES = ["Freeway", "Non-Freeway", "All Stations"]
+VMIX_TRUCK_COLS = [f"{f} (Trucks Only)" for f in VMIX_FACILITIES]
+vmix_is_truck = vehicle_mix_2025["FHWA Class"] >= 5
+for f, col in zip(VMIX_FACILITIES, VMIX_TRUCK_COLS):
+    truck_total = vehicle_mix_2025.loc[vmix_is_truck, f].sum()
+    vehicle_mix_2025[col] = (vehicle_mix_2025[f] / truck_total * 100).where(vmix_is_truck)
+
 vmix_bin_pct = vmix_bins.div(vmix_bins.sum(axis=1), axis=0) * 100
 ```
 
@@ -195,24 +203,30 @@ vmix_bin_pct = vmix_bins.div(vmix_bins.sum(axis=1), axis=0) * 100
 # | label: vehicle-mix-2025-table
 
 vmix_group_rows = (
-    vehicle_mix_2025.groupby("Group", sort=False)[["Freeway", "Non-Freeway", "All Stations"]].sum()
+    vehicle_mix_2025.groupby("Group", sort=False)[VMIX_FACILITIES + VMIX_TRUCK_COLS].sum(min_count=1)
     .reset_index()
     .assign(**{"FHWA Class": lambda d: d["Group"] + " subtotal", "Description": ""})
 )
 vmix_display = vehicle_mix_2025.astype({"FHWA Class": str})
 vmix_display = pd.concat([vmix_display, vmix_group_rows], ignore_index=True)[
-    ["FHWA Class", "Description", "Group", "Freeway", "Non-Freeway", "All Stations"]
+    ["FHWA Class", "Description", "Group"] + VMIX_FACILITIES + VMIX_TRUCK_COLS
 ]
 
 styler = vmix_display.style.format(
-    {"Freeway": "{:.2f}%", "Non-Freeway": "{:.2f}%", "All Stations": "{:.2f}%"}
+    {c: "{:.2f}%" for c in VMIX_FACILITIES + VMIX_TRUCK_COLS}, na_rep="—"
 ).hide(axis="index")
+
+# For the text below the table
+vmix_truck_c9 = vehicle_mix_2025.set_index("FHWA Class").loc[9, VMIX_TRUCK_COLS]
+vmix_truck_md = vmix_group_rows.set_index("Group").loc["MD", VMIX_TRUCK_COLS]
 right_align(styler)
 ```
 
 The **Group** column rolls the classes up the same way as the main report: Classes 1–4 are LT, 5–7 are MD, and 8–13 are HV.
 
-The main difference between the two groups is in the combination-truck classes. Class 9 (5-axle semis) is `{python} f"{vmix_pct.loc['Freeway', 9]:.1f}"`% of Freeway volume and `{python} f"{vmix_pct.loc['Non-Freeway', 9]:.1f}"`% of Non-Freeway volume. The single-unit truck classes (5–7) are nearly identical between the two groups. That is because almost all of their volume comes from the `L20-30` and `L30-50` bins, which make up a similar share of traffic in both groups.
+The **(Trucks Only)** columns show each truck class as a share of all truck volume (Classes 5–13), leaving out passenger vehicles, so each column sums to 100%. On that basis, single-unit trucks (MD) are `{python} f"{vmix_truck_md['Freeway (Trucks Only)']:.0f}"`% of Freeway trucks and `{python} f"{vmix_truck_md['Non-Freeway (Trucks Only)']:.0f}"`% of Non-Freeway trucks. Class 9 (5-axle semis) is `{python} f"{vmix_truck_c9['Freeway (Trucks Only)']:.0f}"`% of Freeway trucks and `{python} f"{vmix_truck_c9['Non-Freeway (Trucks Only)']:.0f}"`% of Non-Freeway trucks.
+
+The main difference between the two groups is in the combination-truck classes. Class 9 (5-axle semis) is `{python} f"{vmix_pct.loc['Freeway', 9]:.1f}"`% of Freeway volume and `{python} f"{vmix_pct.loc['Non-Freeway', 9]:.1f}"`% of Non-Freeway volume. As a share of all traffic, the single-unit truck classes (5–7) are nearly identical between the two groups, so their larger share of Non-Freeway *trucks* comes from there being fewer combination trucks, not more single-unit trucks. The shares match because almost all of their volume comes from the `L20-30` and `L30-50` bins, which make up a similar share of traffic in both groups.
 
 **Caveat on Class 1:** UDOT's table assigns the shortest bin (`L0-8`) entirely to motorcycles. That bin is `{python} f"{vmix_bin_pct.loc['Freeway', 'L0-8']:.1f}"`% of Freeway volume versus `{python} f"{vmix_bin_pct.loc['Non-Freeway', 'L0-8']:.1f}"`% of Non-Freeway volume. Some of the Freeway figure is likely detector noise, such as short or split vehicle detections at high speed, rather than real motorcycles. Treat the Freeway Class 1 share as an upper bound.
 

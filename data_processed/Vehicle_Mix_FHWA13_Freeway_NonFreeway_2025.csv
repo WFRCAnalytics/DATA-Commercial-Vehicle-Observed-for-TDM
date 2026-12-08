@@ -1,14 +1,14 @@
-FHWA Class,Description,Group,Freeway,Non-Freeway,All Stations
-1,Motorcycles,LT,2.5188,0.4848,2.0327
-2,Passenger Cars,LT,54.3642,58.5866,55.3733
-3,"Other 2-Axle, 4-Tire Single Unit (pickups, vans)",LT,31.5665,32.8264,31.8676
-4,Buses,LT,0.2215,0.2117,0.2191
-5,"2-Axle, 6-Tire Single Unit Trucks",MD,4.3936,4.3947,4.3939
-6,3-Axle Single Unit Trucks,MD,1.0181,1.0144,1.0172
-7,4+ Axle Single Unit Trucks,MD,0.2406,0.2405,0.2406
-8,4 or Fewer Axle Single Trailer Trucks,HV,0.4976,0.3597,0.4646
-9,5-Axle Single Trailer Trucks,HV,3.6786,1.3484,3.1217
-10,6+ Axle Single Trailer Trucks,HV,0.3286,0.1254,0.2800
-11,5 or Fewer Axle Multi-Trailer Trucks,HV,0.0670,0.0235,0.0566
-12,6-Axle Multi-Trailer Trucks,HV,0.1287,0.0439,0.1084
-13,7+ Axle Multi-Trailer Trucks,HV,0.9762,0.3401,0.8241
+FHWA Class,Description,Group,Freeway,Non-Freeway,All Stations,Freeway (Trucks Only),Non-Freeway (Trucks Only),All Stations (Trucks Only)
+1,Motorcycles,LT,2.5188,0.4848,2.0327,,,
+2,Passenger Cars,LT,54.3642,58.5866,55.3733,,,
+3,"Other 2-Axle, 4-Tire Single Unit (pickups, vans)",LT,31.5665,32.8264,31.8676,,,
+4,Buses,LT,0.2215,0.2117,0.2191,,,
+5,"2-Axle, 6-Tire Single Unit Trucks",MD,4.3936,4.3947,4.3939,38.7823,55.6960,41.8178
+6,3-Axle Single Unit Trucks,MD,1.0181,1.0144,1.0172,8.9866,12.8555,9.6810
+7,4+ Axle Single Unit Trucks,MD,0.2406,0.2405,0.2406,2.1240,3.0482,2.2899
+8,4 or Fewer Axle Single Trailer Trucks,HV,0.4976,0.3597,0.4646,4.3922,4.5582,4.4220
+9,5-Axle Single Trailer Trucks,HV,3.6786,1.3484,3.1217,32.4708,17.0888,29.7102
+10,6+ Axle Single Trailer Trucks,HV,0.3286,0.1254,0.2800,2.9003,1.5892,2.6650
+11,5 or Fewer Axle Multi-Trailer Trucks,HV,0.0670,0.0235,0.0566,0.5913,0.2979,0.5386
+12,6-Axle Multi-Trailer Trucks,HV,0.1287,0.0439,0.1084,1.1359,0.5563,1.0319
+13,7+ Axle Multi-Trailer Trucks,HV,0.9762,0.3401,0.8241,8.6165,4.3100,7.8436
