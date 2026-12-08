@@ -5,6 +5,10 @@ on:
 
 name: Quarto Publish
 
+env:
+  # The wfrc-brand extension needs Quarto 1.8+ and is tested on 1.11 (its own CI pins this version).
+  QUARTO_VERSION: "1.11.9"
+
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
@@ -12,13 +16,15 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: ${{ env.QUARTO_VERSION }}
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.10"
           cache: "pip"
@@ -29,38 +35,11 @@ jobs:
       - name: Register Jupyter kernel
         run: python -m ipykernel install --user --name wftdm-docs
 
-      # Two standalone pages. Each is rendered on its own (no Quarto project),
-      # then assembled into _site with the main report also served as index.html
-      # so the site root keeps showing it.
-      - name: Render pages
-        run: |
-          quarto render cv-observed-for-tdm.qmd
-          quarto render vehicle-mix-2025.qmd
-
-      - name: Assemble site
-        run: |
-          rm -rf _site
-          mkdir -p _site/data_processed
-          for page in cv-observed-for-tdm vehicle-mix-2025; do
-            cp "$page.html" _site/
-            if [ -d "${page}_files" ]; then cp -r "${page}_files" _site/; fi
-          done
-          cp cv-observed-for-tdm.html _site/index.html
-          cp data_processed/*.csv _site/data_processed/
-          touch _site/.nojekyll
-
-      - name: Deploy to gh-pages
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin gh-pages
-          git worktree add gh-pages-wt origin/gh-pages
-          rsync -a --delete --exclude .git _site/ gh-pages-wt/
-          cd gh-pages-wt
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No site changes to publish"
-          else
-            git commit -m "Built site for ${GITHUB_SHA}"
-            git push origin HEAD:gh-pages
-          fi
+      # Renders the whole website project (_quarto.yml: index.qmd + vehicle-mix-2025.qmd)
+      # into _site/ and pushes it to the gh-pages branch.
+      - name: Render and Publish
+        uses: quarto-dev/quarto-actions/publish@v2
+        with:
+          target: gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

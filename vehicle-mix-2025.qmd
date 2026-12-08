@@ -7,7 +7,7 @@ warning: false
 message: false
 ---
 
-This page estimates the share of traffic in each of the 13 FHWA vehicle classes, separately for Freeway and Non-Freeway CCS stations. It uses the **2025 (Sept–Nov) UDOT CCS length counts**, `data/UDOT_VehicleClassificationCounts/WFRC_261207/`; the main [Truck Validation report](cv-observed-for-tdm.html) still uses the 2023 counts. CCS stations record vehicle *length*, not axle class, so each station's length-bin volumes are converted to FHWA classes using UDOT Statistics' 2025 class-by-length-bin distribution. That is the same source as the 2025 LT/MD/HV factors in [Recomputed LT/MD/HV Split Factors](cv-observed-for-tdm.html#recomputed-ltmdhv-split-factors).
+This page estimates the share of traffic in each of the 13 FHWA vehicle classes, separately for Freeway and Non-Freeway CCS stations. It uses the **2025 (Sept–Nov) UDOT CCS length counts**, `data/UDOT_VehicleClassificationCounts/WFRC_261207/`; the main [Truck Validation report](index.qmd) still uses the 2023 counts. CCS stations record vehicle *length*, not axle class, so each station's length-bin volumes are converted to FHWA classes using UDOT Statistics' 2025 class-by-length-bin distribution. That is the same source as the 2025 LT/MD/HV factors in [Recomputed LT/MD/HV Split Factors](index.qmd#recomputed-ltmdhv-split-factors).
 
 ## Downloads
 
@@ -16,7 +16,7 @@ This page estimates the share of traffic in each of the 13 FHWA vehicle classes,
 
 ## Method
 
-1. **Stations:** each station in the 2025 site metadata is clipped to the region and matched to a model segment the same way as [CCS Station Truck Percentages](cv-observed-for-tdm.html#ccs-station-truck-percentages) on the main report, and the same manually excluded sites are dropped. Stations whose matched segment has a model `FTCLASS` of Freeway are **Freeway**, and all others (Expressway, arterials, collectors) are **Non-Freeway**. Stations that match no model segment, outside the model area, are dropped. Site `-0831` (SR-177 West Davis Corridor) is set to Freeway by hand. That road isn't in the v1000 network, so the station would otherwise snap to a nearby Collector.
+1. **Stations:** each station in the 2025 site metadata is clipped to the region and matched to a model segment the same way as [CCS Station Truck Percentages](index.qmd#ccs-station-truck-percentages) on the main report, and the same manually excluded sites are dropped. Stations whose matched segment has a model `FTCLASS` of Freeway are **Freeway**, and all others (Expressway, arterials, collectors) are **Non-Freeway**. Stations that match no model segment, outside the model area, are dropped. Site `-0831` (SR-177 West Davis Corridor) is set to Freeway by hand. That road isn't in the v1000 network, so the station would otherwise snap to a nearby Collector.
 2. **Volumes:** for Tue/Wed/Thu days with all 24 hours reported, each station's daily count in each length bin is averaged across days.
 3. **Mix:** for each group, station volumes are summed by length bin, so the result is volume-weighted like the main report. Each bin's volume is split into the 13 classes using the 2025 class shares, then the class volumes are divided by the group total.
 
@@ -230,7 +230,7 @@ right_align(styler)
 
 ## Explore by Station
 
-Click a station on the map, or pick one from the list, to see its own vehicle-class distribution and count statistics. Marker size shows **AWDT**: average weekday daily traffic, averaged over complete Tue/Wed/Thu days in Sept–Nov 2025. In the chart, colored bars are the selected station and black ticks are the average for its facility group (Freeway or Non-Freeway). Class shares are estimated from length bins with the 2025 UDOT class-by-length table, so stations differ only through their length-bin mix.
+Click a station on the map, or pick one from the list, to see its own vehicle-class distribution and count statistics. Marker size shows **AWDT**: average weekday daily traffic, averaged over complete Tue/Wed/Thu days in Sept–Nov 2025. In the chart, colored bars are the selected station and the thin ticks across them are the average for its facility group (Freeway or Non-Freeway). Class shares are estimated from length bins with the 2025 UDOT class-by-length table, so stations differ only through their length-bin mix.
 
 ```{python}
 # | label: vehicle-mix-2025-stations
@@ -326,7 +326,7 @@ viewof vmixSite = Inputs.select(vmixStations.map((d) => d.site), {
 //| label: vmix-station-map
 
 vmixMap = {
-  const container = html`<div style="height:500px;border:1px solid #e1e0d9;border-radius:4px;"></div>`;
+  const container = html`<div style="height:500px;border:1px solid var(--wfrc-card-line, #d9e0e5);border-radius:10px;"></div>`;
   yield container;
 
   const map = L.map(container, { scrollWheelZoom: false });
@@ -358,7 +358,7 @@ vmixMap = {
   map.fitBounds(L.latLngBounds(vmixStations.map((d) => [d.lat, d.lon])), { padding: [20, 20] });
 
   const legend = L.control({ position: "bottomright" });
-  legend.onAdd = () => html`<div style="background:#fff;padding:6px 10px;font-size:12px;line-height:1.6;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.25);">
+  legend.onAdd = () => html`<div style="background:#fff;color:#16232c;padding:6px 10px;font-size:12px;line-height:1.6;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.25);">
     ${Object.entries(vmixFacColor).map(([k, v]) => html`<div><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${v};margin-right:6px;"></span>${k}</div>`)}
     <div style="color:#666;">Size = AWDT</div>
   </div>`;
@@ -403,14 +403,14 @@ vmixSel = vmixById.get(vmixSite)
   const grpSum = (row, grp) => d3.sum(vmixClasses.filter((c) => c.grp === grp), (c) => row[`c${c.cls}`]);
   const md = grpSum(d, "MD"), hv = grpSum(d, "HV");
   const gMd = grpSum(g, "MD"), gHv = grpSum(g, "HV");
-  const tile = (label, value, note) => html`<div style="flex:1 1 140px;padding:8px 12px;border:1px solid #e1e0d9;border-radius:4px;background:#fcfcfb;">
-    <div style="font-size:12px;color:#52514e;">${label}</div>
-    <div style="font-size:20px;font-weight:600;color:#0b0b0b;">${value}</div>
-    <div style="font-size:11px;color:#6b6a65;">${note}</div>
+  const tile = (label, value, note) => html`<div style="flex:1 1 140px;padding:8px 12px;border:1px solid var(--wfrc-card-line, #d9e0e5);border-radius:10px;background:var(--wfrc-card-bg, #e8f5fa);">
+    <div style="font-size:12px;color:var(--bs-secondary-color);">${label}</div>
+    <div style="font-size:20px;font-weight:600;">${value}</div>
+    <div style="font-size:11px;color:var(--bs-secondary-color);">${note}</div>
   </div>`;
   return html`<div>
     <div style="font-size:16px;font-weight:600;margin:4px 0 2px;">${d.site} — ${d.desc}</div>
-    <div style="font-size:13px;color:#52514e;margin-bottom:8px;">
+    <div style="font-size:13px;color:var(--bs-secondary-color);margin-bottom:8px;">
       ${d.route}${Number.isFinite(d.mp) ? ` MP ${d.mp.toFixed(2)}` : ""} · ${d.county} County · UDOT: ${d.fc} · Model: ${d.ft} → <b>${d.fac}</b>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -447,17 +447,17 @@ viewof vmixView = Inputs.radio(["All classes", "Trucks only (Classes 5–13)"], 
   return Plot.plot({
     width,
     height: 340,
-    caption: `Bars: selected station. Black ticks: ${vmixSel.fac} station average.`,
+    caption: `Bars: selected station. Thin ticks: ${vmixSel.fac} station average.`,
     marginLeft: 50,
     marginBottom: 45,
-    style: { background: "#fcfcfb", fontSize: "12px" },
+    style: { background: "transparent", fontSize: "12px" },
     x: { label: "FHWA vehicle class", labelAnchor: "center", labelOffset: 38, domain: rows.map((r) => r.cls), padding: 0.25 },
     y: { label: "Share of daily volume (%)", grid: true },
     color: { domain: ["LT", "MD", "HV"], range: ["LT", "MD", "HV"].map((k) => vmixGrpColor[k]), legend: true },
     marks: [
       Plot.barY(rows, { x: "cls", y: "station", fill: "grp" }),
-      Plot.tickY(rows, { x: "cls", y: "group", stroke: "#191919", strokeWidth: 2 }),
-      Plot.ruleY([0], { stroke: "#c3c2b7" }),
+      Plot.tickY(rows, { x: "cls", y: "group", stroke: "currentColor", strokeWidth: 2 }),
+      Plot.ruleY([0], { stroke: "currentColor", strokeOpacity: 0.4 }),
       Plot.tip(
         rows,
         Plot.pointerX({

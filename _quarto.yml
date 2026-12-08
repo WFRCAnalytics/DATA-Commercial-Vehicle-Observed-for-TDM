@@ -1,0 +1,43 @@
+# _quarto.yml: WFRC Quarto site built on the wfrc-brand extension
+# (https://github.com/WFRCAnalytics/wfrc-brand). Org-wide settings (theme, light/dark mode,
+# navbar social and GitHub menus, footer) come from wfrc-shared.yml; this file states only
+# what is specific to this site. Differences from the org defaults go in _site.yml.
+
+project:
+  type: website
+  # Only these pages (keeps README.md and anything else out of the site).
+  render:
+    - index.qmd
+    - vehicle-mix-2025.qmd
+  # Quarto does not copy extension files into the output; the card banners must be listed.
+  # The CSVs are the pages' download links.
+  resources:
+    - _extensions/WFRCAnalytics/wfrc-brand/assets/cards/*.svg
+    - data_processed/*.csv
+  # Required path: Quarto does not discover a brand file inside an extension.
+  brand: _extensions/WFRCAnalytics/wfrc-brand/brand.yml
+
+metadata-files:
+  - _extensions/WFRCAnalytics/wfrc-brand/wfrc-shared.yml
+  # Listed after the shared file so its values win.
+  - _site.yml
+
+website:
+  title: "Commercial Vehicles Observed for TDM"
+  description: "Observed truck and vehicle-class data (UDOT CCS, HPMS) compared with the WFRC/MAG travel demand model."
+  site-url: "https://wfrcanalytics.github.io/DATA-Commercial-Vehicle-Observed-for-TDM"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Truck Validation
+      - href: vehicle-mix-2025.qmd
+        text: 2025 Vehicle Mix
+
+# Code is never shown on these pages (echo: false), but the copy button still attaches to the
+# hidden source of each OJS cell and shows up as a stray clipboard icon.
+format:
+  html:
+    code-copy: false
+
+# Quarto lists (navbar items, footer links) append across config levels instead of replacing.
+# Do not repeat the navbar `right`/`tools` or `page-footer` lists that wfrc-shared.yml supplies.

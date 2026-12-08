@@ -1,0 +1,9 @@
+# _site.yml: what THIS site does differently from the WFRC defaults in wfrc-shared.yml.
+# Listed after the shared file in _quarto.yml, so anything here wins.
+# Guide: https://wfrcanalytics.github.io/wfrc-brand/customize.html
+
+# Always re-run the pages. The org default (freeze: auto) re-runs a page only when its .qmd
+# changes, but these pages are driven by data files (e.g. swapping in another model run's
+# data/Summary_SEGID.csv or a new CCS download) that freeze does not track.
+execute:
+  freeze: false

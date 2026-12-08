@@ -2,7 +2,10 @@
 # Regenerate locally with: python scripts/fetch_hpms_full_ut_2023.py
 data/HPMS_FULL_UT_2023.gpkg
 
-# Quarto render intermediates and the CI-assembled site
-*.quarto_ipynb
+# Quarto website build output and render intermediates
 _site/
-gh-pages-wt/
+/.quarto/
+_freeze/
+*.quarto_ipynb
+
+**/*.quarto_ipynb
